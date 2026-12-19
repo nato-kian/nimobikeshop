@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloWorks Admin — Bicycle Shop Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f4ee;
+      --bg-sidebar: #f1efe8;
+      --bg-card: #ffffff;
+      --bg-soft: #e7ece6;
+      --bg-soft-hover: #dce4db;
+      --bg-total: #e3e8e1;
+      --text-main: #1b231f;
+      --text-muted: #5a6460;
+      --text-soft: #7b8580;
+      --border-color: #d7d6ce;
+      --border-input: #c8c8bf;
+      --accent-dark: #272b2d;
+      --accent-dark-hover: #181b1c;
+      --accent-red: #963d36;
+      --accent-red-hover: #7d2f29;
+      --accent-green: #e8f3ec;
+      --accent-green-text: #1f6b3b;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.45;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      width: 235px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid #e2e0d8;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 8px;
+      border-bottom: 1px solid #e3e1d9;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-dark);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .brand-info h2 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-info span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      padding: 0 8px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: #e6e4dc;
+    }
+
+    .nav-item.active {
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.9;
+      flex-shrink: 0;
+    }
+
+    /* ================= MAIN WRAPPER ================= */
+    .main-wrapper {
+      flex: 1;
+      padding: 26px 34px 60px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-soft {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .btn-soft:hover {
+      background-color: var(--bg-soft-hover);
+    }
+
+    .btn-dark {
+      background-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background-color: var(--accent-dark-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    .btn-muted {
+      background-color: #8c8f8c;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+
+    /* ================= CARDS & PANELS ================= */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ================= FORM CONTROLS ================= */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 2px rgba(39, 43, 45, 0.08);
+    }
+
+    .input-tinted {
+      background-color: #f4f7f3;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* ================= VIEWS SWITCHER ================= */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= 1. RECORD A SALE VIEW ================= */
+    .sale-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 26px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .matching-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .product-picker-scroll {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-height: 365px;
+      overflow-y: auto;
+      padding-right: 8px;
+      margin-bottom: 16px;
+    }
+
+    .product-picker-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .product-picker-scroll::-webkit-scrollbar-thumb {
+      background: #c2c2ba;
+      border-radius: 8px;
+    }
+
+    .pick-card {
+      border: 1px solid #e2e3dc;
+      background: #fafaf7;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      position: relative;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pick-card.selected {
+      border-color: var(--accent-dark);
+      background: #f2f5f1;
+    }
+
+    .pick-thumb {
+      width: 62px;
+      height: 72px;
+      border-radius: 6px;
+      background: #edf1ec;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .pick-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pick-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+
+    .pick-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .picker-placeholder {
+      width: 62px;
+      height: 72px;
+      background: #eff2ed;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .total-box {
+      background-color: var(--bg-total);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .total-box-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .total-box-amount {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ================= 2. SALES RECORDS VIEW ================= */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .record-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .record-thumb {
+      width: 76px;
+      height: 82px;
+      border-radius: 8px;
+      background: #f2efe8;
+      border: 1px solid #e3e0d6;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+
+    .record-body {
+      flex: 1;
+    }
+
+    .record-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .record-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-green);
+      color: var(--accent-green-text);
+      margin: 6px 0;
+    }
+
+    .manage-toggle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 6px 0 12px;
+      padding: 0;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= 3. SHOP SETTINGS VIEW ================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .color-swatch-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      background: #fff;
+      height: 38px;
+    }
+
+    .color-swatch-wrap input[type="color"] {
+      border: none;
+      width: 100%;
+      height: 26px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .collection-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .collection-mini-card {
+      border: 1px solid #e0e0d8;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      background: #fafaf7;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .mini-card-img {
+      width: 100%;
+      height: 82px;
+      border-radius: 6px;
+      background: #e9eee8;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      margin: 4px 0;
+    }
+
+    /* ================= 4. EDIT PRODUCT VIEW ================= */
+    .edit-product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dropzone {
+      border: 1px dashed #b9c2b8;
+      background: #edf3ec;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .queued-box {
+      background: #e8efe8;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    .photo-preview-wrap {
+      width: 96px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .photo-preview {
+      width: 96px;
+      height: 104px;
+      border-radius: 8px;
+      background: #e9eee8;
+      display: grid;
+      place-items: center;
+      font-size: 44px;
+      border: 1px solid #d7ddd6;
+      margin-bottom: 8px;
+    }
+
+    .sticky-footer-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .sale-grid,
+      .settings-grid,
+      .edit-product-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .nav-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-label {
+        display: none;
+      }
+      .main-wrapper {
+        padding: 18px 16px 40px;
+      }
+      .collection-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">V</div>
+      <div class="brand-info">
+        <h2>VeloWorks</h2>
+        <span>Bicycle Shop Admin</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Products
+      </button>
+      <button class="nav-item" data-view="edit-product">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        Add product
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Sales & Orders</div>
+      <button class="nav-item active" data-view="record-sale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        Record a sale
+      </button>
+      <button class="nav-item" data-view="reservations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Reservations
+      </button>
+      <button class="nav-item" data-view="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7l9 6 9-6M4 5h16v14H4z"/></svg>
+        Carts & orders
+      </button>
+      <button class="nav-item" data-view="sales-records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        Sales records
+      </button>
+      <button class="nav-item" data-view="cancellations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 14l6-6M9 8l6 6"/></svg>
+        Sale cancellations
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Management</div>
+      <button class="nav-item" data-view="shop-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Shop settings
+      </button>
+      <button class="nav-item" data-view="staff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        Staff & rights
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3"/></svg>
+        My profile
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="top-header">
+      <div>
+        <div class="header-eyebrow">Workspace</div>
+        <h1 class="page-title" id="pageTitle">Record a sale</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-soft">← Back</button>
+        <button class="btn btn-soft">View shop</button>
+        <button class="btn btn-dark">Share shop</button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: RECORD A SALE (Screenshot 1)
+    ========================================================== -->
+    <section class="view-section active" id="view-record-sale">
+      <div class="card">
+        <h2 class="card-title">Record a sale</h2>
+        <p class="card-subtitle">
+          The saved price fills the total. Enter the actual amount sold if different; the shop price stays the same.
+        </p>
+
+        <div class="sale-grid">
+          <!-- Left Column: Choose an item -->
+          <div>
+            <h3 class="section-heading">1. Choose an item</h3>
+            <input type="text" class="input" placeholder="Search bicycles by name, frame size or category" id="saleSearchInput" style="margin-bottom: 10px;" />
+
+            <div class="filter-row">
+              <select class="select">
+                <option>All collections</option>
+                <option>Road Bikes</option>
+                <option>Mountain Bikes</option>
+                <option>Electric Bikes</option>
+                <option>Accessories</option>
+              </select>
+              <select class="select">
+                <option>All sizes</option>
+                <option>Small (48-50cm)</option>
+                <option>Medium (52-54cm)</option>
+                <option>Large (56-58cm)</option>
+              </select>
+            </div>
+
+            <div class="matching-meta">148 matching bikes · 24 shown</div>
+
+            <div class="product-picker-scroll" id="saleProductGrid">
+              <!-- Bike Card 1 -->
+              <div class="pick-card selected" data-name="AeroCarbon Road Bike" data-price="85000">
+                <div class="picker-placeholder">No photo yet</div>
+                <div class="pick-info">
+                  <div class="pick-title">Untitled gravel draft</div>
+                  <div class="pick-meta">KES 0.00 · 1 available</div>
+                  <button class="btn btn-muted btn-sm" style="width:100%; margin-bottom:6px;">Add a name</button>
+                  <button class="btn btn-soft btn-sm">Edit</button>
+                </div>
+              </div>
+
+              <!-- Bike Card 2 -->
+              <div class="pick-card" data-name="TrailBlazer MTB 29er" data-price="62000">
+                <div class="pick-thumb">🚵</div>
+                <div class="pick-info">
+                  <div class="pick-title">"TrailBlazer 29er" Alloy MTB</div>
+                  <div class="pick-meta">M · Mountain Bike<br>KES 62,000.00 · 2 available</div>
+                  <button class="btn btn-dark btn-sm select-bike-btn" style="width:100%;">Select product</button>
+                </div>
+              </div>
+
+              <!-- Bike Card 3 -->
+              <div class="pick-card" data-name="UrbanCommuter Single Speed" data-price="35000">
+                <div class="pick-thumb">🚲</div>
+                <div class="pick-info">
+                  <div class="pick-title">"DK Urban Commuter" Single Speed</div>
+                  <div class="pick-meta">L · Road / Commuter<br>KES 35,000.00 · 1 available</div>
+                  <button class="btn btn-dark btn-sm select-bike-btn" style="width:100%;">Select product</button>
+                </div>
+              </div>
+
+              <!-- Bike Card 4 -->
+              <div class="pick-card" data-name="VoltPro E-Bike City" data-price="115000">
+                <div class="pick-thumb">⚡</div>
+                <div class="pick-info">
+                  <div class="pick-title">"VoltPro" Electric City Bike</div>
+                  <div class="pick-meta">M · Electric Bike<br>KES 115,000.00 · 1 available</div>
+                  <button class="btn btn-dark btn-sm select-bike-btn" style="width:100%;">Select product</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Product</label>
+              <select class="select" id="productDropdown">
+                <option value="">Choose a product</option>
+                <option value="AeroCarbon Road Bike" data-price="85000">AeroCarbon Road Bike — KES 85,000</option>
+                <option value="TrailBlazer MTB 29er" data-price="62000">TrailBlazer 29er Alloy MTB — KES 62,000</option>
+                <option value="UrbanCommuter Single Speed" data-price="35000">DK Urban Commuter Single Speed — KES 35,000</option>
+                <option value="VoltPro E-Bike City" data-price="115000">VoltPro Electric City Bike — KES 115,000</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right Column: Payment & quantity -->
+          <div>
+            <h3 class="section-heading">2. Payment & quantity</h3>
+
+            <div class="form-group">
+              <label class="form-label">Quantity</label>
+              <input type="number" class="input" id="saleQty" value="1" min="1" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Amount sold (total KES)</label>
+              <input type="number" class="input input-tinted" id="saleAmount" placeholder="0.00" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Payment method</label>
+              <select class="select">
+                <option>Cash</option>
+                <option>M-Pesa</option>
+                <option>Split Payment (Cash + M-Pesa)</option>
+                <option>Card / Bank Transfer</option>
+              </select>
+              <span class="form-hint">Cash plus M-Pesa must equal the total.</span>
+            </div>
+
+            <div class="total-box">
+              <div class="total-box-label">Total</div>
+              <div class="total-box-amount" id="saleTotalDisplay">KES 0.00</div>
+            </div>
+
+            <button class="btn btn-dark" onclick="alert('Sale recorded successfully!')">Submit sale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: SALES RECORDS (Screenshot 2)
+    ========================================================== -->
+    <section class="view-section" id="view-sales-records">
+      <h2 class="card-title" style="margin-bottom: 4px;">Sales records</h2>
+      <p class="card-subtitle">Hidden and archived sales still count in reports. Deleted sales restore stock.</p>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <select class="select">
+          <option>Active</option>
+          <option>Archived</option>
+          <option>All records</option>
+        </select>
+      </div>
+
+      <!-- Summary Stat Boxes -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Sales recorded</div>
+          <div class="stat-value">5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value">KES 2,050.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Known profit</div>
+          <div class="stat-value">KES 400.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sales missing cost</div>
+          <div class="stat-value">3</div>
+        </div>
+      </div>
+
+      <!-- Record 1 -->
+      <div class="record-card">
+        <div class="record-thumb">🚲</div>
+        <div class="record-body">
+          <div class="record-name">Green & White Striped Commuter Frame</div>
+          <div class="record-meta">11/12/2026, 18:18:02 · Administrator</div>
+          <div class="record-meta">Quantity: 1 · Total: KES 450.00</div>
+          <div class="record-meta">Split payment · Cash: 300.00 / M-Pesa: 150.00</div>
+          <div class="status-pill">Active</div>
+          <div class="record-meta">Unit purchase cost: Unknown · Known profit: Unknown</div>
+          <button class="manage-toggle">▸ Manage sale</button>
+          <div class="record-actions">
+            <button class="btn btn-soft btn-sm">Archive product</button>
+            <button class="btn btn-danger btn-sm">Delete product</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Record 2 -->
+      <div class="record-card">
+        <div class="record-thumb">⛰️</div>
+        <div class="record-body">
+          <div class="record-name">Icepeak Hooded Winter Cycling Jacket</div>
+          <div class="record-meta">21/11/2026, 05:44:05 · Administrator</div>
+          <div class="record-meta">Quantity: 1 · Total: KES 500.00</div>
+          <div class="record-meta">Cash · Cash: 500.00 / M-Pesa: 0.00</div>
+          <div class="status-pill">Active</div>
+          <div class="record-meta">Unit purchase cost: 300.00 · Known profit: 200.00</div>
+          <button class="manage-toggle">▸ Manage sale</button>
+          <div class="record-actions">
+            <button class="btn btn-soft btn-sm">Archive product</button>
+            <button class="btn btn-danger btn-sm">Delete product</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: SHOP SETTINGS (Screenshot 3)
+    ========================================================== -->
+    <section class="view-section" id="view-shop-settings">
+      <h2 class="card-title" style="margin-bottom: 16px;">Shop settings</h2>
+
+      <div class="settings-grid">
+        <!-- Interface editor -->
+        <div class="card">
+          <h3 class="card-title" style="font-size: 17px;">Interface editor</h3>
+          <p class="card-subtitle">Set your shop name, theme, colors, shop link, categories and subcategories.</p>
+
+          <div class="form-group">
+            <label class="form-label">Shop name</label>
+            <input type="text" class="input" value="VeloWorks & Trail" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Theme</label>
+            <select class="select">
+              <option>Luxury charcoal</option>
+              <option>Trailhead sage</option>
+              <option>Carbon high-contrast</option>
+            </select>
+          </div>
+
+          <div class="color-row">
+            <div>
+              <label class="form-label">Main color</label>
+              <div class="color-swatch-wrap">
+                <input type="color" value="#272b2d" />
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Page background</label>
+              <div class="color-swatch-wrap">
+                <input type="color" value="#f6f4ee" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Shop link (optional https:// address)</label>
+            <input type="url" class="input" placeholder="https://veloworks.bike" />
+          </div>
+
+          <div style="display:flex; gap:10px; margin-bottom: 20px;">
+            <button class="btn btn-soft btn-sm">Copy shop link</button>
+            <button class="btn btn-dark btn-sm">Save interface changes</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid #e6e5dd; margin: 18px 0;" />
+
+          <h4 class="form-label" style="font-size:14px; margin-bottom:4px;">Browser tab icon</h4>
+          <p class="form-hint" style="margin-bottom: 10px;">Choose a coloured icon or upload your own logo. It appears beside your shop name in browser tabs.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Icon style</label>
+              <select class="select">
+                <option>My uploaded logo</option>
+                <option>Bicycle symbol</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload a logo (PNG or JPEG)</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="file" class="input" style="padding:6px;" />
+            </div>
+            <span class="form-hint">A square logo works best. Images are fitted to a square without cropping.</span>
+          </div>
+
+          <button class="btn btn-dark btn-sm">Save browser icon</button>
+        </div>
+
+        <!-- Collection cards -->
+        <div class="card">
+          <h3 class="card-title" style="font-size: 17px;">Collection cards</h3>
+          <p class="card-subtitle">Name your homepage cards, add more collections, and choose a picture for each.</p>
+
+          <div class="form-group">
+            <label class="form-label">New card name</label>
+            <input type="text" class="input" placeholder="For example, Gravel Bikes" style="margin-bottom:8px;" />
+            <button class="btn btn-dark btn-sm" style="width: fit-content;">Add collection card</button>
+          </div>
+
+          <div class="collection-cards-grid">
+            <!-- Card 1 -->
+            <div class="collection-mini-card">
+              <div class="mini-card-title">Road Bikes</div>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">Share link</button>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">QR code</button>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:11px;">Card name</label>
+                <input type="text" class="input" value="Road Bikes" style="padding:6px; font-size:12px;" />
+              </div>
+              <button class="btn btn-soft btn-sm">Save name</button>
+              <div class="mini-card-img">🚴</div>
+              <label class="form-label" style="font-size:11px;">Choose or replace picture</label>
+              <input type="file" class="input" style="padding:4px; font-size:11px;" />
+              <span class="form-hint" style="font-size:10.5px;">Landscape pictures work best. The card crops the picture to fit.</span>
+              <button class="btn btn-muted btn-sm">Save picture</button>
+              <button class="btn btn-soft btn-sm">Remove picture</button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="collection-mini-card">
+              <div class="mini-card-title">Mountain Bikes</div>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">Share link</button>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">QR code</button>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:11px;">Card name</label>
+                <input type="text" class="input" value="Mountain Bikes" style="padding:6px; font-size:12px;" />
+              </div>
+              <button class="btn btn-soft btn-sm">Save name</button>
+              <div class="mini-card-img">🚵</div>
+              <label class="form-label" style="font-size:11px;">Choose or replace picture</label>
+              <input type="file" class="input" style="padding:4px; font-size:11px;" />
+              <span class="form-hint" style="font-size:10.5px;">Landscape pictures work best. The card crops the picture to fit.</span>
+              <button class="btn btn-muted btn-sm">Save picture</button>
+              <button class="btn btn-soft btn-sm">Remove picture</button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="collection-mini-card">
+              <div class="mini-card-title">Accessories</div>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">Share link</button>
+              <button class="btn btn-soft btn-sm" style="font-size:11.5px;">QR code</button>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:11px;">Card name</label>
+                <input type="text" class="input" value="Accessories" style="padding:6px; font-size:12px;" />
+              </div>
+              <button class="btn btn-soft btn-sm">Save name</button>
+              <div class="mini-card-img">🪖</div>
+              <label class="form-label" style="font-size:11px;">Choose or replace picture</label>
+              <input type="file" class="input" style="padding:4px; font-size:11px;" />
+              <span class="form-hint" style="font-size:10.5px;">Landscape pictures work best. The card crops the picture to fit.</span>
+              <button class="btn btn-muted btn-sm">Save picture</button>
+              <button class="btn btn-soft btn-sm">Remove picture</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: EDIT PRODUCT (Screenshot 4)
+    ========================================================== -->
+    <section class="view-section" id="view-edit-product">
+      <div style="margin-bottom: 16px;">
+        <h2 class="page-title" style="font-size:22px;">Edit · Neon Striped Gravel Helmet / Bike</h2>
+        <p class="card-subtitle" style="margin-bottom:0;">Drafts may be incomplete. Publishing requires a name, selling price and photo.</p>
+      </div>
+
+      <div class="edit-product-grid">
+        <!-- Left: Product details -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:18px;">Product details</h3>
+          <p class="card-subtitle">Set the details now or save a draft to finish later.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Product name</label>
+              <input type="text" class="input" value="Neon Striped Aero Bike Frame" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Size</label>
+              <input type="text" class="input" value="Medium (54cm)" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Selling price</label>
+              <input type="number" class="input" value="50000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Purchase price per unit</label>
+              <input type="number" class="input" placeholder="e.g. 32000" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total units received</label>
+              <input type="number" class="input" value="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="select">
+                <option>Published</option>
+                <option>Draft</option>
+                <option>Out of stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Main collection</label>
+              <select class="select">
+                <option>Sports Wear / Road Bikes</option>
+                <option>Mountain Bikes</option>
+                <option>Electric Bikes</option>
+                <option>Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Show this product in</label>
+              <select class="select">
+                <option>All riders</option>
+                <option>Male only</option>
+                <option>Female only</option>
+              </select>
+              <span class="form-hint">Male only and Female only override all category defaults. Both uses one stock record.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subcategory</label>
+            <select class="select">
+              <option>Compressional Tops / Gravel Frames</option>
+              <option>Full Suspension</option>
+              <option>Hardtail</option>
+            </select>
+            <span class="form-hint">Choose a product type, for example Framesets. Set the audience separately.</span>
+          </div>
+
+          <button class="btn btn-soft btn-sm">+ Create subcategory</button>
+        </div>
+
+        <!-- Right: Photos & bulk upload -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:18px;">Photos & bulk upload</h3>
+          <p class="card-subtitle">One bike can have six photos. Choose separate items to upload up to 100 photos.</p>
+
+          <div class="dropzone">Drop photos here, or click to choose files</div>
+
+          <div class="form-group">
+            <label class="form-label">Save photos as</label>
+            <select class="select">
+              <option>One item — up to 6 photos</option>
+              <option>Separate items (bulk)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product photos</label>
+            <input type="file" class="input" style="padding:6px;" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Take a photo</label>
+            <input type="file" class="input" style="padding:6px;" />
+          </div>
+
+          <div class="queued-box">No new photos queued.</div>
+
+          <div class="photo-preview-wrap">
+            <div class="photo-preview">🚲</div>
+            <button class="btn btn-soft btn-sm" style="width:100%; margin-bottom:6px;">✓ Cover photo</button>
+            <button class="btn btn-danger btn-sm" style="width:100%;">Remove image</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="sticky-footer-bar">
+        <button class="btn btn-dark">Save product</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-danger">Delete product</button>
+          <button class="btn btn-soft">Start new product</button>
+          <button class="btn btn-soft">Remove all images</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallback placeholder for secondary sidebar items -->
+    <section class="view-section" id="view-fallback">
+      <div class="card">
+        <h2 class="card-title" id="fallbackTitle">Workspace Module</h2>
+        <p class="card-subtitle">Use the sidebar or quick shortcuts below to explore the core bicycle shop panels.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-dark" onclick="switchView('record-sale', 'Record a sale')">Record a sale</button>
+          <button class="btn btn-soft" onclick="switchView('sales-records', 'Sales records')">Sales records</button>
+          <button class="btn btn-soft" onclick="switchView('shop-settings', 'Shop settings')">Shop settings</button>
+          <button class="btn btn-soft" onclick="switchView('edit-product', 'Edit Product')">Edit Product</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sidebar navigation & view switching
+    const navItems = document.querySelectorAll('.nav-item');
+    const views = document.querySelectorAll('.view-section');
+    const pageTitle = document.getElementById('pageTitle');
+    const fallbackTitle = document.getElementById('fallbackTitle');
+
+    const titleMap = {
+      'record-sale': 'Record a sale',
+      'sales-records': 'Sales records',
+      'shop-settings': 'Shop settings',
+      'edit-product': 'Edit Product',
+      'overview': 'Overview',
+      'products': 'Products',
+      'reservations': 'Reservations',
+      'orders': 'Carts & orders',
+      'cancellations': 'Sale cancellations',
+      'staff': 'Staff & rights',
+      'profile': 'My profile'
+    };
+
+    function switchView(viewId, title) {
+      navItems.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      views.forEach(sec => sec.classList.remove('active'));
+
+      let target = document.getElementById('view-' + viewId);
+      if (target) {
+        target.classList.add('active');
+      } else {
+        document.getElementById('view-fallback').classList.add('active');
+        fallbackTitle.textContent = title || titleMap[viewId] || 'Workspace Module';
+      }
+
+      if (title || titleMap[viewId]) {
+        pageTitle.textContent = title || titleMap[viewId];
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navItems.forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // Record a sale interactive calculations
+    const saleAmountInput = document.getElementById('saleAmount');
+    const saleQtyInput = document.getElementById('saleQty');
+    const saleTotalDisplay = document.getElementById('saleTotalDisplay');
+    const productDropdown = document.getElementById('productDropdown');
+    const pickCards = document.querySelectorAll('#saleProductGrid .pick-card');
+
+    function updateTotal() {
+      let amount = parseFloat(saleAmountInput.value);
+      const qty = parseInt(saleQtyInput.value, 10) || 1;
+      if (isNaN(amount) && productDropdown.value) {
+        const selectedOpt = productDropdown.options[productDropdown.selectedIndex];
+        amount = parseFloat(selectedOpt.dataset.price) * qty;
+        saleAmountInput.value = amount || '';
+      }
+      const total = (amount || 0) * (productDropdown.value && !saleAmountInput.value ? qty : 1);
+      saleTotalDisplay.textContent = 'KES ' + (isNaN(amount) ? 0 : amount).toLocaleString('en-KE', { minimumFractionDigits: 2 });
+    }
+
+    productDropdown.addEventListener('change', () => {
+      const opt = productDropdown.options[productDropdown.selectedIndex];
+      const price = opt.dataset.price || 0;
+      const qty = parseInt(saleQtyInput.value, 10) || 1;
+      saleAmountInput.value = price * qty;
+      updateTotal();
+    });
+
+    saleAmountInput.addEventListener('input', updateTotal);
+    saleQtyInput.addEventListener('input', updateTotal);
+
+    // Clicking a bike card in "1. Choose an item"
+    pickCards.forEach(card => {
+      card.addEventListener('click', () => {
+        pickCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+
+        const name = card.dataset.name;
+        const price = parseFloat(card.dataset.price) || 0;
+
+        if (name) {
+          for (let i = 0; i < productDropdown.options.length; i++) {
+            if (productDropdown.options[i].value === name) {
+              productDropdown.selectedIndex = i;
+              break;
+            }
+          }
+          saleAmountInput.value = price * (parseInt(saleQtyInput.value, 10) || 1);
+          updateTotal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
