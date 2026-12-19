@@ -1,154 +1,939 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nimo Bike Shop — Ride Beyond</title>
 <style>
-:root{--black:#151515;--orange:#f36c21;--paper:#f4f3ef;--muted:#777;--line:#e5e4df}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black)}button,input,select{font:inherit}button{cursor:pointer}.promo{background:#151515;color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);gap:18px}.logo{font-weight:900;font-size:22px;letter-spacing:-1px}.logo span{color:var(--orange)}.links{display:flex;gap:26px;font-size:11px;letter-spacing:1px;text-transform:uppercase}.links a{color:inherit;text-decoration:none}.actions{display:flex;gap:14px}.icon{border:0;background:none;font-size:18px}.hero{min-height:560px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.06)),url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white;padding:6%}.heroText{max-width:590px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(45px,7vw,86px);line-height:.91;letter-spacing:-4px;margin:20px 0;font-weight:900}.hero p{font-size:15px;line-height:1.7;max-width:430px}.btn{background:var(--orange);color:white;border:0;padding:15px 23px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}.section{padding:65px 5%}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section h2{font-size:31px;letter-spacing:-1px;margin:8px 0}.muted{color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{height:310px;position:relative;overflow:hidden;color:white;background:#222}.category img{width:100%;height:100%;object-fit:cover;transition:.5s}.category:hover img{transform:scale(1.05)}.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}.category div{position:absolute;bottom:20px;left:20px;z-index:1}.category h3{font-size:22px;margin:0 0 7px}.category span{font-size:10px;letter-spacing:1px;text-transform:uppercase}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{position:relative}.photo{height:280px;background:#f0efeb;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;letter-spacing:1px}.product h4{font-size:14px;margin:13px 0 6px}.price{font-size:14px;font-weight:bold}.smallbtn{border:1px solid #222;background:white;padding:10px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.split{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:350px}.split img{width:100%;height:100%;max-height:450px;object-fit:cover}.splittext{padding:10%;display:flex;flex-direction:column;justify-content:center}.splittext h2{font-size:42px;line-height:1;margin:15px 0}.footer{background:#151515;color:white;padding:42px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.footer p{color:#aaa;font-size:12px}.admin{background:#f3f3f3;padding:25px 5%}.adminbox{background:white;padding:22px;border:1px solid var(--line);max-width:1100px;margin:auto}.form{display:flex;gap:10px;flex-wrap:wrap}.form input,.form select{padding:12px;border:1px solid #ddd;min-width:130px;flex:1}.form button{background:#151515;color:white;border:0;padding:12px 18px}.uploadlabel{display:flex;flex-direction:column;gap:8px;border:1px solid #ddd;padding:12px;min-width:220px;flex:1;font-size:12px}.uploadlabel input{border:0;padding:4px;min-width:0}.hidden{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat{padding:18px;background:#f4f3ef;border-left:3px solid var(--orange)}.stat b{display:block;font-size:24px;margin:7px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admincontent{overflow:auto}.table{width:100%;border-collapse:collapse;margin:15px 0}.table th,.table td{padding:11px;text-align:left;border-bottom:1px solid #eee;font-size:12px}.table th{background:#f6f6f4}.login.hidden{display:none!important}.login{position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px}.loginbox{background:white;padding:30px;width:min(390px,100%);position:relative}.loginbox input{width:100%;padding:13px;border:1px solid #ddd;margin:12px 0}.close{position:absolute;right:14px;top:14px;border:0;background:none}.cart{position:fixed;right:20px;top:90px;background:white;padding:20px;width:310px;box-shadow:0 8px 35px #0003;border:1px solid #ddd;z-index:10}.mobile{display:none}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.table{min-width:600px}.nav{padding:0 4%;height:65px}.links{display:none}.mobile{display:block}.hero{min-height:430px;padding:8%}.categories{grid-template-columns:repeat(2,1fr)}.category{height:245px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.photo{height:230px}.section{padding:45px 4%}.split{grid-template-columns:1fr}.split img{height:260px}.splittext h2{font-size:34px}}@media(max-width:420px){.category{height:210px}.photo{height:195px}.hero h1{letter-spacing:-2px}}
-
-.dropzone{border:2px dashed #bbb;border-radius:6px;padding:14px;text-align:center;background:#fafafa;transition:.2s;cursor:pointer;min-width:220px;flex:1}
-.dropzone.dragover{border-color:var(--orange);background:#fff5ee}
-.dropzone input[type=file]{display:none}
-.thumb-preview{width:64px;height:64px;object-fit:cover;border-radius:4px;border:1px solid #ddd;vertical-align:middle}
-.wa-btn{background:#25d366;color:#fff;border:0;padding:13px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;width:100%;margin-top:8px}
-
-
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
-.modal-backdrop.hidden{display:none}
-.modal-card{background:#fff;border:1px solid var(--line);max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto;position:relative}
-.modal-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;margin-bottom:10px}
-.modal-card input,.modal-card select,.modal-card textarea{padding:10px;border:1px solid #ccc;font:inherit}
-.badge{display:inline-block;padding:3px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.8px;border-radius:3px;font-weight:bold}
-.badge-open{background:#fff3cd;color:#7a5200}
-.badge-closed{background:#d4edda;color:#155724}
-.badge-cancelled{background:#f8d7da;color:#721c24}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eee;font-size:13px}
-.cart-qty{display:flex;align-items:center;gap:6px}
-.cart-qty button{padding:2px 7px;border:1px solid #333;background:#fff;font-size:12px}
-
+:root{--black:#151515;--orange:#f36c21;--paper:#f4f3ef;--muted:#777;--line:#e5e4df;--ok:#1e7d3a;--warn:#b45309;--err:#c00}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:10px 16px;z-index:100}.skip:focus{left:8px;top:8px}
+.promo{background:#151515;color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);gap:18px;position:relative;background:#fff;z-index:15}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}.logo span{color:var(--orange)}
+.links{display:flex;gap:26px;font-size:11px;letter-spacing:1px;text-transform:uppercase}.links a{color:inherit;text-decoration:none}
+.actions{display:flex;gap:14px;align-items:center}.icon{border:0;background:none;font-size:18px}
+.hero{min-height:560px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.06)),url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white;padding:6%}
+.heroText{max-width:590px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(45px,7vw,86px);line-height:.91;letter-spacing:-4px;margin:20px 0;font-weight:900;white-space:pre-line}.hero p{font-size:15px;line-height:1.7;max-width:430px}
+.btn{background:var(--orange);color:white;border:0;padding:15px 23px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.btn.alt{background:#151515}
+.section{padding:65px 5%}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px;gap:16px;flex-wrap:wrap}.section h2{font-size:31px;letter-spacing:-1px;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{height:310px;position:relative;overflow:hidden;color:white;background:#222;display:block;text-decoration:none}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}.category:hover img{transform:scale(1.05)}
+.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}.category div{position:absolute;bottom:20px;left:20px;z-index:1}
+.category h3{font-size:22px;margin:0 0 7px}.category span{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{position:relative;background:#fff;border:1px solid var(--line);padding-bottom:14px}
+.photo{height:280px;background:#f0efeb;overflow:hidden;cursor:pointer}.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;letter-spacing:1px}
+.tag.low{background:var(--err);color:#fff}.product h4{font-size:14px;margin:13px 14px 6px;cursor:pointer}.product .muted{margin:0 14px}.price{font-size:14px;font-weight:bold;margin:8px 14px}
+.product .actionsrow{display:flex;gap:6px;margin:10px 14px 0;flex-wrap:wrap}
+.smallbtn{border:1px solid #222;background:white;padding:10px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.smallbtn:hover{background:#151515;color:#fff}.smallbtn.primary{background:#151515;color:#fff}
+.smallbtn.wa{border-color:#25d366;color:#128c3e}.smallbtn.wa:hover{background:#25d366;color:#fff}
+.smallbtn[disabled]{opacity:.4;cursor:not-allowed}
+.heart{border:0;background:none;font-size:16px;line-height:1}.heart.on{color:var(--err)}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-size:9px;padding:2px 6px;letter-spacing:1px;margin-left:6px}
+.badge.g{background:var(--ok)}.badge.r{background:var(--err)}
+.split{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:350px}.split img{width:100%;height:100%;max-height:450px;object-fit:cover}
+.splittext{padding:10%;display:flex;flex-direction:column;justify-content:center}.splittext h2{font-size:42px;line-height:1;margin:15px 0}
+.footer{background:#151515;color:white;padding:42px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.footer p{color:#aaa;font-size:12px}.footer .copy{flex-basis:100%;margin:0}
+.admin{background:#f3f3f3;padding:25px 5%}.adminbox{background:white;padding:22px;border:1px solid var(--line);max-width:1200px;margin:auto}
+.form{display:flex;gap:10px;flex-wrap:wrap}.form input,.form select,.form textarea{padding:12px;border:1px solid #ddd;min-width:130px;flex:1}
+.form button{background:#151515;color:white;border:0;padding:12px 18px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat{padding:18px;background:#f4f3ef;border-left:3px solid var(--orange)}.stat b{display:block;font-size:24px;margin:7px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admincontent{overflow:auto}
+.table{width:100%;border-collapse:collapse;margin:15px 0}.table th,.table td{padding:11px;text-align:left;border-bottom:1px solid #eee;font-size:12px}.table th{background:#f6f6f4}
+.login{position:fixed;inset:0;background:#0009;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{background:white;padding:30px;width:min(390px,100%);position:relative}.loginbox input{width:100%;padding:13px;border:1px solid #ddd;margin:12px 0}
+.close{position:absolute;right:14px;top:14px;border:0;background:none;font-size:18px}
+.cart{position:fixed;right:20px;top:90px;background:white;padding:20px;width:330px;box-shadow:0 8px 35px #0003;border:1px solid #ddd;z-index:20;max-height:70vh;overflow:auto}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:6px 0}.cart-item button{border:0;background:none;color:#c00;font-size:12px}
+.mobile{display:none}
+.searchwrap{padding:15px 5%;position:relative}.searchwrap input{width:100%;padding:13px;border:1px solid #ddd}
+.sugg{position:absolute;left:5%;right:5%;top:100%;background:#fff;border:1px solid #ddd;border-top:0;z-index:12;max-height:260px;overflow:auto}
+.sugg div{padding:10px 14px;font-size:13px;cursor:pointer;border-bottom:1px solid #f2f2f2}.sugg div:hover{background:#f6f6f4}
+.filterbar{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}.filterchip{background:var(--orange);color:white;border:0;padding:8px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;border-radius:2px}
+.listcontrols{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.listcontrols select,.listcontrols input{padding:9px 10px;border:1px solid #ddd;font-size:12px}
+.modal{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto}
+.modalbox{background:#fff;max-width:960px;width:100%;padding:24px;position:relative;border-radius:2px}
+.modalgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.gallery .main{width:100%;height:340px;object-fit:cover;background:#f0efeb}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.thumbs img{width:64px;height:64px;object-fit:cover;cursor:pointer;border:2px solid transparent}.thumbs img.on{border-color:var(--orange)}
+.specrow{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0;font-size:13px}
+.sizebtns{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.sizebtns button{border:1px solid #222;background:#fff;padding:8px 12px;font-size:11px}.sizebtns button.on{background:#151515;color:#fff}
+.status{padding:3px 8px;font-size:10px;letter-spacing:1px;border-radius:2px;background:#eee}.status.pending{background:#fef3c7}.status.paid{background:#d1fae5}.status.packed{background:#dbeafe}.status.shipped{background:#ede9fe}.status.delivered{background:#d1fae5}.status.cancelled{background:#fee2e2}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--paper);padding:30px 5%}
+.calcbox{background:#fff;padding:22px;border:1px solid var(--line)}.calcbox label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:10px 0 4px}
+.calcbox input,.calcbox select{width:100%;padding:11px;border:1px solid #ddd}
+.comparebar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#151515;color:#fff;padding:12px 18px;z-index:25;display:flex;gap:12px;align-items:center;font-size:12px;box-shadow:0 8px 30px #0005}
+.comparebar button{background:var(--orange);border:0;color:#fff;padding:8px 12px;font-size:11px}
+.cmp-table{width:100%;border-collapse:collapse}.cmp-table th,.cmp-table td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:12px}.cmp-table th{background:#f6f6f4;position:sticky;top:0}
+.related{margin-top:18px;border-top:1px solid #eee;padding-top:16px}.related h4{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.related .products{grid-template-columns:repeat(3,1fr);gap:10px}
+.recently{display:flex;gap:10px;overflow:auto;padding-bottom:10px}.recently .mini{flex:0 0 120px;font-size:11px;cursor:pointer}.recently .mini img{width:120px;height:80px;object-fit:cover}
+.track{display:flex;gap:6px;margin:20px 0;flex-wrap:wrap}.step{flex:1;min-width:110px;padding:10px;background:#f4f3ef;font-size:11px;text-align:center;border-top:3px solid #ddd}.step.done{border-top-color:var(--ok);background:#f0fdf4}
+.notifybox{display:flex;gap:8px;margin-top:8px}.notifybox input{flex:1;padding:8px;border:1px solid #ddd;font-size:12px}
+.chartwrap{position:relative;height:220px;margin:10px 0 30px}.chart{display:flex;align-items:flex-end;gap:6px;height:180px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.chart .bar{flex:1;background:var(--orange);position:relative;min-height:2px}.chart .bar span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:9px;color:#666}
+.chart .bar b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:9px}
+.rolebadge{background:#151515;color:#fff;padding:3px 8px;font-size:10px;letter-spacing:1px}
+.bookgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:0 5% 65px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.table{min-width:640px}.nav{padding:0 4%;height:65px}
+.links{display:none;position:absolute;top:65px;left:0;right:0;background:white;flex-direction:column;gap:0;border-bottom:1px solid var(--line);z-index:20;padding:8px 5%}.links.open{display:flex}
+.links a{padding:12px 0;border-bottom:1px solid var(--line)}.mobile{display:block}
+.hero{min-height:430px;padding:8%}.categories{grid-template-columns:repeat(2,1fr)}.category{height:245px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}.photo{height:230px}.section{padding:45px 4%}
+.split,.calc,.bookgrid{grid-template-columns:1fr}.split img{height:260px}.splittext h2{font-size:34px}
+.cart{left:10px;right:10px;width:auto;top:auto;bottom:10px}
+.modalgrid{grid-template-columns:1fr}.modal{padding:10px}.gallery .main{height:240px}
+.related .products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.category{height:210px}.photo{height:195px}.hero h1{letter-spacing:-2px}}
 </style></head><body>
-<div class="promo">Nimo Bike Shop · Free bike fitting on selected bikes · Find your next ride</div>
-<header class="nav"><div class="logo">NIMO <span>BIKE SHOP</span></div><nav class="links"><a href="#categories">Bikes</a><a href="#gear">Gear & accessories</a><a href="#featured">Featured</a><a href="#about">Our shop</a></nav><div class="actions"><button class="icon mobile" onclick="document.querySelector('.links').style.display='flex'">☰</button><button class="icon" onclick="document.getElementById('search').classList.toggle('hidden')">⌕</button><button class="icon" onclick="openCart()">Bag <span id="count">0</span></button></div></header>
-<div id="search" class="hidden" style="padding:15px 5%"><input id="q" oninput="render()" placeholder="Search bikes, gear, accessories..." style="width:100%;padding:13px;border:1px solid #ddd"></div>
-<section class="section" id="categories"><div class="head"><div><div class="eyebrow">Choose your ride</div><h2>Shop by riding style</h2><p class="muted">The right bike for wherever you're going.</p></div></div><div class="categories" id="catcards">
-<a class="category" href="#featured"><img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=700&q=85"><div><h3>Mountain Bikes</h3><span>Trail ready ↗</span></div></a>
-<a class="category" href="#featured"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85"><div><h3>Road Bikes</h3><span>Built for speed ↗</span></div></a>
-<a class="category" href="#featured"><img src="https://images.unsplash.com/photo-1507035895480-2b239d6bbf5c?auto=format&fit=crop&w=700&q=85"><div><h3>City & Hybrid</h3><span>Everyday rides ↗</span></div></a>
-<a class="category" href="#gear"><img src="https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85" onerror="this.src='https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85'"><div><h3>Gear & Parts</h3><span>Ride equipped ↗</span></div></a>
-</div></section>
+<a href="#categories" class="skip">Skip to content</a>
+<div class="promo" id="promoBar" aria-live="polite">Nimo Bike Shop · Free bike fitting on selected bikes · Find your next ride</div>
+<header class="nav"><div class="logo" id="headerLogo">NIMO <span>BIKE SHOP</span></div>
+<nav class="links" id="navLinks" aria-label="Main">
+<a href="#categories" onclick="closeNav()">Bikes</a><a href="#gear" onclick="closeNav()">Gear</a><a href="#featured" onclick="closeNav()">Featured</a><a href="#calc" onclick="closeNav()">Size guide</a><a href="#book" onclick="closeNav()">Book fitting</a><a href="#track" onclick="closeNav()">Track order</a><a href="#wishlist" onclick="closeNav()">Saved</a>
+</nav>
+<div class="actions"><button class="icon mobile" onclick="toggleNav()" aria-label="Menu">☰</button><button class="icon" onclick="toggleSearch()" aria-label="Search">⌕</button><button class="icon" onclick="openCart()" aria-label="Bag">Bag <span id="count" aria-live="polite">0</span></button></div></header>
+<div id="search" class="hidden searchwrap"><input id="q" oninput="onSearchInput()" onkeydown="onSearchKey(event)" placeholder="Search bikes, gear, accessories..." autocomplete="off" aria-label="Search products"><div id="sugg" class="sugg hidden" role="listbox"></div><div class="filterbar" id="filterbar" style="display:none"><span class="muted">Filtering by category:</span><button class="filterchip" id="filterchip" onclick="clearFilter()">Clear ✕</button></div></div>
+<section class="section" id="categories"><div class="head"><div><div class="eyebrow">Choose your ride</div><h2>Shop by riding style</h2><p class="muted">The right bike for wherever you're going.</p></div></div><div class="categories" id="catcards"></div></section>
 <section class="hero"><div class="heroText"><div class="eyebrow">Made for the miles ahead</div><h1>FIND YOUR<br>FREEDOM.<br>RIDE OUT.</h1><p>From city commutes to rugged trails. Explore quality bicycles and riding essentials built for every kind of adventure.</p><button class="btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore bikes ↗</button></div></section>
-
-<section class="section" id="featured"><div class="head"><div><div class="eyebrow">Shop favourites</div><h2>Featured rides</h2><p class="muted">Our picks for your next adventure.</p></div></div><div class="products" id="products"></div></section>
-<section class="split" id="about"><img src="https://images.unsplash.com/photo-1541625602330-2277b4c46182?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://images.unsplash.com/photo-1541625602330-2277b4c46182?auto=format&fit=crop&w=1000&q=85'"><div class="splittext"><div class="eyebrow">More than a bike shop</div><h2>YOUR RIDE.<br>YOUR ADVENTURE.</h2><p class="muted">Whether you're chasing trails, commuting across town or starting your cycling journey, we're here to help you find the perfect fit.</p><button class="btn" style="align-self:flex-start" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Find your bike</button></div></section>
+<section class="section" id="featured"><div class="head"><div><div class="eyebrow">Shop favourites</div><h2>Featured rides</h2><p class="muted">Our picks for your next adventure.</p></div><div class="listcontrols">
+<select id="sort" onchange="render()" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price_asc">Price: Low → High</option><option value="price_desc">Price: High → Low</option><option value="name">Name A–Z</option><option value="stock">In stock first</option></select>
+<label style="font-size:12px"><input type="checkbox" id="instockOnly" onchange="render()"> In stock only</label>
+<input type="number" id="minPrice" placeholder="Min KSh" oninput="render()" style="width:100px">
+<input type="number" id="maxPrice" placeholder="Max KSh" oninput="render()" style="width:100px">
+</div></div><div class="products" id="products"></div></section>
+<section class="split" id="about"><img src="https://images.unsplash.com/photo-1541625602330-2277b4c46182?auto=format&fit=crop&w=1000&q=85" alt="Cyclist on a trail"><div class="splittext"><div class="eyebrow">More than a bike shop</div><h2>YOUR RIDE.<br>YOUR ADVENTURE.</h2><p class="muted">Whether you're chasing trails, commuting across town or starting your cycling journey, we're here to help you find the perfect fit.</p><button class="btn" style="align-self:flex-start" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Find your bike</button></div></section>
+<section class="calc" id="calc"><div><div class="eyebrow">Fit guide</div><h2 style="font-size:34px;margin:8px 0">Find your frame size</h2><p class="muted">Enter your height and inseam. We'll suggest a starting frame size — a full bike fitting at the shop confirms it.</p></div>
+<div class="calcbox"><label for="riderH">Height (cm)</label><input id="riderH" type="number" min="120" max="220" placeholder="e.g. 175">
+<label for="riderIn">Inseam (cm)</label><input id="riderIn" type="number" min="50" max="110" placeholder="e.g. 82">
+<label for="riderStyle">Riding style</label><select id="riderStyle"><option value="road">Road</option><option value="mtb">Mountain bike</option><option value="hybrid">City / Hybrid</option></select>
+<button class="btn" style="margin-top:14px;width:100%" onclick="calcSize()">Calculate size</button>
+<p id="calcResult" class="muted" style="margin-top:14px" aria-live="polite"></p></div></section>
 <section class="section" id="gear"><div class="head"><div><div class="eyebrow">Complete your setup</div><h2>Ride essentials</h2><p class="muted">Safety, comfort and performance for every ride.</p></div></div><div class="products" id="gearproducts"></div></section>
-<section class="admin hidden" id="admin"><div class="adminbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap"><div><div class="eyebrow">Nimo Bike Shop · Management</div><h2>Admin dashboard</h2><p class="muted">Admin workspace · demo data is saved in this browser</p></div><button class="smallbtn" onclick="adminLogout()">Sign out</button></div><div class="stats" id="stats"></div><div class="tabs"><button class="smallbtn" onclick="adminTab('products')">Products & stock</button><button class="smallbtn" onclick="adminTab('cards')">Shop cards</button><button class="smallbtn" onclick="adminTab('orders')">Orders & close sale</button><button class="smallbtn" onclick="adminTab('sales')">Record sale</button><button class="smallbtn" onclick="adminTab('history')">Sales history</button><button class="smallbtn" onclick="adminTab('staff')">Staff & roles</button><button class="smallbtn" onclick="adminTab('customize')">Page customization</button><button class="smallbtn" onclick="adminTab('security')">Security / PIN</button></div><div id="admincontent"></div></div></section>
-<div id="login" class="login hidden"><div class="loginbox"><button class="close" onclick="document.getElementById('login').classList.add('hidden')">✕</button><div class="eyebrow">Restricted workspace</div><h2>Admin sign in</h2><p class="muted">Enter your admin PIN to continue.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN" onkeydown="if(event.key==='Enter')checkPin()"><button class="btn" onclick="checkPin()">Sign in</button><p id="pinmsg" class="muted"></p></div></div>
-<footer class="footer"><div><div class="logo">NIMO <span>BIKE SHOP</span></div><p>Find your freedom. Ride out.</p></div><div><b>Shop</b><p>Bikes · Accessories · Gear</p></div><div><b>Location</b><p id="flocation">Nairobi, Kenya</p><p id="fhours" class="muted" style="color:#aaa"></p><p id="fmapwrap"></p></div><div><b>Socials & care</b><div id="fsocials" style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0"></div><p>Contact · Delivery · Bike sizing</p></div><div><b>Staff access</b><p><button class="smallbtn" onclick="adminLogin()">Admin sign in</button></p></div><p id="fcopyright">© Nimo Bike Shop · Cycling store demo</p></footer>
-<div id="cart" class="cart hidden"><b>Your bag</b><button style="float:right;border:0;background:none" onclick="document.getElementById('cart').classList.add('hidden')">✕</button><div id="cartitems"></div><p id="total"></p><button class="btn" style="width:100%" onclick="openCheckout()">Proceed to checkout</button><button class="wa-btn" onclick="checkoutWhatsApp()">Order on WhatsApp</button></div>
+<section class="section hidden" id="recentSection"><div class="head"><div><div class="eyebrow">Pick up where you left off</div><h2>Recently viewed</h2></div></div><div class="recently" id="recently"></div></section>
+<section class="section hidden" id="wishlist"><div class="head"><div><div class="eyebrow">Saved for later</div><h2>Your wishlist</h2><p class="muted" id="wishCount"></p></div></div><div class="products" id="wishProducts"></div></section>
+<section class="section" id="track"><div class="head"><div><div class="eyebrow">Order status</div><h2>Track your order</h2><p class="muted">Enter your order number (e.g. NIMO-2026-0001).</p></div></div>
+<div class="form" style="max-width:520px"><input id="trackNo" placeholder="NIMO-2026-0001"><button onclick="trackOrder()">Track</button></div><div id="trackResult"></div></section>
+<section id="book"><div class="section" style="padding-bottom:0"><div class="head"><div><div class="eyebrow">Free bike fitting</div><h2>Book a service or fitting</h2><p class="muted">Pick a time at the shop. We'll confirm by phone/WhatsApp.</p></div></div></div>
+<div class="bookgrid"><div class="calcbox"><label for="bkName">Name</label><input id="bkName" placeholder="Your name">
+<label for="bkPhone">Phone (WhatsApp)</label><input id="bkPhone" placeholder="07XXXXXXXX">
+<label for="bkService">Service</label><select id="bkService"><option>Free bike fitting</option><option>Full tune-up</option><option>Brake & gear service</option><option>Wheel true</option><option>New bike assembly</option></select>
+<label for="bkDate">Date</label><input id="bkDate" type="date"><label for="bkSlot">Time slot</label><select id="bkSlot"><option>09:00</option><option>10:30</option><option>12:00</option><option>14:00</option><option>15:30</option><option>17:00</option></select>
+<button class="btn" style="margin-top:14px;width:100%" onclick="bookService()">Request booking</button><p id="bkMsg" class="muted" aria-live="polite"></p></div>
+<div class="calcbox"><h3 style="margin-top:0">Why book?</h3><p class="muted">A proper fitting reduces injury risk, improves comfort on long rides, and makes your bike safer and faster. Our fitters are trained on road, MTB and hybrid setups.</p><p class="muted">Bookings are saved on this device for the demo. In production they sync to the admin dashboard and send an SMS/WhatsApp confirmation.</p></div></div></section>
+<section class="section" id="register" style="background:var(--paper)"><div class="head"><div><div class="eyebrow">Warranty</div><h2>Register your bike</h2><p class="muted">Register a bike serial number for warranty and service reminders.</p></div></div>
+<div class="form" style="max-width:760px"><input id="regName" placeholder="Your name"><input id="regPhone" placeholder="Phone"><input id="regModel" placeholder="Bike model (e.g. Trail Explorer MTB 29”)"><input id="regSerial" placeholder="Serial number"><button onclick="registerBike()">Register bike</button></div><p id="regMsg" class="muted" aria-live="polite"></p><div id="regList"></div></section>
+<section class="section" id="referral"><div class="head"><div><div class="eyebrow">Share the ride</div><h2>Refer a friend</h2><p class="muted">Share your code — you and your friend each get KSh 500 off.</p></div></div>
+<div class="form" style="max-width:620px"><input id="refName" placeholder="Your name"><input id="refPhone" placeholder="Your phone"><button onclick="makeReferral()">Get my referral code</button></div><div id="refBox" style="margin-top:18px"></div></section>
+<section class="admin hidden" id="admin"><div class="adminbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap"><div><div class="eyebrow">Nimo Bike Shop · Management</div><h2>Admin dashboard</h2><p class="muted">Signed in as <span id="whoami" class="rolebadge">—</span></p></div><button class="smallbtn" onclick="adminLogout()">Sign out</button></div><div class="stats" id="stats"></div><div class="tabs" id="admintabs"></div><div id="admincontent" class="admincontent"></div></div></section>
+<div id="login" class="login hidden" role="dialog" aria-modal="true"><div class="loginbox"><button class="close" onclick="closeLogin()" aria-label="Close">✕</button><div class="eyebrow">Restricted workspace</div><h2>Staff sign in</h2><p class="muted">Demo accounts: owner / manager / sales · PIN 2468</p>
+<select id="loginUser" style="width:100%;padding:12px;border:1px solid #ddd;margin-bottom:10px"><option value="owner">Owner</option><option value="manager">Manager</option><option value="sales">Sales staff</option></select>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')checkPin()"><button class="btn" onclick="checkPin()">Sign in</button><p id="pinmsg" class="muted" aria-live="polite"></p></div></div>
+<footer class="footer"><div><div class="logo" id="footerLogo">NIMO <span>BIKE SHOP</span></div><p id="footerTagline">Find your freedom. Ride out.</p></div><div><b>Shop</b><p>Bikes · Accessories · Gear</p></div><div><b>Customer care</b><p>Contact · Delivery · Bike sizing</p></div><div><b>Staff access</b><p><button class="smallbtn" onclick="adminLogin()">Admin sign in</button></p></div><p class="copy">© Nimo Bike Shop · Cycling store demo</p></footer>
+<div id="cart" class="cart hidden" role="dialog" aria-label="Your bag"><b>Your bag</b><button style="float:right;border:0;background:none" onclick="document.getElementById('cart').classList.add('hidden')" aria-label="Close">✕</button><div id="cartitems"></div><p id="total"></p><button class="btn" style="width:100%" onclick="openCheckout()">Checkout</button></div>
+<div id="pmodal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox" id="pmodalbox"></div></div>
+<div id="checkout" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox" id="checkoutbox" style="max-width:560px"></div></div>
+<div id="comparebar" class="comparebar hidden"><span id="cmpcount"></span><button onclick="openCompare()">Compare</button><button onclick="clearCompare()" style="background:#444">Clear</button></div>
+<div id="compareModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox" id="comparebox" style="max-width:1000px"></div></div>
 <script>
-const demoImages={mtb:'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=700&q=85',road:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85',city:'https://images.unsplash.com/photo-1507035895480-2b239d6bbf5c?auto=format&fit=crop&w=700&q=85',gear:'https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85'};
-let products=JSON.parse(localStorage.getItem('cycle_products')||'null')||[{id:1,name:'Trail Explorer MTB 29”',cat:'Mountain Bikes',price:38500,stock:8,img:demoImages.mtb},{id:2,name:'Velocity Road Bike',cat:'Road Bikes',price:62000,stock:4,img:demoImages.road},{id:3,name:'City Commuter Hybrid',cat:'City & Hybrid',price:29500,stock:10,img:demoImages.city},{id:4,name:'Adventure Gravel Bike',cat:'Road Bikes',price:78000,stock:3,img:demoImages.road},{id:5,name:'Cycling Helmet',cat:'Gear & Parts',price:3500,stock:15,img:demoImages.gear},{id:6,name:'Riding Gloves',cat:'Gear & Parts',price:1200,stock:20,img:demoImages.gear},{id:7,name:'Bike Water Bottle',cat:'Gear & Parts',price:850,stock:25,img:demoImages.gear},{id:8,name:'Compact Bike Pump',cat:'Gear & Parts',price:1800,stock:9,img:demoImages.gear}];
-let sales=JSON.parse(localStorage.getItem('cycle_sales')||'[]'),orders=JSON.parse(localStorage.getItem('nimo_orders')||'[]'),bag=[],logged=false;
-let adminPin=localStorage.getItem('nimo_admin_pin')||'0000';
-let productUpload='',cardUpload='',editCardUpload={};
-let pageSettings=JSON.parse(localStorage.getItem('nimo_page_settings')||'null')||{promo:'Premium cycling essentials · Nairobi, Kenya',heroTitle:'FIND YOUR FREEDOM.\nRIDE OUT.',heroText:'Explore bikes and gear built for every road, trail and everyday adventure.',tagline:'Find your freedom. Ride out.',accent:'#f36c21',background:'#f4f3ef',storeName:'Nimo Bike Shop',whatsapp:'0700770922',autoWhatsappOnAdd:true,location:'Nairobi, Kenya',hours:'Mon–Sat · 8:00 AM – 6:00 PM',mapUrl:'',instagram:'',facebook:'',tiktok:'',youtube:'',strava:''};
-if(!pageSettings.whatsapp)pageSettings.whatsapp='0700770922';
-if(typeof pageSettings.autoWhatsappOnAdd!=='boolean')pageSettings.autoWhatsappOnAdd=true;
-let shopCards=JSON.parse(localStorage.getItem('nimo_shop_cards')||'null')||[{title:'Mountain Bikes',desc:'Trail ready',cat:'Mountain Bikes',img:demoImages.mtb},{title:'Road Bikes',desc:'Built for speed',cat:'Road Bikes',img:demoImages.road},{title:'City & Hybrid',desc:'Everyday rides',cat:'City & Hybrid',img:demoImages.city},{title:'Gear & Parts',desc:'Ride equipped',cat:'Gear & Parts',img:demoImages.gear}];
-function normalizeWhatsApp(num){let d=String(num||'0700770922').replace(/\D/g,'');if(d.startsWith('0'))d='254'+d.slice(1);return d||'254700770922'}
-function buildWhatsAppMessage(items){const store=pageSettings.storeName||'Nimo Bike Shop';const lines=items.map((x,i)=>`${i+1}. ${x.name} — KSh ${Number(x.price).toLocaleString()}`);const total=items.reduce((a,x)=>a+Number(x.price),0);return `Hello ${store}, I would like to order:\n${lines.join('\n')}\nTotal: KSh ${total.toLocaleString()}`}
-function openWhatsAppForItems(items){if(!items.length)return;const phone=normalizeWhatsApp(pageSettings.whatsapp);const text=encodeURIComponent(buildWhatsAppMessage(items));window.open(`https://wa.me/${phone}?text=${text}`,'_blank','noopener,noreferrer')}
-function checkoutWhatsApp(){if(!bag.length)return alert('Your bag is empty.');openWhatsAppForItems(bag)}
-function renderShopCards(){document.getElementById('catcards').innerHTML=shopCards.map(c=>`<a class="category" href="#featured" onclick="filterCategory('${c.cat}')"><img src="${c.img}" alt="${c.title}" onerror="this.src='${demoImages.road}'"><div><h3>${c.title}</h3><span>${c.desc} ↗</span></div></a>`).join('')}
-function save(){localStorage.setItem('cycle_products',JSON.stringify(products));localStorage.setItem('cycle_sales',JSON.stringify(sales));localStorage.setItem('nimo_orders',JSON.stringify(orders));localStorage.setItem('nimo_shop_cards',JSON.stringify(shopCards));localStorage.setItem('nimo_page_settings',JSON.stringify(pageSettings))}
-function safeUrl(u){if(!u)return'';const s=String(u).trim();if(/^https?:\/\//i.test(s))return s;if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(s))return'https://'+s;return''}
-function applyPageSettings(){document.querySelector('.promo').textContent=pageSettings.promo;document.querySelector('.hero h1').innerText=pageSettings.heroTitle;document.querySelector('.hero p').textContent=pageSettings.heroText;document.querySelectorAll('.footer .logo')[0].innerText=pageSettings.storeName;document.querySelector('.footer > div:first-child p').textContent=pageSettings.tagline;document.documentElement.style.setProperty('--orange',pageSettings.accent);document.documentElement.style.setProperty('--paper',pageSettings.background);document.title=pageSettings.storeName+' — Ride Beyond';
-const locEl=document.getElementById('flocation');if(locEl)locEl.textContent=pageSettings.location||'Nairobi, Kenya';
-const hrsEl=document.getElementById('fhours');if(hrsEl)hrsEl.textContent=pageSettings.hours||'';
-const mapWrap=document.getElementById('fmapwrap');const mapHref=safeUrl(pageSettings.mapUrl);if(mapWrap)mapWrap.innerHTML=mapHref?`<a href="${mapHref}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-size:12px">View map ↗</a>`:'';
-const socials=[['Instagram',pageSettings.instagram],['Facebook',pageSettings.facebook],['TikTok',pageSettings.tiktok],['YouTube',pageSettings.youtube],['Strava',pageSettings.strava]].map(([label,url])=>{const h=safeUrl(url);return h?`<a href="${h}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-size:12px">${label}</a>`:''}).filter(Boolean).join('');
-const socEl=document.getElementById('fsocials');if(socEl)socEl.innerHTML=socials||'<span style="color:#aaa;font-size:12px">Add links in Admin</span>';
-const copyEl=document.getElementById('fcopyright');if(copyEl)copyEl.textContent=`© ${pageSettings.storeName||'Nimo Bike Shop'} · Cycling store`;}
-function cards(arr,id){let q=(document.getElementById('q')?.value||'').toLowerCase();document.getElementById(id).innerHTML=arr.filter(x=>(x.name+x.cat).toLowerCase().includes(q)).map(x=>`<div class="product"><div class="photo"><img src="${x.img}" alt="${x.name}" onerror="this.src='${demoImages.road}'"><span class="tag">RIDE READY</span></div><h4>${x.name}</h4><div class="muted">${x.cat}</div><p class="price">KSh ${Number(x.price).toLocaleString()}</p><p class="muted">${x.stock??'Available'} in stock</p><button class="smallbtn" ${x.stock<=0?'disabled':''} onclick="addBag(${x.id})">Add to bag +</button></div>`).join('')}
-function render(){cards(products.filter(x=>x.cat!=='Gear & Parts'),'products');cards(products.filter(x=>x.cat==='Gear & Parts'),'gearproducts');renderShopCards();if(logged&&document.getElementById('admincontent').dataset.tab)adminTab(document.getElementById('admincontent').dataset.tab)}
-function filterCategory(cat){setTimeout(()=>{document.getElementById('q').value=cat;render();document.getElementById('featured').scrollIntoView({behavior:'smooth'})},50)}
-function addBag(id){let x=products.find(p=>p.id===id);if(!x||x.stock<=0)return alert('Out of stock');bag.push(x);update();if(pageSettings.autoWhatsappOnAdd){openWhatsAppForItems([x])}}
-function groupedBag(){const map=new Map();bag.forEach(p=>{const cur=map.get(p.id)||{product:p,qty:0};cur.qty+=1;map.set(p.id,cur)});return Array.from(map.values())}
-function changeBagQty(id,delta){if(delta>0){const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return alert('Out of stock');const curQty=bag.filter(x=>x.id===id).length;if(curQty>=p.stock)return alert('No more stock available.');bag.push(p)}else{const idx=bag.findIndex(x=>x.id===id);if(idx!==-1)bag.splice(idx,1)}update()}
-function update(){const items=groupedBag();document.getElementById('count').textContent=bag.length;document.getElementById('cartitems').innerHTML=items.length?items.map(({product:x,qty})=>`<div class="cart-row"><div><b>${x.name}</b><div class="muted">KSh ${Number(x.price).toLocaleString()} each</div></div><div class="cart-qty"><button onclick="changeBagQty(${x.id},-1)">-</button><span>${qty}</span><button onclick="changeBagQty(${x.id},1)">+</button></div></div>`).join(''):'<p class="muted">Your bag is empty.</p>';document.getElementById('total').textContent='Total: KSh '+bag.reduce((a,x)=>a+Number(x.price),0).toLocaleString()}
-function openCart(){update();document.getElementById('cart').classList.toggle('hidden')}
-function adminLogin(){document.getElementById('login').classList.remove('hidden');document.getElementById('pin').focus()}
-function checkPin(){const pin=document.getElementById('pin').value;if(pin===adminPin){logged=true;document.getElementById('pinmsg').textContent='';document.getElementById('login').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');adminTab('products');setTimeout(()=>document.getElementById('admin').scrollIntoView({behavior:'smooth',block:'start'}),80)}else{document.getElementById('pinmsg').textContent='Incorrect PIN. Please try again.';document.getElementById('pin').focus()}}
-function adminLogout(){logged=false;document.getElementById('admin').classList.add('hidden')}
-function dropzoneHTML(id,label,previewSrc,onChangeFn){return `<label class="dropzone" id="${id}_zone" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="event.preventDefault();this.classList.remove('dragover');handleDropFiles(event.dataTransfer.files,'${onChangeFn}','${id}')"><input id="${id}" type="file" accept="image/*" style="display:none" onchange="${onChangeFn}(this,'${id}')"><div><b>${label}</b></div><div class="muted" style="margin:6px 0">Click to upload or drag and drop an image (any size)</div><div id="${id}_status" class="muted">${previewSrc?`<img class="thumb-preview" src="${previewSrc}" alt="Preview">`:'No file selected'}</div></label>`}
-function handleDropFiles(files,fnName,inputId){if(!files||!files.length)return;const input=document.getElementById(inputId);if(input){try{const dt=new DataTransfer();dt.items.add(files[0]);input.files=dt.files}catch(_){}}if(typeof window[fnName]==='function')window[fnName]({files},inputId)}
-function readImageFile(file,cb,statusId){if(!file)return;if(!file.type||!file.type.startsWith('image/'))return alert('Please choose a valid image file.');const r=new FileReader();r.onload=()=>{cb(r.result);const el=document.getElementById(statusId);if(el)el.innerHTML=`<img class="thumb-preview" src="${r.result}" alt="Preview"> Ready`};r.readAsDataURL(file)}
-function uploadProductImage(input,statusId='pimgfile'){const f=input.files&&input.files[0];readImageFile(f,res=>{productUpload=res},statusId+'_status')}
-function uploadCardImage(input,statusId='cimgfile'){const f=input.files&&input.files[0];readImageFile(f,res=>{cardUpload=res},statusId+'_status')}
-function uploadEditCardImage(input,idx){const f=input.files&&input.files[0];readImageFile(f,res=>{editCardUpload[idx]=res},`card_edit_status_${idx}`)}
-function applyEditCardImage(idx){if(!editCardUpload[idx])return alert('Drop or upload a new image first.');shopCards[idx].img=editCardUpload[idx];delete editCardUpload[idx];save();renderShopCards();adminTab('cards')}
-
-function openCheckout(){if(!bag.length)return alert('Your bag is empty.');const items=groupedBag();const total=bag.reduce((a,x)=>a+Number(x.price),0);document.getElementById('co_summary').innerHTML=items.map(({product:p,qty})=>`<div>${qty} × ${p.name} — KSh ${(p.price*qty).toLocaleString()}</div>`).join('')+`<hr style="border:0;border-top:1px solid #ddd;margin:8px 0"><b>Total: KSh ${total.toLocaleString()}</b>`;document.getElementById('co_msg').textContent='';toggleDeliveryFields();document.getElementById('checkoutModal').classList.remove('hidden')}
-function closeCheckout(){document.getElementById('checkoutModal').classList.add('hidden')}
-function toggleDeliveryFields(){const m=document.getElementById('co_method').value;document.getElementById('co_address_wrap').style.display=m==='Delivery'?'block':'none'}
-function submitCheckout(sendWa){if(!bag.length)return alert('Your bag is empty.');const name=document.getElementById('co_name').value.trim();const phone=document.getElementById('co_phone').value.trim();const method=document.getElementById('co_method').value;const address=document.getElementById('co_address').value.trim();const payment=document.getElementById('co_payment').value;const notes=document.getElementById('co_notes').value.trim();if(!name||!phone)return alert('Please enter your name and phone/WhatsApp number.');if(method==='Delivery'&&!address)return alert('Please enter a delivery address.');const items=groupedBag().map(({product:p,qty})=>({id:p.id,name:p.name,price:Number(p.price),qty}));const total=items.reduce((a,x)=>a+x.price*x.qty,0);const order={id:'ORD-'+Date.now().toString().slice(-6),date:new Date().toISOString(),customer:name,phone,method,address:method==='Delivery'?address:'Store pickup',payment,notes,items,total,status:'Open',closedAt:null,closedBy:null};orders.push(order);save();if(sendWa){const phoneWa=normalizeWhatsApp(pageSettings.whatsapp);const lines=items.map((x,i)=>`${i+1}. ${x.qty}x ${x.name} — KSh ${(x.price*x.qty).toLocaleString()}`);const msg=`Hello ${pageSettings.storeName||'Nimo Bike Shop'}, Order ${order.id} from ${name} (${phone}):\n${lines.join('\n')}\nTotal: KSh ${total.toLocaleString()}\n${method}: ${order.address}\nPayment: ${payment}`;window.open(`https://wa.me/${phoneWa}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer')}bag=[];update();document.getElementById('cart').classList.add('hidden');closeCheckout();alert(`Order ${order.id} placed! Admin can now review and close the sale.`)}
-function closeOrderSale(orderId,finalPayment){const ord=orders.find(o=>o.id===orderId);if(!ord||ord.status!=='Open')return;const pay=finalPayment||ord.payment||'M-Pesa';for(const it of ord.items){const prod=products.find(p=>p.id===it.id);if(prod){if(prod.stock<it.qty)return alert(`Insufficient stock for ${prod.name} (${prod.stock} left).`);}}for(const it of ord.items){const prod=products.find(p=>p.id===it.id);if(prod)prod.stock-=it.qty;sales.push({date:new Date().toISOString(),orderId:ord.id,product:`${it.name} (x${it.qty})`,items:it.qty,total:it.price*it.qty,customer:`${ord.customer} (${ord.phone})`,payment:pay});}ord.payment=pay;ord.status='Closed';ord.closedAt=new Date().toISOString();ord.closedBy='Admin';save();render();adminTab('orders');alert(`Sale closed for ${ord.id}. Stock deducted and added to Sales history.`)}
-function cancelOrder(orderId){const ord=orders.find(o=>o.id===orderId);if(!ord||ord.status!=='Open')return;if(!confirm(`Cancel order ${ord.id}?`))return;ord.status='Cancelled';ord.closedAt=new Date().toISOString();save();adminTab('orders')}
-
-function adminTab(tab){if(!logged)return;let total=sales.reduce((a,s)=>a+s.total,0);let openOrders=orders.filter(o=>o.status==='Open').length;let c=document.getElementById('admincontent');c.dataset.tab=tab;document.getElementById('stats').innerHTML=`<div class="stat"><span class="muted">Closed revenue</span><b>KSh ${total.toLocaleString()}</b></div><div class="stat"><span class="muted">Open orders</span><b>${openOrders}</b></div><div class="stat"><span class="muted">Products listed</span><b>${products.length}</b></div><div class="stat"><span class="muted">Low stock (≤ 3)</span><b>${products.filter(p=>p.stock<=3).length}</b></div>`;
-if(tab==='customize'){c.innerHTML=`<h3>Full storefront customization & WhatsApp controls</h3><p class="muted">Edit homepage content, brand name, colors, WhatsApp cart behavior, location details, and social links. URL image inputs are disabled; use file upload and drag-and-drop.</p><div class="form"><label>Store name<input id="sname" value="${pageSettings.storeName||''}"></label><label>Announcement bar<input id="spromo" value="${pageSettings.promo||''}"></label><label>Hero headline<textarea id="stitle" rows="3">${pageSettings.heroTitle||''}</textarea></label><label>Hero description<textarea id="stext" rows="3">${pageSettings.heroText||''}</textarea></label><label>Footer tagline<input id="stag" value="${pageSettings.tagline||''}"></label><label>WhatsApp number<input id="swhatsapp" value="${pageSettings.whatsapp||'0700770922'}" placeholder="0700770922"></label><label style="display:flex;align-items:center;gap:8px"><input id="sautowa" type="checkbox" ${pageSettings.autoWhatsappOnAdd?'checked':''}> Open WhatsApp immediately when customer adds to bag</label><label>Location / Address<input id="slocation" value="${pageSettings.location||''}" placeholder="e.g. Ngong Road, Nairobi"></label><label>Opening hours<input id="shours" value="${pageSettings.hours||''}" placeholder="e.g. Mon–Sat · 8:00 AM – 6:00 PM"></label><label>Google Maps link<input id="smap" value="${pageSettings.mapUrl||''}" placeholder="https://maps.google.com/..."></label><label>Instagram URL<input id="sinsta" value="${pageSettings.instagram||''}" placeholder="https://instagram.com/..."></label><label>Facebook URL<input id="sfb" value="${pageSettings.facebook||''}" placeholder="https://facebook.com/..."></label><label>TikTok URL<input id="stiktok" value="${pageSettings.tiktok||''}" placeholder="https://tiktok.com/..."></label><label>YouTube URL<input id="syt" value="${pageSettings.youtube||''}" placeholder="https://youtube.com/..."></label><label>Strava URL<input id="sstrava" value="${pageSettings.strava||''}" placeholder="https://strava.com/..."></label><label>Accent color<input id="saccent" type="color" value="${pageSettings.accent||'#f36c21'}"></label><label>Page background<input id="sbg" type="color" value="${pageSettings.background||'#f4f3ef'}"></label><button onclick="savePageSettings()">Save & apply page design</button></div>`}
-if(tab==='products'){c.innerHTML=`<h3>Add product / update inventory</h3><div class="form"><input id="pname" placeholder="Product name"><select id="pcat"><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select><input id="pprice" type="number" placeholder="Price KSh"><input id="pstock" type="number" placeholder="Stock quantity">${dropzoneHTML('pimgfile','Product photo (file upload / drag & drop)',productUpload,'uploadProductImage')}<button onclick="addProduct()">Save product</button></div><table class="table"><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody>${products.map(p=>`<tr><td><img class="thumb-preview" src="${p.img}" alt="${p.name}"></td><td>${p.name}</td><td>${p.cat}</td><td>KSh ${p.price.toLocaleString()}</td><td>${p.stock}</td><td><button class="smallbtn" onclick="editProduct(${p.id})">Edit</button> <button class="smallbtn" onclick="editStock(${p.id})">Stock</button> <button class="smallbtn" onclick="delProduct(${p.id})">Delete</button></td></tr>`).join('')}</tbody></table>`}
-if(tab==='orders'){c.innerHTML=`<h3>Orders & sale closing</h3><p class="muted">Review customer checkout orders, confirm payment method, and close the sale to deduct stock and record revenue.</p><table class="table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Fulfillment</th><th>Status</th><th>Close sale</th></tr></thead><tbody>${orders.slice().reverse().map(o=>{const badge=o.status==='Closed'?'badge-closed':o.status==='Cancelled'?'badge-cancelled':'badge-open';const itemsTxt=o.items.map(i=>`${i.qty}× ${i.name}`).join(', ');const actions=o.status==='Open'?`<select id="pay_${o.id}" style="padding:5px;margin-right:4px"><option ${o.payment==='M-Pesa'?'selected':''}>M-Pesa</option><option ${o.payment==='Cash on delivery'?'selected':''}>Cash on delivery</option><option ${o.payment==='Bank transfer'?'selected':''}>Bank transfer</option><option ${o.payment==='Card'?'selected':''}>Card</option></select><button class="smallbtn" onclick="closeOrderSale('${o.id}',document.getElementById('pay_${o.id}').value)">Close sale</button> <button class="smallbtn" onclick="cancelOrder('${o.id}')">Cancel</button>`:`<span class="muted">${o.payment} · ${o.closedAt?new Date(o.closedAt).toLocaleDateString():''}</span>`;return `<tr><td><b>${o.id}</b><div class="muted">${new Date(o.date).toLocaleString()}</div></td><td>${o.customer}<div class="muted">${o.phone}</div></td><td>${itemsTxt}${o.notes?`<div class="muted">Note: ${o.notes}</div>`:''}</td><td><b>KSh ${Number(o.total).toLocaleString()}</b></td><td>${o.method}<div class="muted">${o.address}</div></td><td><span class="badge ${badge}">${o.status}</span></td><td>${actions}</td></tr>`}).join('')||'<tr><td colspan="7">No checkout orders yet.</td></tr>'}</tbody></table>`}
-if(tab==='sales'){c.innerHTML=`<h3>Record a store sale</h3><div class="form"><select id="saleprod">${products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${p.name} · KSh ${p.price.toLocaleString()} · ${p.stock} left</option>`).join('')}</select><input id="saleqty" type="number" min="1" value="1" placeholder="Quantity"><input id="salecustomer" placeholder="Customer (optional)"><select id="salepay"><option>Cash</option><option>M-Pesa</option><option>Card</option><option>Bank transfer</option></select><button onclick="recordSale()">Record sale</button></div><p class="muted">Recording a sale automatically reduces stock and adds it to the sales history.</p>`}
-if(tab==='history'){c.innerHTML=`<h3>Sales history</h3><table class="table"><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Customer</th><th>Payment</th><th>Total</th></tr></thead><tbody>${sales.slice().reverse().map(s=>`<tr><td>${new Date(s.date).toLocaleString()}</td><td>${s.product}</td><td>${s.items}</td><td>${s.customer||'Walk-in'}</td><td>${s.payment}</td><td>KSh ${s.total.toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="6">No sales recorded yet.</td></tr>'}</tbody></table><button class="smallbtn" onclick="exportSales()">Export CSV</button>`}
-if(tab==='cards'){c.innerHTML=`<h3>Create new storefront card</h3><p class="muted">Create new category or collection cards on the homepage. Upload or drag and drop an image from your device. No URL inputs are used.</p><div class="form"><input id="ctitle" placeholder="Card title"><input id="cdesc" placeholder="Short description"><select id="ccat"><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option><option value="__custom__">Custom category...</option></select><input id="ccat_custom" placeholder="Custom category filter (optional)"><label style="display:flex;align-items:center;gap:6px;font-size:12px"><input id="crequire_img" type="checkbox"> Require uploaded image</label>${dropzoneHTML('cimgfile','Card photo (click to upload or drag & drop)',cardUpload,'uploadCardImage')}<button onclick="addShopCard()">Create card</button></div><h3 style="margin-top:24px">Existing storefront cards</h3><table class="table"><thead><tr><th>Preview</th><th>Card</th><th>Description</th><th>Category</th><th>Replace image</th><th>Action</th></tr></thead><tbody>${shopCards.map((x,i)=>`<tr><td><img class="thumb-preview" src="${x.img}" alt="${x.title}"></td><td>${x.title}</td><td class="muted">${x.desc||''}</td><td>${x.cat}</td><td>${dropzoneHTML('card_edit_'+i,'Click to upload or drag & drop new image',editCardUpload[i]||'','uploadEditCardImage')}<button class="smallbtn" style="margin-top:6px" onclick="applyEditCardImage(${i})">Apply image</button></td><td><button class="smallbtn" onclick="editShopCard(${i})">Edit text</button> <button class="smallbtn" onclick="deleteShopCard(${i})">Remove</button></td></tr>`).join('')}</tbody></table>`}
-if(tab==='security'){c.innerHTML=`<h3>Admin security</h3><p>Change the PIN used to access the admin workspace.</p><div class="form"><input id="oldpin" type="password" inputmode="numeric" placeholder="Current PIN"><input id="newpin" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN (4–8 digits)"><input id="confpin" type="password" inputmode="numeric" maxlength="8" placeholder="Confirm new PIN"><button onclick="changeAdminPin()">Update PIN</button></div><p class="muted">Initial PIN is 0000. Set a new PIN after your first sign-in.</p>`}
-if(tab==='staff'){c.innerHTML=`<h3>Staff & permissions · demo</h3><table class="table"><thead><tr><th>Role</th><th>Access</th></tr></thead><tbody><tr><td>Owner / Admin</td><td>Manage products, stock, cards, WhatsApp settings, sales, staff</td></tr><tr><td>Sales staff</td><td>Record sales and view product stock</td></tr><tr><td>Storefront visitor</td><td>Browse products and order via WhatsApp</td></tr></tbody></table>`}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const KSH = n => 'KSh ' + Number(n||0).toLocaleString();
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const demoImages = {
+  mtb:'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=700&q=85',
+  road:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85',
+  city:'https://images.unsplash.com/photo-1507035895480-2b239d6bbf5c?auto=format&fit=crop&w=700&q=85',
+  gear:'https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85',
+  fallback:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=85'
+};
+const imgForCat = cat => cat==='Mountain Bikes'?demoImages.mtb:cat==='Road Bikes'?demoImages.road:cat==='City & Hybrid'?demoImages.city:demoImages.gear;
+let products = store.get('cycle_products', null) || [
+  {id:1,name:'Trail Explorer MTB 29”',cat:'Mountain Bikes',price:38500,stock:8,img:demoImages.mtb,images:[demoImages.mtb],desc:'Full-suspension-ready trail hardtail with 29” wheels, 120mm fork and hydraulic disc brakes.',sizes:['S','M','L','XL'],specs:{Frame:'Alloy 6061',Wheels:'29”',Gears:'1×12',Brakes:'Hydraulic disc',Weight:'13.2 kg'}},
+  {id:2,name:'Velocity Road Bike',cat:'Road Bikes',price:62000,stock:4,img:demoImages.road,images:[demoImages.road],desc:'Lightweight alloy road bike built for speed and long rides. Shimano 105 groupset.',sizes:['48','50','52','54','56'],specs:{Frame:'Alloy hydroformed',Wheels:'700c',Gears:'2×11',Brakes:'Caliper',Weight:'9.4 kg'}},
+  {id:3,name:'City Commuter Hybrid',cat:'City & Hybrid',price:29500,stock:10,img:demoImages.city,images:[demoImages.city],desc:'Comfortable upright hybrid with rack mounts, mudguards and puncture-resistant tyres.',sizes:['S','M','L'],specs:{Frame:'Alloy',Wheels:'700c',Gears:'3×8',Brakes:'V-brake',Weight:'11.8 kg'}},
+  {id:4,name:'Adventure Gravel Bike',cat:'Road Bikes',price:78000,stock:3,img:demoImages.road,images:[demoImages.road],desc:'Drop-bar gravel bike with clearance for 45c tyres. Ready for bikepacking.',sizes:['S','M','L','XL'],specs:{Frame:'Alloy',Wheels:'700c',Gears:'1×11',Brakes:'Hydraulic disc',Weight:'10.1 kg'}},
+  {id:5,name:'Cycling Helmet',cat:'Gear & Parts',price:3500,stock:15,img:demoImages.gear,images:[demoImages.gear],desc:'Vented road/MTB helmet with MIPS-style protection and adjustable fit.',sizes:['S/M','L/XL'],specs:{Certification:'CE EN1078',Vents:'22',Weight:'260 g'}},
+  {id:6,name:'Riding Gloves',cat:'Gear & Parts',price:1200,stock:20,img:demoImages.gear,images:[demoImages.gear],desc:'Half-finger padded gloves for comfort on long rides.',sizes:['S','M','L','XL'],specs:{Material:'Synthetic leather + mesh',Padding:'Gel'}},
+  {id:7,name:'Bike Water Bottle',cat:'Gear & Parts',price:850,stock:25,img:demoImages.gear,images:[demoImages.gear],desc:'750ml BPA-free bottle with easy-squeeze valve.',sizes:['750ml'],specs:{Capacity:'750 ml',Material:'BPA-free plastic'}},
+  {id:8,name:'Compact Bike Pump',cat:'Gear & Parts',price:1800,stock:9,img:demoImages.gear,images:[demoImages.gear],desc:'Mini floor pump with gauge, fits Presta and Schrader.',sizes:['One size'],specs:{Max:'120 psi',Valve:'Presta/Schrdr'}}
+];
+products.forEach(p => { if(!p.images) p.images=[p.img]; if(!p.sizes) p.sizes=[]; if(!p.specs) p.specs={}; });
+let sales = store.get('cycle_sales', []);
+let orders = store.get('nimo_orders', []);
+let bookings = store.get('nimo_bookings', []);
+let registrations = store.get('nimo_registrations', []);
+let referrals = store.get('nimo_referrals', []);
+let notifyList = store.get('nimo_notify', []);
+let bag = store.get('nimo_bag', []);
+let wishlist = store.get('nimo_wishlist', []);
+let recentlyViewed = store.get('nimo_recent', []);
+let compareList = [];
+let activeCat = null;
+let logged = false, currentUser = null, currentAdminTab = 'products';
+let pageSettings = store.get('nimo_page_settings', null) || {
+  promo:'Premium cycling essentials · Nairobi, Kenya',
+  heroTitle:'FIND YOUR FREEDOM.\nRIDE OUT.',
+  heroText:'Explore bikes and gear built for every road, trail and everyday adventure.',
+  tagline:'Find your freedom. Ride out.',
+  accent:'#f36c21', background:'#f4f3ef', storeName:'Nimo Bike Shop', whatsapp:'0700770922', autoWhatsappOnAdd:true
+};
+let shopCards = store.get('nimo_shop_cards', null) || [
+  {title:'Mountain Bikes',desc:'Trail ready',cat:'Mountain Bikes',img:demoImages.mtb},
+  {title:'Road Bikes',desc:'Built for speed',cat:'Road Bikes',img:demoImages.road},
+  {title:'City & Hybrid',desc:'Everyday rides',cat:'City & Hybrid',img:demoImages.city},
+  {title:'Gear & Parts',desc:'Ride equipped',cat:'Gear & Parts',img:demoImages.gear}
+];
+const STAFF = {
+  owner:   {name:'Owner',        role:'owner',   pin:'2468'},
+  manager: {name:'Manager',      role:'manager', pin:'2468'},
+  sales:   {name:'Sales staff',  role:'sales',   pin:'2468'}
+};
+const PERMS = {
+  owner:   ['products','cards','sales','history','orders','staff','customize','analytics','bookings','bulk','registrations','referrals'],
+  manager: ['products','cards','sales','history','orders','customize','analytics','bookings','bulk','registrations','referrals'],
+  sales:   ['products','sales','history','orders','bookings']
+};
+function save(){
+  store.set('cycle_products', products);
+  store.set('cycle_sales', sales);
+  store.set('nimo_orders', orders);
+  store.set('nimo_bookings', bookings);
+  store.set('nimo_registrations', registrations);
+  store.set('nimo_referrals', referrals);
+  store.set('nimo_notify', notifyList);
+  store.set('nimo_shop_cards', shopCards);
+  store.set('nimo_page_settings', pageSettings);
+  store.set('nimo_bag', bag);
+  store.set('nimo_wishlist', wishlist);
+  store.set('nimo_recent', recentlyViewed);
 }
-function savePageSettings(){const wa=document.getElementById('swhatsapp').value.trim()||'0700770922';pageSettings={storeName:sname.value.trim()||'Nimo Bike Shop',promo:spromo.value,heroTitle:stitle.value,heroText:stext.value,tagline:stag.value,whatsapp:wa,autoWhatsappOnAdd:document.getElementById('sautowa').checked,location:document.getElementById('slocation').value.trim(),hours:document.getElementById('shours').value.trim(),mapUrl:document.getElementById('smap').value.trim(),instagram:document.getElementById('sinsta').value.trim(),facebook:document.getElementById('sfb').value.trim(),tiktok:document.getElementById('stiktok').value.trim(),youtube:document.getElementById('syt').value.trim(),strava:document.getElementById('sstrava').value.trim(),accent:saccent.value,background:sbg.value};save();applyPageSettings();alert('Storefront, location, social links, and WhatsApp settings saved.')}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;let n=prompt('Product name',p.name);if(n===null)return;let price=prompt('Price in KSh',p.price);if(price===null)return;let cat=prompt('Category',p.cat);if(cat===null)return;p.name=n.trim()||p.name;p.price=Math.max(0,Number(price)||p.price);p.cat=cat;save();render();adminTab('products')}
-function editShopCard(i){let x=shopCards[i];if(!x)return;let title=prompt('Card title',x.title);if(title===null)return;let desc=prompt('Card description',x.desc);if(desc===null)return;let cat=prompt('Card category',x.cat);if(cat===null)return;x.title=title.trim()||x.title;x.desc=desc;x.cat=cat;save();renderShopCards();adminTab('cards')}
-function addShopCard(){let title=document.getElementById('ctitle').value.trim(),selCat=document.getElementById('ccat').value,customCat=document.getElementById('ccat_custom').value.trim(),cat=(selCat==='__custom__'?customCat:selCat)||customCat||title;if(!title)return alert('Enter a card title');if(document.getElementById('crequire_img')?.checked&&!cardUpload)return alert('Upload or drag and drop an image for this card.');shopCards.push({title,desc:document.getElementById('cdesc').value.trim()||'Explore collection',cat,img:cardUpload||demoImages[cat==='Mountain Bikes'?'mtb':cat==='Road Bikes'?'road':cat==='City & Hybrid'?'city':'gear']});cardUpload='';save();renderShopCards();adminTab('cards')}
-function deleteShopCard(i){shopCards.splice(i,1);save();renderShopCards();adminTab('cards')}
-function addProduct(){let name=pname.value.trim(),cat=pcat.value,price=Number(pprice.value),stock=Number(pstock.value),img=productUpload||demoImages[cat==='Mountain Bikes'?'mtb':cat==='Road Bikes'?'road':cat==='City & Hybrid'?'city':'gear'];if(!name||price<=0||stock<0)return alert('Enter a name, positive price and stock quantity.');products.unshift({id:Date.now(),name,cat,price,stock,img});productUpload='';save();render();adminTab('products')}
-function changeAdminPin(){let old=oldpin.value,nw=newpin.value,cf=confpin.value;if(old!==adminPin)return alert('Current PIN is incorrect.');if(!/^\d{4,8}$/.test(nw))return alert('New PIN must be 4–8 digits.');if(nw!==cf)return alert('New PIN and confirmation do not match.');adminPin=nw;localStorage.setItem('nimo_admin_pin',adminPin);alert('Admin PIN updated. Keep it private.');adminTab('security')}
-function editStock(id){let p=products.find(x=>x.id===id),v=prompt('Set stock quantity for '+p.name,p.stock);if(v!==null&&Number(v)>=0){p.stock=Number(v);save();render()}}
-function delProduct(id){if(confirm('Delete this product from the store?')){products=products.filter(p=>p.id!==id);save();render()}}
-function recordSale(){let p=products.find(x=>x.id===Number(saleprod.value)),qty=Number(saleqty.value);if(!p||qty<1||qty>p.stock)return alert('Check product and available quantity.');sales.push({date:new Date().toISOString(),product:p.name,items:qty,total:qty*p.price,customer:salecustomer.value,payment:salepay.value});p.stock-=qty;save();adminTab('sales');render();alert('Sale recorded and stock updated.')}
-function exportSales(){let csv='Date,Product,Quantity,Customer,Payment,Total\n'+sales.map(s=>[s.date,s.product,s.items,s.customer,s.payment,s.total].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='nimo-bike-shop-sales.csv';a.click()}
-document.getElementById('login').classList.add('hidden');
-document.getElementById('admin').classList.add('hidden');
-applyPageSettings();render();
-</script>
-<div id="checkoutModal" class="modal-backdrop hidden">
-  <div class="modal-card">
-    <button style="float:right;border:0;background:none;font-size:18px" onclick="closeCheckout()">✕</button>
-    <div class="eyebrow">Customer checkout</div>
-    <h2 style="margin:6px 0 14px">Complete your order</h2>
-    <div id="co_summary" style="background:#f9f9f7;padding:12px;border:1px solid var(--line);margin-bottom:14px;font-size:13px"></div>
-    <label>Full name *<input id="co_name" placeholder="e.g. Kennedy Nato"></label>
-    <label>Phone / WhatsApp *<input id="co_phone" placeholder="e.g. 0700770922"></label>
-    <label>Fulfillment method
-      <select id="co_method" onchange="toggleDeliveryFields()">
-        <option value="Delivery">Delivery</option>
-        <option value="Pickup">Store pickup</option>
-      </select>
-    </label>
-    <div id="co_address_wrap">
-      <label>Delivery address / area *<input id="co_address" placeholder="e.g. Kiserian / Ngong Road, Nairobi"></label>
+function saveBag(){ store.set('nimo_bag', bag); }
+function saveWish(){ store.set('nimo_wishlist', wishlist); }
+function saveRecent(){ store.set('nimo_recent', recentlyViewed); }
+function setLogoText(el, name){
+  const parts = String(name).trim().split(/\s+/);
+  const first = parts.shift() || '';
+  el.innerHTML = esc(first) + (parts.length ? ' <span>' + esc(parts.join(' ')) + '</span>' : '');
+}
+function applyPageSettings(){
+  $('promoBar').textContent = pageSettings.promo;
+  document.querySelector('.hero h1').innerText = pageSettings.heroTitle;
+  document.querySelector('.hero p').textContent = pageSettings.heroText;
+  setLogoText($('headerLogo'), pageSettings.storeName);
+  setLogoText($('footerLogo'), pageSettings.storeName);
+  $('footerTagline').textContent = pageSettings.tagline;
+  document.documentElement.style.setProperty('--orange', pageSettings.accent);
+  document.documentElement.style.setProperty('--paper', pageSettings.background);
+  document.title = pageSettings.storeName + ' — Ride Beyond';
+}
+function renderShopCards(){
+  $('catcards').innerHTML = shopCards.map(c => `
+    <a class="category" href="#featured" onclick="event.preventDefault(); filterCategory('${esc(c.cat)}')">
+      <img src="${esc(c.img)}" alt="${esc(c.title)}" onerror="this.onerror=null;this.src='${demoImages.fallback}'">
+      <div><h3>${esc(c.title)}</h3><span>${esc(c.desc)} ↗</span></div>
+    </a>`).join('');
+}
+const SYNONYMS = {mtb:'mountain', 'mountain':'mtb', road:'road bike', helmet:'helmet', pump:'pump', glove:'gloves'};
+function matchesQuery(x){
+  const q = ($('q').value || '').toLowerCase().trim();
+  if (activeCat && x.cat !== activeCat) return false;
+  if ($('instockOnly') && $('instockOnly').checked && x.stock <= 0) return false;
+  const min = Number($('minPrice')?.value || 0), max = Number($('maxPrice')?.value || Infinity);
+  if (x.price < min || x.price > max) return false;
+  if (!q) return true;
+  const hay = (x.name + ' ' + x.cat + ' ' + (x.desc||'')).toLowerCase();
+  if (hay.includes(q)) return true;
+  for (const [k,v] of Object.entries(SYNONYMS)){ if (q === k && hay.includes(v)) return true; }
+  return false;
+}
+function sortProducts(arr){
+  const s = $('sort')?.value || 'featured';
+  const out = arr.slice();
+  if (s === 'price_asc') out.sort((a,b)=>a.price-b.price);
+  if (s === 'price_desc') out.sort((a,b)=>b.price-a.price);
+  if (s === 'name') out.sort((a,b)=>a.name.localeCompare(b.name));
+  if (s === 'stock') out.sort((a,b)=>(b.stock>0)-(a.stock>0));
+  return out;
+}
+function productCard(x){
+  const inWish = wishlist.includes(x.id);
+  const inCompare = compareList.includes(x.id);
+  return `
+    <div class="product" data-id="${x.id}">
+      <div class="photo" onclick="openProduct(${x.id})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProduct(${x.id})">
+        <img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.onerror=null;this.src='${demoImages.fallback}'">
+        ${x.stock <= 0 ? '<span class="tag low">OUT OF STOCK</span>' : x.stock <= 3 ? '<span class="tag low">LOW STOCK</span>' : '<span class="tag">RIDE READY</span>'}
+        <button class="heart ${inWish?'on':''}" style="position:absolute;top:10px;right:10px" onclick="event.stopPropagation();toggleWish(${x.id})" aria-label="${inWish?'Remove from':'Add to'} wishlist">${inWish?'♥':'♡'}</button>
+      </div>
+      <h4 onclick="openProduct(${x.id})">${esc(x.name)}</h4>
+      <div class="muted">${esc(x.cat)}${x.cat==='Gear & Parts'?'':' · '+esc((x.sizes||[]).join(', '))}</div>
+      <p class="price">${KSH(x.price)}</p>
+      <p class="muted">${x.stock>0?x.stock+' in stock':'Out of stock'}</p>
+      <div class="actionsrow">
+        <button class="smallbtn primary" ${x.stock<=0?'disabled':''} onclick="addBag(${x.id})">Add to bag +</button>
+        <a class="smallbtn wa" href="https://wa.me/254700770922?text=${encodeURIComponent('Hi Nimo, I am interested in '+x.name+' ('+KSH(x.price)+').')}" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="smallbtn" onclick="toggleCompare(${x.id})">${inCompare?'✓ Comparing':'Compare'}</button>
+      </div>
+      ${x.stock<=0?`<div class="notifybox"><input placeholder="Email/phone for restock alert" id="notify-${x.id}"><button class="smallbtn" onclick="notifyMe(${x.id})">Notify me</button></div>`:''}
+    </div>`;
+}
+function cards(arr, id){
+  const filtered = sortProducts(arr.filter(matchesQuery));
+  if (!filtered.length){
+    $(id).innerHTML = `<p class="muted">No products match your search. Try a different category or clear the filter.</p>`;
+    return;
+  }
+  $(id).innerHTML = filtered.map(productCard).join('');
+}
+function render(){
+  const gearCats = ['Gear & Parts'];
+  cards(products.filter(x => !gearCats.includes(x.cat)), 'products');
+  cards(products.filter(x => gearCats.includes(x.cat)), 'gearproducts');
+  renderShopCards();
+  renderWishlist();
+  renderRecentlyViewed();
+  if (logged) adminTab(currentAdminTab, true);
+  const bar = $('filterbar'), chip = $('filterchip');
+  if (activeCat){ bar.style.display='flex'; chip.textContent = activeCat+' ✕'; } else bar.style.display='none';
+}
+function toggleSearch(){ const el=$('search'); el.classList.toggle('hidden'); if(!el.classList.contains('hidden')) $('q').focus(); }
+function onSearchInput(){
+  const q = $('q').value.toLowerCase().trim();
+  render();
+  const s = $('sugg');
+  if (!q){ s.classList.add('hidden'); s.innerHTML=''; return; }
+  const hits = products.filter(p => (p.name+' '+p.cat).toLowerCase().includes(q)).slice(0,6);
+  if (!hits.length){ s.innerHTML = `<div style="cursor:default;color:#777">No matches — try "mountain", "helmet" or "pump".</div>`; s.classList.remove('hidden'); return; }
+  s.innerHTML = hits.map(p => `<div role="option" onclick="pickSuggestion(${p.id})">${esc(p.name)} <span class="muted">· ${esc(p.cat)} · ${KSH(p.price)}</span></div>`).join('');
+  s.classList.remove('hidden');
+}
+function onSearchKey(e){ if (e.key === 'Escape'){ $('sugg').classList.add('hidden'); } }
+function pickSuggestion(id){ $('sugg').classList.add('hidden'); openProduct(id); }
+function filterCategory(cat){ activeCat = cat; $('q').value=''; $('sugg').classList.add('hidden'); render(); $('featured').scrollIntoView({behavior:'smooth'}); }
+function clearFilter(){ activeCat = null; $('q').value=''; render(); }
+function bagQty(id){ const b=bag.find(x=>x.id===id); return b?b.qty:0; }
+function addBag(id){
+  const p = products.find(x=>x.id===id);
+  if (!p || p.stock<=0) return alert('Out of stock');
+  if (bagQty(id) >= p.stock) return alert('No more stock available for this item.');
+  const e = bag.find(x=>x.id===id);
+  if (e) e.qty++; else bag.push({id, qty:1});
+  saveBag(); update();
+}
+function removeBag(id){ bag = bag.filter(x=>x.id!==id); saveBag(); update(); }
+function update(){
+  const totalCount = bag.reduce((a,x)=>a+x.qty,0);
+  $('count').textContent = totalCount;
+  $('cartitems').innerHTML = bag.map(b => {
+    const p = products.find(x=>x.id===b.id); if(!p) return '';
+    return `<div class="cart-item"><span>${esc(p.name)} × ${b.qty} — ${KSH(p.price*b.qty)}</span><button onclick="removeBag(${b.id})">Remove</button></div>`;
+  }).join('') || '<p class="muted">Your bag is empty.</p>';
+  const total = bag.reduce((a,b)=>{ const p=products.find(x=>x.id===b.id); return a + (p?p.price*b.qty:0); }, 0);
+  $('total').textContent = 'Total: ' + KSH(total);
+}
+function openCart(){ update(); $('cart').classList.toggle('hidden'); }
+let checkoutStep = 1, checkoutData = {};
+function openCheckout(){
+  if (!bag.length) return alert('Your bag is empty.');
+  checkoutStep = 1; checkoutData = {name:'',phone:'',email:'',delivery:'pickup',address:'',payment:'M-Pesa',notes:''};
+  renderCheckout(); $('checkout').classList.remove('hidden');
+}
+function closeCheckout(){ $('checkout').classList.add('hidden'); }
+function renderCheckout(){
+  const total = bag.reduce((a,b)=>{ const p=products.find(x=>x.id===b.id); return a+(p?p.price*b.qty:0); },0);
+  const deliveryFee = checkoutData.delivery==='delivery' ? 300 : 0;
+  const grand = total + deliveryFee;
+  const box = $('checkoutbox');
+  if (checkoutStep === 1){
+    box.innerHTML = `<button class="close" onclick="closeCheckout()" aria-label="Close">✕</button><h2 style="margin-top:0">Checkout · Step 1 of 3</h2><p class="muted">Contact details</p>
+    <label class="muted">Full name</label><input id="coName" value="${esc(checkoutData.name)}" placeholder="Your name" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px">
+    <label class="muted">Phone (WhatsApp)</label><input id="coPhone" value="${esc(checkoutData.phone)}" placeholder="07XXXXXXXX" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px">
+    <label class="muted">Email (optional)</label><input id="coEmail" type="email" value="${esc(checkoutData.email)}" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px">
+    <button class="btn" onclick="coNext(1)">Continue →</button>`;
+  } else if (checkoutStep === 2){
+    box.innerHTML = `<button class="close" onclick="closeCheckout()" aria-label="Close">✕</button><h2 style="margin-top:0">Checkout · Step 2 of 3</h2><p class="muted">Delivery & payment</p>
+    <label class="muted">Delivery</label><select id="coDelivery" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px" onchange="checkoutData.delivery=this.value;renderCheckout()"><option value="pickup" ${checkoutData.delivery==='pickup'?'selected':''}>Pickup at shop (free)</option><option value="delivery" ${checkoutData.delivery==='delivery'?'selected':''}>Delivery within Nairobi (KSh 300)</option></select>
+    ${checkoutData.delivery==='delivery'?`<label class="muted">Delivery address</label><textarea id="coAddress" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px" rows="2">${esc(checkoutData.address)}</textarea>`:''}
+    <label class="muted">Payment</label><select id="coPayment" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px"><option ${checkoutData.payment==='M-Pesa'?'selected':''}>M-Pesa</option><option ${checkoutData.payment==='Cash on delivery'?'selected':''}>Cash on delivery</option><option ${checkoutData.payment==='Card'?'selected':''}>Card</option></select>
+    <label class="muted">Notes (optional)</label><input id="coNotes" value="${esc(checkoutData.notes)}" style="width:100%;padding:11px;border:1px solid #ddd;margin:6px 0 10px">
+    <button class="btn alt" onclick="checkoutStep=1;renderCheckout()">← Back</button> <button class="btn" onclick="coNext(2)">Review order →</button>`;
+  } else {
+    box.innerHTML = `<button class="close" onclick="closeCheckout()" aria-label="Close">✕</button><h2 style="margin-top:0">Checkout · Step 3 of 3</h2><p class="muted">Review & confirm</p>
+    <div style="border:1px solid #eee;padding:14px;margin:10px 0">
+    ${bag.map(b=>{const p=products.find(x=>x.id===b.id); return p?`<div class="specrow"><span>${esc(p.name)} × ${b.qty}</span><b>${KSH(p.price*b.qty)}</b></div>`:'';}).join('')}
+    <div class="specrow"><span>Delivery</span><b>${checkoutData.delivery==='delivery'?KSH(300):'Free (pickup)'}</b></div>
+    <div class="specrow"><span>Total</span><b>${KSH(grand)}</b></div>
     </div>
-    <label>Payment method
-      <select id="co_payment">
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="Cash on delivery">Cash on delivery</option>
-        <option value="Bank transfer">Bank transfer</option>
-        <option value="Card">Card</option>
-      </select>
-    </label>
-    <label>Order notes (optional)<textarea id="co_notes" rows="2" placeholder="Frame size, delivery instructions..."></textarea></label>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn" onclick="submitCheckout(false)">Place order</button>
-      <button class="wa-btn" style="width:auto;margin-top:0" onclick="submitCheckout(true)">Place & send on WhatsApp</button>
+    <p class="muted">Name: ${esc(checkoutData.name)} · Phone: ${esc(checkoutData.phone)}<br>Payment: ${esc(checkoutData.payment)}</p>
+    <button class="btn alt" onclick="checkoutStep=2;renderCheckout()">← Back</button> <button class="btn" onclick="placeOrder()">Place order ✓</button>`;
+  }
+}
+function coNext(step){
+  if (step === 1){
+    const name = $('coName').value.trim(), phone = $('coPhone').value.trim(), email = $('coEmail').value.trim();
+    if (!name) return alert('Enter your name');
+    if (!/^(\+?254|0)?7\d{8}$/.test(phone.replace(/\s/g,''))) return alert('Enter a valid Kenyan phone (07XXXXXXXX or +2547XXXXXXXX)');
+    checkoutData.name = name; checkoutData.phone = phone; checkoutData.email = email;
+  }
+  if (step === 2){
+    checkoutData.delivery = $('coDelivery').value;
+    checkoutData.address = $('coAddress')?.value.trim() || '';
+    checkoutData.payment = $('coPayment').value;
+    checkoutData.notes = $('coNotes').value.trim();
+    if (checkoutData.delivery === 'delivery' && !checkoutData.address) return alert('Enter a delivery address');
+  }
+  checkoutStep = step + 1;
+  renderCheckout();
+}
+function placeOrder(){
+  const total = bag.reduce((a,b)=>{ const p=products.find(x=>x.id===b.id); return a+(p?p.price*b.qty:0); },0);
+  const deliveryFee = checkoutData.delivery==='delivery' ? 300 : 0;
+  const grand = total + deliveryFee;
+  const year = new Date().getFullYear();
+  const seq = orders.filter(o=>o.orderNo.startsWith('NIMO-'+year)).length + 1;
+  const orderNo = 'NIMO-'+year+'-'+String(seq).padStart(4,'0');
+  bag.forEach(b=>{ const p=products.find(x=>x.id===b.id); if(p) p.stock=Math.max(0,p.stock-b.qty); });
+  const order = {
+    orderNo, date:new Date().toISOString(),
+    customer:{name:checkoutData.name, phone:checkoutData.phone, email:checkoutData.email},
+    delivery:checkoutData.delivery, address:checkoutData.address,
+    payment:checkoutData.payment, notes:checkoutData.notes,
+    items: bag.map(b=>{ const p=products.find(x=>x.id===b.id); return p?{productId:p.id, name:p.name, qty:b.qty, unitPrice:p.price}:null; }).filter(Boolean),
+    subtotal:total, deliveryFee, total:grand, status:'Pending'
+  };
+  orders.push(order);
+  order.items.forEach(it=>{ sales.push({date:order.date, product:it.name, items:it.qty, total:it.unitPrice*it.qty, customer:order.customer.name, payment:order.payment, orderNo}); });
+  bag = []; saveBag(); save();
+  checkoutStep = 4;
+  const waText = encodeURIComponent('Hi Nimo, I just placed order '+orderNo+'. Please confirm.');
+  $('checkoutbox').innerHTML = `<h2 style="margin-top:0">Order received ✓</h2>
+    <p class="muted">Thank you, ${esc(order.customer.name)}. Your order number is:</p>
+    <h3 style="letter-spacing:1px">${esc(orderNo)}</h3>
+    <p class="muted">Total: ${KSH(order.total)} · Payment: ${esc(order.payment)}</p>
+    <p class="muted">We'll contact you on ${esc(order.customer.phone)} to confirm. You can track this order anytime.</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/254700770922?text=${waText}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    <button class="btn alt" onclick="closeCheckout(); document.getElementById('track').scrollIntoView({behavior:'smooth'})">Track this order</button>`;
+  update(); render();
+}
+function openProduct(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  pmodalSize = (p.sizes && p.sizes[0]) || null;
+  recentlyViewed = [id, ...recentlyViewed.filter(x=>x!==id)].slice(0,6);
+  saveRecent();
+  renderProductModal();
+  $('pmodal').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{ const f=$('pmodalbox').querySelector('button,a,input,select'); if(f) f.focus(); },30);
+}
+function closeProduct(){ $('pmodal').classList.add('hidden'); document.body.style.overflow=''; }
+function renderProductModal(){
+  const p = products.find(x=>x.id===recentlyViewed[0]); if(!p){ closeProduct(); return; }
+  const imgs = p.images && p.images.length ? p.images : [p.img];
+  const related = products.filter(x=>x.id!==p.id && x.cat===p.cat).slice(0,3);
+  const inWish = wishlist.includes(p.id);
+  $('pmodalbox').innerHTML = `<button class="close" onclick="closeProduct()" aria-label="Close">✕</button>
+  <div class="modalgrid">
+    <div class="gallery">
+      <img class="main" id="modalMain" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${demoImages.fallback}'">
+      <div class="thumbs">${imgs.map((src,i)=>`<img src="${esc(src)}" class="${i===0?'on':''}" onclick="swapMain('${esc(src)}',this)" alt="View ${i+1}" onerror="this.onerror=null;this.src='${demoImages.fallback}'">`).join('')}</div>
     </div>
-    <p id="co_msg" class="muted" style="margin-top:10px"></p>
+    <div>
+      <div class="eyebrow">${esc(p.cat)}</div>
+      <h2 style="margin:6px 0">${esc(p.name)}</h2>
+      <p style="font-size:20px;font-weight:bold;margin:6px 0">${KSH(p.price)}</p>
+      <p class="muted">${p.stock>0 ? (p.stock<=3?'Only '+p.stock+' left — order soon':'In stock ('+p.stock+')') : 'Out of stock'}</p>
+      <p>${esc(p.desc||'')}</p>
+      ${p.sizes && p.sizes.length ? `<div class="eyebrow" style="margin-top:14px">Size</div><div class="sizebtns">${p.sizes.map(s=>`<button class="${s===pmodalSize?'on':''}" onclick="pickSize('${esc(s)}',this)">${esc(s)}</button>`).join('')}</div>` : ''}
+      <div style="margin:14px 0">
+        <button class="btn" ${p.stock<=0?'disabled':''} onclick="addBag(${p.id}); openCart()">Add to bag</button>
+        <button class="smallbtn" onclick="toggleWish(${p.id}); renderProductModal()">${inWish?'♥ Saved':'♡ Save'}</button>
+        <a class="smallbtn wa" href="https://wa.me/254700770922?text=${encodeURIComponent('Hi Nimo, I am interested in '+p.name+' ('+KSH(p.price)+').')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      ${p.specs && Object.keys(p.specs).length ? `<h4 style="font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 6px">Specs</h4>${Object.entries(p.specs).map(([k,v])=>`<div class="specrow"><span class="muted">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}` : ''}
+    </div>
   </div>
-</div>
-
-</body></html>
+  ${related.length?`<div class="related"><h4>You may also like</h4><div class="products">${related.map(productCard).join('')}</div></div>`:''}`;
+}
+function swapMain(src, el){ $('modalMain').src = src; document.querySelectorAll('.thumbs img').forEach(i=>i.classList.remove('on')); el.classList.add('on'); }
+function pickSize(s, el){ pmodalSize = s; el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); el.classList.add('on'); }
+function renderRecentlyViewed(){
+  if (!recentlyViewed.length){ $('recentSection').classList.add('hidden'); return; }
+  $('recentSection').classList.remove('hidden');
+  $('recently').innerHTML = recentlyViewed.map(id=>{
+    const p=products.find(x=>x.id===id); if(!p) return '';
+    return `<div class="mini" onclick="openProduct(${p.id})"><img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${demoImages.fallback}'"><div>${esc(p.name)}</div><b>${KSH(p.price)}</b></div>`;
+  }).join('');
+}
+function toggleWish(id){
+  if (wishlist.includes(id)) wishlist = wishlist.filter(x=>x!==id);
+  else wishlist.push(id);
+  saveWish(); render();
+}
+function renderWishlist(){
+  const sec = $('wishlist');
+  if (!wishlist.length){ sec.classList.add('hidden'); return; }
+  sec.classList.remove('hidden');
+  $('wishCount').textContent = wishlist.length + ' saved item' + (wishlist.length>1?'s':'');
+  const items = products.filter(p=>wishlist.includes(p.id));
+  $('wishProducts').innerHTML = items.map(productCard).join('');
+}
+function toggleCompare(id){
+  if (compareList.includes(id)) compareList = compareList.filter(x=>x!==id);
+  else {
+    if (compareList.length >= 3) return alert('You can compare up to 3 products.');
+    compareList.push(id);
+  }
+  updateCompareBar(); render();
+}
+function clearCompare(){ compareList = []; updateCompareBar(); render(); }
+function updateCompareBar(){
+  const bar = $('comparebar');
+  if (!compareList.length){ bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  $('cmpcount').textContent = compareList.length + ' selected for compare';
+}
+function openCompare(){
+  const items = products.filter(p=>compareList.includes(p.id));
+  if (!items.length) return;
+  const rows = [
+    ['Price', p => KSH(p.price)],
+    ['Category', p => p.cat],
+    ['Stock', p => p.stock>0 ? p.stock+' available' : 'Out of stock'],
+    ['Sizes', p => (p.sizes||[]).join(', ') || '—']
+  ];
+  const specKeys = [...new Set(items.flatMap(p=>Object.keys(p.specs||{})))];
+  const allRows = rows.concat(specKeys.map(k=>['Spec: '+k, p => (p.specs||{})[k] || '—']));
+  $('comparebox').innerHTML = `<button class="close" onclick="document.getElementById('compareModal').classList.add('hidden')" aria-label="Close">✕</button>
+    <h2 style="margin-top:0">Compare bikes</h2>
+    <table class="cmp-table"><thead><tr><th></th>${items.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead>
+    <tbody>${allRows.map(([label,fn])=>`<tr><th>${esc(label)}</th>${items.map(p=>`<td>${esc(fn(p))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('compareModal').classList.remove('hidden');
+}
+function calcSize(){
+  const h = Number($('riderH').value), inseam = Number($('riderIn').value), style = $('riderStyle').value;
+  if (!h || !inseam) { $('calcResult').textContent = 'Enter height and inseam in cm.'; return; }
+  let frame = style==='road' ? inseam*0.665 : style==='mtb' ? inseam*0.63-4 : inseam*0.66;
+  const suggest = style==='road' ? (h<165?'48–50':h<175?'52':h<185?'54–56':'58') : (h<165?'S':h<175?'M':h<185?'L':'XL');
+  $('calcResult').innerHTML = `Suggested frame: <b>${Math.round(frame)} cm</b> · size <b>${suggest}</b> (${style}). <br>This is a starting point — book a free fitting to confirm.`;
+}
+function notifyMe(id){
+  const val = ($('notify-'+id)?.value || '').trim();
+  if (!val) return alert('Enter an email or phone number.');
+  notifyList.push({id, contact: val, date: new Date().toISOString()});
+  save();
+  alert('Thanks — we will let you know when this is back in stock.');
+}
+function trackOrder(){
+  const no = $('trackNo').value.trim().toUpperCase();
+  const o = orders.find(x=>x.orderNo.toUpperCase()===no);
+  if (!o){ $('trackResult').innerHTML = `<p class="muted">No order found with that number. Check your confirmation or contact us.</p>`; return; }
+  const steps = ['Pending','Paid','Packed','Shipped','Delivered'];
+  const idx = steps.indexOf(o.status);
+  $('trackResult').innerHTML = `<div style="border:1px solid #eee;padding:16px;margin-top:14px">
+    <b>${esc(o.orderNo)}</b> · ${new Date(o.date).toLocaleString()}
+    <p class="muted">${o.items.map(i=>esc(i.name)+' × '+i.qty).join(' · ')}</p>
+    <p><b>Total: ${KSH(o.total)}</b> · Payment: ${esc(o.payment)} · Status: <span class="status ${o.status.toLowerCase()}">${esc(o.status)}</span></p>
+    <div class="track">${steps.map((s,i)=>`<div class="step ${i<=idx?'done':''}">${s}</div>`).join('')}</div>
+  </div>`;
+}
+function bookService(){
+  const name = $('bkName').value.trim(), phone = $('bkPhone').value.trim(), service = $('bkService').value, date = $('bkDate').value, slot = $('bkSlot').value;
+  if (!name || !phone || !date) return $('bkMsg').textContent = 'Please fill name, phone and date.';
+  if (!/^(\+?254|0)?7\d{8}$/.test(phone.replace(/\s/g,''))) return $('bkMsg').textContent = 'Enter a valid Kenyan phone.';
+  bookings.push({id:Date.now(), name, phone, service, date, slot, created:new Date().toISOString(), status:'Pending'});
+  save();
+  $('bkMsg').textContent = 'Booking received — we will confirm by phone/WhatsApp.';
+  $('bkName').value=''; $('bkPhone').value=''; $('bkDate').value='';
+  if (logged) adminTab(currentAdminTab, true);
+}
+function registerBike(){
+  const name = $('regName').value.trim(), phone = $('regPhone').value.trim(), model = $('regModel').value.trim(), serial = $('regSerial').value.trim();
+  if (!name || !phone || !model || !serial) return $('regMsg').textContent = 'Please fill all fields.';
+  registrations.push({id:Date.now(), name, phone, model, serial, created:new Date().toISOString(), lastService:null});
+  save();
+  $('regMsg').textContent = 'Bike registered. Keep your serial number safe — warranty is tied to it.';
+  $('regName').value=''; $('regPhone').value=''; $('regModel').value=''; $('regSerial').value='';
+  renderRegistrations();
+}
+function renderRegistrations(){
+  $('regList').innerHTML = registrations.length ? `<h4 style="margin-top:20px">Registered bikes</h4><table class="table"><thead><tr><th>Owner</th><th>Model</th><th>Serial</th><th>Registered</th></tr></thead><tbody>${registrations.slice().reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.model)}</td><td>${esc(r.serial)}</td><td>${new Date(r.created).toLocaleDateString()}</td></tr>`).join('')}</tbody></table>` : '';
+}
+function makeReferral(){
+  const name = $('refName').value.trim(), phone = $('refPhone').value.trim();
+  if (!name || !phone) return alert('Enter name and phone.');
+  const code = 'NIMO-' + name.split(/\s+/)[0].toUpperCase().slice(0,4) + '-' + Math.floor(1000+Math.random()*9000);
+  referrals.push({code, name, phone, created:new Date().toISOString(), uses:0});
+  save();
+  $('refBox').innerHTML = `<div class="calcbox" style="max-width:520px">
+    <div class="eyebrow">Your referral code</div>
+    <h2 style="margin:6px 0;letter-spacing:1px">${esc(code)}</h2>
+    <p class="muted">Share this code with a friend. When they buy, both of you get KSh 500 off.</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent('Get KSh 500 off at Nimo Bike Shop with my code: '+code)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+  </div>`;
+}
+function adminLogin(){ $('login').classList.remove('hidden'); $('pin').value=''; $('pinmsg').textContent=''; $('pin').focus(); }
+function closeLogin(){ $('login').classList.add('hidden'); $('pin').value=''; $('pinmsg').textContent=''; }
+function checkPin(){
+  const user = $('loginUser').value, pin = $('pin').value;
+  const acc = STAFF[user];
+  if (!acc || acc.pin !== pin){ $('pinmsg').textContent = 'Incorrect PIN. Demo PIN is 2468.'; $('pin').focus(); return; }
+  logged = true; currentUser = acc;
+  closeLogin();
+  $('admin').classList.remove('hidden');
+  $('whoami').textContent = acc.name + ' · ' + acc.role;
+  buildAdminTabs();
+  adminTab('products');
+  setTimeout(()=>$('admin').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function adminLogout(){ logged=false; currentUser=null; $('admin').classList.add('hidden'); }
+function can(perm){ return logged && PERMS[currentUser.role].includes(perm); }
+function buildAdminTabs(){
+  const tabs = [
+    ['products','Products & stock'],['cards','Shop cards'],['sales','Record sale'],['history','Sales history'],
+    ['orders','Orders'],['analytics','Analytics'],['bulk','Bulk ops'],['bookings','Bookings'],
+    ['registrations','Warranties'],['referrals','Referrals'],['staff','Staff & roles'],['customize','Page customization']
+  ].filter(([k])=>can(k));
+  $('admintabs').innerHTML = tabs.map(([k,label])=>`<button class="smallbtn" onclick="adminTab('${k}')">${label}</button>`).join('');
+}
+function renderAnalytics(c){
+  const totalRevenue = sales.reduce((a,s)=>a+s.total,0);
+  const aov = sales.length ? totalRevenue/sales.length : 0;
+  const conversion = (()=>{ const orderCount = orders.length; const bagAdds = store.get('nimo_bagadds', 0) || 0; return bagAdds ? Math.round(orderCount/bagAdds*100) : '—'; })();
+  const days = []; for (let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(d); }
+  const dayTotals = days.map(d=>{ const key=d.toISOString().slice(0,10); return sales.filter(s=>s.date.slice(0,10)===key).reduce((a,s)=>a+s.total,0); });
+  const maxDay = Math.max(...dayTotals, 1);
+  const topMap = {}; sales.forEach(s=>{ topMap[s.product]=(topMap[s.product]||0)+s.total; });
+  const top = Object.entries(topMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const catMap = {}; sales.forEach(s=>{ const p=products.find(x=>x.name===s.product); const cat=p?p.cat:'Other'; catMap[cat]=(catMap[cat]||0)+s.total; });
+  c.innerHTML = `<h3>Analytics</h3>
+    <div class="stats">
+      <div class="stat"><span class="muted">Revenue</span><b>${KSH(totalRevenue)}</b></div>
+      <div class="stat"><span class="muted">Orders</span><b>${orders.length}</b></div>
+      <div class="stat"><span class="muted">Average order</span><b>${KSH(Math.round(aov))}</b></div>
+      <div class="stat"><span class="muted">Conversion (bag→order)</span><b>${conversion}${conversion==='—'?'':'%'}</b></div>
+    </div>
+    <h4>Revenue · last 7 days</h4>
+    <div class="chartwrap"><div class="chart">${dayTotals.map((v,i)=>`<div class="bar" style="height:${Math.round(v/maxDay*100)}%"><b>${v?KSH(v):''}</b><span>${days[i].toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div></div>
+    <h4>Top products</h4>
+    <table class="table"><thead><tr><th>Product</th><th>Revenue</th></tr></thead><tbody>${top.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${KSH(v)}</td></tr>`).join('') || '<tr><td colspan="2">No sales yet.</td></tr>'}</tbody></table>
+    <h4>Revenue by category</h4>
+    <table class="table"><thead><tr><th>Category</th><th>Revenue</th></tr></thead><tbody>${Object.entries(catMap).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${KSH(v)}</td></tr>`).join('') || '<tr><td colspan="2">No sales yet.</td></tr>'}</tbody></table>`;
+}
+function adminTab(tab, silent){
+  if (!logged || !can(tab)) return;
+  currentAdminTab = tab;
+  const total = sales.reduce((a,s)=>a+s.total,0);
+  $('stats').innerHTML = `
+    <div class="stat"><span class="muted">Sales revenue</span><b>${KSH(total)}</b></div>
+    <div class="stat"><span class="muted">Orders</span><b>${orders.length}</b></div>
+    <div class="stat"><span class="muted">Products listed</span><b>${products.length}</b></div>
+    <div class="stat"><span class="muted">Low stock (≤ 3)</span><b>${products.filter(p=>p.stock<=3).length}</b></div>`;
+  const c = $('admincontent');
+  if (tab === 'customize'){
+    c.innerHTML = `<h3>Storefront customization</h3>
+      <div class="form">
+        <label>Store name<input id="sname" value="${esc(pageSettings.storeName)}"></label>
+        <label>Announcement bar<input id="spromo" value="${esc(pageSettings.promo)}"></label>
+        <label>Hero headline<textarea id="stitle" rows="3">${esc(pageSettings.heroTitle)}</textarea></label>
+        <label>Hero description<textarea id="stext" rows="3">${esc(pageSettings.heroText)}</textarea></label>
+        <label>Footer tagline<input id="stag" value="${esc(pageSettings.tagline)}"></label>
+        <label>Accent color<input id="saccent" type="color" value="${esc(pageSettings.accent)}"></label>
+        <label>Page background<input id="sbg" type="color" value="${esc(pageSettings.background)}"></label>
+        <button onclick="savePageSettings()">Save & apply</button>
+      </div>`;
+  }
+  if (tab === 'products'){
+    c.innerHTML = `<h3>Add product / update inventory</h3>
+      <div class="form">
+        <input id="pname" placeholder="Product name">
+        <select id="pcat"><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select>
+        <input id="pprice" type="number" placeholder="Price KSh">
+        <input id="pstock" type="number" placeholder="Stock qty">
+        <input id="psizes" placeholder="Sizes (comma separated)">
+        <input type="file" id="pimgFile" accept="image/*" onchange="handleUpload('product', this)">
+        <textarea id="pdesc" placeholder="Description" rows="2"></textarea>
+        <button onclick="addProduct()">Save product</button>
+      </div>
+      <table class="table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody>
+      ${products.map(p=>`<tr><td>${esc(p.name)}${p.stock<=3?' <span class="badge r">LOW</span>':''}</td><td>${esc(p.cat)}</td><td>${KSH(p.price)}</td><td>${p.stock}</td>
+        <td><button class="smallbtn" onclick="editProduct(${p.id})">Edit</button> <button class="smallbtn" onclick="editStock(${p.id})">Stock</button> <button class="smallbtn" onclick="delProduct(${p.id})">Delete</button></td></tr>`).join('')}
+      </tbody></table>`;
+  }
+  if (tab === 'sales'){
+    c.innerHTML = `<h3>Record a store sale</h3>
+      <div class="form">
+        <select id="saleprod">${products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${esc(p.name)} · ${KSH(p.price)} · ${p.stock} left</option>`).join('')}</select>
+        <input id="saleqty" type="number" min="1" value="1">
+        <input id="salecustomer" placeholder="Customer (optional)">
+        <select id="salepay"><option>Cash</option><option>M-Pesa</option><option>Card</option><option>Bank transfer</option></select>
+        <button onclick="recordSale()">Record sale</button>
+      </div>`;
+  }
+  if (tab === 'history'){
+    c.innerHTML = `<h3>Sales history</h3>
+      <table class="table"><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Customer</th><th>Payment</th><th>Total</th></tr></thead>
+      <tbody>${sales.slice().reverse().map(s=>`<tr><td>${new Date(s.date).toLocaleString()}</td><td>${esc(s.product)}</td><td>${s.items}</td><td>${esc(s.customer||'Walk-in')}</td><td>${esc(s.payment)}</td><td>${KSH(s.total)}</td></tr>`).join('') || '<tr><td colspan="6">No sales yet.</td></tr>'}</tbody></table>
+      <button class="smallbtn" onclick="exportSales()">Export CSV</button>`;
+  }
+  if (tab === 'orders'){
+    c.innerHTML = `<h3>Orders</h3>
+      <table class="table"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${orders.slice().reverse().map(o=>`<tr>
+        <td><b>${esc(o.orderNo)}</b></td><td>${new Date(o.date).toLocaleDateString()}</td>
+        <td>${esc(o.customer.name)}<br><a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a></td>
+        <td>${o.items.map(i=>esc(i.name)+' × '+i.qty).join('<br>')}</td>
+        <td>${KSH(o.total)}</td><td>${esc(o.payment)}</td>
+        <td><span class="status ${o.status.toLowerCase()}">${esc(o.status)}</span></td>
+        <td>
+          <select onchange="updateOrderStatus('${esc(o.orderNo)}', this.value)" style="padding:4px;font-size:11px">
+            ${['Pending','Paid','Packed','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+          <a class="smallbtn" href="https://wa.me/${esc(o.customer.phone.replace(/^0/,'254').replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="smallbtn" onclick="printPacking('${esc(o.orderNo)}')">Packing slip</button>
+        </td></tr>`).join('') || '<tr><td colspan="8">No orders yet.</td></tr>'}
+      </tbody></table>`;
+  }
+  if (tab === 'cards'){
+    c.innerHTML = `<h3>Shop cards</h3>
+      <div class="form"><input id="ctitle" placeholder="Card title"><input id="cdesc" placeholder="Short description">
+        <select id="ccat"><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select>
+        <input type="file" id="cimgFile" accept="image/*" onchange="handleUpload('card', this)"><button onclick="addShopCard()">Add card</button></div>
+      <table class="table"><thead><tr><th>Card</th><th>Category</th><th>Action</th></tr></thead><tbody>
+      ${shopCards.map((x,i)=>`<tr><td>${esc(x.title)}</td><td>${esc(x.cat)}</td><td>
+        <button class="smallbtn" onclick="editShopCard(${i})">Edit</button>
+        <button class="smallbtn" onclick="deleteShopCard(${i})">Remove</button></td></tr>`).join('')}
+      </tbody></table>`;
+  }
+  if (tab === 'analytics'){ renderAnalytics(c); }
+  if (tab === 'bulk'){
+    c.innerHTML = `<h3>Bulk operations</h3>
+      <div class="form">
+        <select id="bulkCat"><option value="">All categories</option><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select>
+        <input id="bulkPct" type="number" placeholder="Price change % (e.g. 10 or -5)">
+        <button onclick="bulkPrice()">Apply price change</button>
+      </div>
+      <div class="form" style="margin-top:10px">
+        <select id="bulkStockCat"><option value="">All categories</option><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select>
+        <input id="bulkStockVal" type="number" placeholder="Set stock to">
+        <button onclick="bulkStock()">Set stock</button>
+      </div>
+      <div class="form" style="margin-top:10px">
+        <button onclick="exportProductsCSV()">Export products CSV</button>
+        <input type="file" id="importCSV" accept=".csv" onchange="importProductsCSV(event)">
+      </div>
+      <div class="form" style="margin-top:10px">
+        <select id="bulkDelCat"><option value="">All categories</option><option>Mountain Bikes</option><option>Road Bikes</option><option>City & Hybrid</option><option>Gear & Parts</option></select>
+        <button onclick="bulkDelete()">Delete all in category</button>
+      </div>`;
+  }
+  if (tab === 'bookings'){
+    c.innerHTML = `<h3>Service & fitting bookings</h3>
+      <table class="table"><thead><tr><th>Date</th><th>Time</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th></tr></thead>
+      <tbody>${bookings.slice().reverse().map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.slot)}</td><td>${esc(b.name)}</td><td><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></td><td>${esc(b.service)}</td><td>${esc(b.status)}</td></tr>`).join('') || '<tr><td colspan="6">No bookings yet.</td></tr>'}</tbody></table>`;
+  }
+  if (tab === 'registrations'){
+    c.innerHTML = `<h3>Registered bikes / warranties</h3>
+      <table class="table"><thead><tr><th>Owner</th><th>Phone</th><th>Model</th><th>Serial</th><th>Registered</th></tr></thead>
+      <tbody>${registrations.slice().reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.model)}</td><td>${esc(r.serial)}</td><td>${new Date(r.created).toLocaleDateString()}</td></tr>`).join('') || '<tr><td colspan="5">No bikes registered yet.</td></tr>'}</tbody></table>`;
+  }
+  if (tab === 'referrals'){
+    c.innerHTML = `<h3>Referral codes</h3>
+      <table class="table"><thead><tr><th>Code</th><th>Name</th><th>Phone</th><th>Uses</th><th>Created</th></tr></thead>
+      <tbody>${referrals.slice().reverse().map(r=>`<tr><td><b>${esc(r.code)}</b></td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${r.uses||0}</td><td>${new Date(r.created).toLocaleDateString()}</td></tr>`).join('') || '<tr><td colspan="5">No referrals yet.</td></tr>'}</tbody></table>`;
+  }
+  if (tab === 'staff'){
+    c.innerHTML = `<h3>Staff accounts & roles</h3>
+      <table class="table"><thead><tr><th>Account</th><th>Role</th><th>Permissions</th></tr></thead><tbody>
+      ${Object.entries(STAFF).map(([k,v])=>`<tr><td>${esc(v.name)}</td><td>${esc(v.role)}</td><td>${PERMS[v.role].join(', ')}</td></tr>`).join('')}
+      </tbody></table>
+      <p class="muted">Demo accounts only. In production, move auth + permissions server-side.</p>`;
+  }
+}
+let uploadedProductImg = '', uploadedCardImg = '';
+function handleUpload(kind, input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { if(kind==='product') uploadedProductImg = r.result; else uploadedCardImg = r.result; };
+  r.readAsDataURL(f);
+}
+function savePageSettings(){
+  pageSettings = {
+    storeName: $('sname').value.trim() || 'Nimo Bike Shop',
+    promo: $('spromo').value,
+    heroTitle: $('stitle').value,
+    heroText: $('stext').value,
+    tagline: $('stag').value,
+    accent: $('saccent').value,
+    background: $('sbg').value,
+    whatsapp: '0700770922',
+    autoWhatsappOnAdd: true
+  };
+  save(); applyPageSettings(); alert('Saved and applied.');
+}
+function addProduct(){
+  if (!can('products')) return;
+  const name=$('pname').value.trim(), cat=$('pcat').value, price=Number($('pprice').value), stock=Number($('pstock').value);
+  const sizes=($('psizes').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const desc=$('pdesc').value.trim();
+  if (!name || price<=0 || stock<0 || isNaN(stock)) return alert('Enter name, positive price and stock.');
+  const img = uploadedProductImg || imgForCat(cat);
+  products.unshift({id:Date.now(), name, cat, price, stock, img, images:[img], sizes, desc, specs:{}});
+  uploadedProductImg = '';
+  save(); render(); adminTab('products');
+}
+function editProduct(id){
+  if (!can('products')) return;
+  const p = products.find(x=>x.id===id); if (!p) return;
+  const n=prompt('Product name', p.name); if(n===null) return;
+  const price=prompt('Price KSh', p.price); if(price===null) return;
+  const cat=prompt('Category', p.cat); if(cat===null) return;
+  const desc=prompt('Description', p.desc||''); if(desc===null) return;
+  p.name=n.trim()||p.name; p.price=Math.max(0,Number(price)||p.price); p.cat=cat; p.desc=desc;
+  save(); render(); adminTab('products');
+}
+function editStock(id){
+  if (!can('products')) return;
+  const p = products.find(x=>x.id===id);
+  const v = prompt('Set stock for '+p.name, p.stock);
+  if (v!==null && Number(v)>=0){ p.stock=Number(v); save(); render(); }
+}
+function delProduct(id){
+  if (!can('products')) return;
+  if (confirm('Delete this product?')){ products=products.filter(p=>p.id!==id); save(); render(); }
+}
+function addShopCard(){
+  if (!can('cards')) return;
+  const title=$('ctitle').value.trim(), cat=$('ccat').value;
+  if (!title) return alert('Enter a title');
+  shopCards.push({title, desc:$('cdesc').value.trim()||'Explore collection', cat, img:uploadedCardImg||imgForCat(cat)});
+  uploadedCardImg = '';
+  save(); renderShopCards(); adminTab('cards');
+}
+function editShopCard(i){
+  if (!can('cards')) return;
+  const x = shopCards[i]; if(!x) return;
+  const title=prompt('Card title', x.title); if(title===null) return;
+  const desc=prompt('Description', x.desc); if(desc===null) return;
+  const cat=prompt('Category', x.cat); if(cat===null) return;
+  x.title=title.trim()||x.title; x.desc=desc; x.cat=cat;
+  save(); renderShopCards(); adminTab('cards');
+}
+function deleteShopCard(i){ if(!can('cards')) return; shopCards.splice(i,1); save(); renderShopCards(); adminTab('cards'); }
+function recordSale(){
+  if (!can('sales')) return;
+  const p = products.find(x=>x.id===Number($('saleprod').value));
+  const qty = Number($('saleqty').value);
+  if (!p || qty<1 || qty>p.stock) return alert('Check product and quantity.');
+  sales.push({date:new Date().toISOString(), product:p.name, items:qty, total:qty*p.price, customer:$('salecustomer').value, payment:$('salepay').value});
+  p.stock-=qty; save(); adminTab('sales'); render(); alert('Sale recorded.');
+}
+function updateOrderStatus(orderNo, status){
+  if (!can('orders')) return;
+  const o = orders.find(x=>x.orderNo===orderNo); if(!o) return;
+  o.status = status; save(); adminTab('orders', true);
+}
+function printPacking(orderNo){
+  const o = orders.find(x=>x.orderNo===orderNo); if(!o) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<h2>Nimo Bike Shop — Packing Slip</h2><p><b>${esc(o.orderNo)}</b> · ${new Date(o.date).toLocaleString()}</p><p>${esc(o.customer.name)} · ${esc(o.customer.phone)}<br>${esc(o.address||'Pickup')}</p><ul>${o.items.map(i=>`<li>${esc(i.name)} × ${i.qty} — ${KSH(i.unitPrice*i.qty)}</li>`).join('')}</ul><p><b>Total: ${KSH(o.total)}</b></p><p>Payment: ${esc(o.payment)}</p>`);
+  w.print();
+}
+function exportSales(){
+  if (!can('history')) return;
+  const csv = 'Date,Product,Quantity,Customer,Payment,Total\n'+sales.map(s=>[s.date,s.product,s.items,s.customer,s.payment,s.total].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='nimo-sales.csv'; a.click();
+}
+function bulkPrice(){
+  if (!can('bulk')) return;
+  const cat=$('bulkCat').value, pct=Number($('bulkPct').value);
+  if (!pct) return alert('Enter a percentage.');
+  products.forEach(p=>{ if(!cat || p.cat===cat) p.price = Math.max(0, Math.round(p.price*(1+pct/100))); });
+  save(); render(); adminTab('bulk', true);
+}
+function bulkStock(){
+  if (!can('bulk')) return;
+  const cat=$('bulkStockCat').value, val=Number($('bulkStockVal').value);
+  if (isNaN(val) || val<0) return alert('Enter a valid stock value.');
+  products.forEach(p=>{ if(!cat || p.cat===cat) p.stock = val; });
+  save(); render(); adminTab('bulk', true);
+}
+function bulkDelete(){
+  if (!can('bulk')) return;
+  const cat=$('bulkDelCat').value;
+  if (!cat) return alert('Pick a category to delete.');
+  if (!confirm('Delete all products in '+cat+'?')) return;
+  products = products.filter(p=>p.cat!==cat);
+  save(); render(); adminTab('bulk', true);
+}
+function exportProductsCSV(){
+  const csv = 'id,name,cat,price,stock,sizes,img,desc\n'+products.map(p=>[p.id,p.name,p.cat,p.price,p.stock,(p.sizes||[]).join('|'),p.img,p.desc||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='nimo-products.csv'; a.click();
+}
+function importProductsCSV(ev){
+  const file = ev.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const lines = reader.result.split(/\r?\n/).filter(Boolean);
+    if (lines.length<2) return alert('Empty CSV');
+    const headers = lines[0].split(',').map(h=>h.replace(/^"|"$/g,''));
+    const imported = [];
+    for (let i=1;i<lines.length;i++){
+      const vals = []; let cur=''; let inQ=false;
+      for (let c=0;c<lines[i].length;c++){
+        const ch = lines[i][c];
+        if (ch==='"'){ if(inQ && lines[i][c+1]==='"'){ cur+='"'; c++; } else inQ=!inQ; }
+        else if (ch===',' && !inQ){ vals.push(cur); cur=''; }
+        else cur+=ch;
+      }
+      vals.push(cur);
+      const row = {}; headers.forEach((h,idx)=>row[h]=vals[idx]||'');
+      if (!row.name || !row.cat) continue;
+      imported.push({
+        id: Number(row.id)||Date.now()+i,
+        name: row.name, cat: row.cat,
+        price: Number(row.price)||0, stock: Number(row.stock)||0,
+        sizes: (row.sizes||'').split('|').filter(Boolean),
+        img: row.img || imgForCat(row.cat),
+        images: [row.img || imgForCat(row.cat)],
+        desc: row.desc||'', specs:{}
+      });
+    }
+    products = imported.concat(products);
+    save(); render(); adminTab('bulk', true); alert(imported.length + ' products imported.');
+  };
+  reader.readAsText(file);
+}
+function toggleNav(){ $('navLinks').classList.toggle('open'); }
+function closeNav(){ $('navLinks').classList.remove('open'); }
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape'){
+    if (!$('pmodal').classList.contains('hidden')) closeProduct();
+    if (!$('checkout').classList.contains('hidden')) closeCheckout();
+    if (!$('compareModal').classList.contains('hidden')) $('compareModal').classList.add('hidden');
+    if (!$('login').classList.contains('hidden')) closeLogin();
+    closeNav();
+    $('sugg').classList.add('hidden');
+  }
+});
+const _origAddBag = addBag;
+addBag = function(id){ store.set('nimo_bagadds', (store.get('nimo_bagadds',0)||0)+1); return _origAddBag(id); };
+const params = new URLSearchParams(location.search);
+if (params.get('ref')){
+  const code = params.get('ref').toUpperCase();
+  const r = referrals.find(x=>x.code===code);
+  if (r) sessionStorage.setItem('nimo_ref', code);
+}
+$('login').classList.add('hidden');
+$('admin').classList.add('hidden');
+applyPageSettings();
+render();
+renderRegistrations();
+update();
+</script></body></html>
