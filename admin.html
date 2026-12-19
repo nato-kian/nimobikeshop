@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — PEDAL.CO.KE</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">PEDAL.CO.KE<span>ADMIN WORKSPACE</span></a>
+      <a class="btn secondary sm" href="index.html">View Storefront</a>
+    </div>
+  </header>
+  <div class="container" id="gate" style="max-width:420px;">
+    <div class="col-card">
+      <h2>Staff PIN Login</h2>
+      <p class="meta">Default PIN: 2540</p>
+      <input id="adminPin" type="password" placeholder="Enter PIN" style="padding:10px;border:1px solid var(--line);border-radius:8px;" />
+      <button class="btn" onclick="checkPin()">Unlock Admin Panel</button>
+    </div>
+  </div>
+  <div class="container admin-shell" id="workspace" style="display:none;">
+    <aside class="admin-side">
+      <button class="active" onclick="setTab('overview',this)">Overview</button>
+      <button onclick="setTab('products',this)">Products &amp; CRUD</button>
+      <button onclick="setTab('sale',this)">Record a Sale</button>
+      <button onclick="setTab('reservations',this)">Reservations</button>
+      <button onclick="setTab('orders',this)">Carts &amp; Orders</button>
+      <button onclick="setTab('sales',this)">Sales Records</button>
+      <button onclick="setTab('cancellations',this)">Cancellations</button>
+      <button onclick="setTab('settings',this)">Shop Settings</button>
+    </aside>
+    <section class="admin-panel" id="panel"></section>
+  </div>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
