@@ -1,14 +1,9 @@
 # Nimo Bike Shop — GitHub Pages
 
-## Publish
-1. Extract this ZIP.
-2. Upload `index.html` and `README.md` to the root of https://github.com/nato-kian/nimo (replace the old `index.html`).
-3. Commit the changes to the `main` branch.
-4. In GitHub, open Settings → Pages → Build and deployment. Select `Deploy from a branch`, choose `main` and `/ (root)`, then Save.
-5. Wait for deployment and refresh https://nato-kian.github.io/nimo/ with Ctrl+F5.
+1. Extract the ZIP.
+2. Upload `index.html` to the root of the `nimo` repository and replace the old file.
+3. Commit changes and wait for GitHub Pages to deploy.
+4. Open the site and click **Admin login** in the footer. Initial admin PIN: `0000`.
+5. In the admin workspace, open **Security / PIN** to change it.
 
-## Demo admin
-Admin sign-in is in the storefront footer. Demo PIN: `2468`.
-
-## Prototype note
-This is a self-contained HTML storefront/admin demo. Product, sales and settings are stored in browser localStorage, so changes are local to that browser/device. A production multi-user backend, secure authentication and shared cloud inventory still need to be connected.
+Admin can upload product and category-card images directly from the device. Images and store records are saved in that browser's local storage in this demo. This is a front-end prototype, not a shared server database; uploaded images do not sync across devices and browser storage can have size limits. For production multi-user inventory and admin security, connect a real backend.
