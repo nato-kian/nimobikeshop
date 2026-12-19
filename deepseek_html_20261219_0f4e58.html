@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimo Bike Shop — Ride Beyond</title>
+<style>
+:root{
+  --black:#151515;
+  --orange:#f36c21;
+  --paper:#f4f3ef;
+  --muted:#777;
+  --line:#e5e4df;
+  /* Admin workspace colors (from screenshots) */
+  --ws-bg:#f7f6f2;
+  --ws-surface:#ffffff;
+  --ws-sidebar:#f1efe9;
+  --ws-ink:#1f2a24;
+  --ws-muted:#6b6f6a;
+  --ws-green:#2e6b4f;
+  --ws-green-soft:#e9f1ec;
+  --ws-amber:#b7791f;
+  --ws-amber-soft:#fdf3e1;
+  --ws-danger:#a33a3a;
+  --ws-danger-soft:#fbeaea;
+  --ws-border:#dcd9d0;
+  --ws-chip:#e7e5de;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:var(--paper)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* ---------- Storefront ---------- */
+.promo{background:#151515;color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);gap:18px;background:#fff}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:26px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.links a{color:inherit;text-decoration:none}
+.actions{display:flex;gap:14px}
+.icon{border:0;background:none;font-size:18px}
+.hero{min-height:560px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.06)),url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white;padding:6%}
+.heroText{max-width:590px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(45px,7vw,86px);line-height:.91;letter-spacing:-4px;margin:20px 0;font-weight:900}
+.hero p{font-size:15px;line-height:1.7;max-width:430px}
+.btn{background:var(--orange);color:white;border:0;padding:15px 23px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.section{padding:65px 5%}
+.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}
+.section h2{font-size:31px;letter-spacing:-1px;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{height:310px;position:relative;overflow:hidden;color:white;background:#222;text-decoration:none}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.05)}
+.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}
+.category div{position:absolute;bottom:20px;left:20px;z-index:1}
+.category h3{font-size:22px;margin:0 0 7px}
+.category span{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{position:relative}
+.photo{height:280px;background:#f0efeb;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;letter-spacing:1px}
+.product h4{font-size:14px;margin:13px 0 6px}
+.price{font-size:14px;font-weight:bold}
+.smallbtn{border:1px solid #222;background:white;padding:10px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.split{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:350px}
+.split img{width:100%;height:100%;max-height:450px;object-fit:cover}
+.splittext{padding:10%;display:flex;flex-direction:column;justify-content:center}
+.splittext h2{font-size:42px;line-height:1;margin:15px 0}
+.footer{background:#151515;color:white;padding:42px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer p{color:#aaa;font-size:12px}
+.cart{position:fixed;right:20px;top:90px;background:white;padding:20px;width:310px;box-shadow:0 8px 35px #0003;border:1px solid #ddd;z-index:10}
+.hidden{display:none!important}
+
+/* ---------- Admin workspace (matches screenshots) ---------- */
+#admin{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+  background:var(--ws-bg);
+  color:var(--ws-ink);
+  position:relative;
+  z-index:40;
+}
+.ws-sidebar{
+  background:var(--ws-sidebar);
+  padding:22px 16px;
+  border-right:1px solid var(--ws-border);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+}
+.ws-brand{
+  font-weight:900;
+  font-size:18px;
+  letter-spacing:-.5px;
+  margin-bottom:16px;
+}
+.ws-brand span{color:var(--ws-green)}
+.ws-section{
+  color:var(--ws-muted);
+  font-size:10px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin:14px 8px 6px;
+}
+.ws-nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  border-radius:6px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  font-size:13px;
+  color:var(--ws-ink);
+  width:100%;
+}
+.ws-nav:hover{background:#e9e7e0}
+.ws-nav.active{
+  background:#222;
+  color:#fff;
+  font-weight:700;
+}
+.ws-main{
+  padding:26px 34px 50px;
+  max-width:1280px;
+}
+.ws-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.ws-topbar h1{
+  font-size:27px;
+  letter-spacing:-.6px;
+  margin:2px 0;
+}
+.ws-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ws-btn{
+  border:1px solid var(--ws-border);
+  background:#fff;
+  color:var(--ws-ink);
+  padding:9px 14px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:600;
+}
+.ws-btn.dark{background:#222;color:#fff;border-color:#222}
+.ws-btn.green{background:var(--ws-green);color:#fff;border-color:var(--ws-green)}
+.ws-btn.danger{background:var(--ws-danger);color:#fff;border-color:var(--ws-danger)}
+.ws-btn.soft{background:var(--ws-green-soft);border-color:var(--ws-green-soft);color:var(--ws-ink)}
+.ws-btn.soft-danger{background:var(--ws-danger-soft);border-color:var(--ws-danger-soft);color:var(--ws-danger)}
+.ws-btn.small{padding:6px 10px;font-size:11px}
+.ws-card{
+  background:var(--ws-surface);
+  border:1px solid var(--ws-border);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.ws-grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.ws-grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.ws-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+.ws-stat{
+  background:var(--ws-green-soft);
+  border:1px solid var(--ws-border);
+  border-radius:8px;
+  padding:14px 16px;
+}
+.ws-stat span{
+  display:block;
+  font-size:11px;
+  color:var(--ws-muted);
+  margin-bottom:4px;
+}
+.ws-stat b{
+  font-size:20px;
+  letter-spacing:-.3px;
+}
+.ws-label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin:10px 0 5px;
+}
+.ws-input, .ws-select, .ws-textarea{
+  width:100%;
+  border:1px solid var(--ws-border);
+  border-radius:6px;
+  padding:10px 11px;
+  background:#fff;
+  font-size:13px;
+  color:var(--ws-ink);
+}
+.ws-textarea{min-height:80px;resize:vertical}
+.ws-help{font-size:11px;color:var(--ws-muted);line-height:1.55}
+.ws-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ws-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+.ws-table th, .ws-table td{
+  padding:10px 8px;
+  border-bottom:1px solid #ece9e1;
+  text-align:left;
+  vertical-align:top;
+}
+.ws-table th{
+  font-size:10px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  color:var(--ws-muted);
+}
+.ws-badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:99px;
+  font-size:10px;
+  font-weight:700;
+  background:var(--ws-green-soft);
+  color:var(--ws-green);
+}
+.ws-badge.amber{background:var(--ws-amber-soft);color:var(--ws-amber)}
+.ws-badge.danger{background:var(--ws-danger-soft);color:var(--ws-danger)}
+.ws-sale-row{
+  display:flex;
+  gap:14px;
+  border:1px solid var(--ws-border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:12px;
+  background:#fff;
+}
+.ws-sale-thumb{
+  width:86px;
+  height:86px;
+  border-radius:8px;
+  background:#f1efe8;
+  object-fit:cover;
+  flex:0 0 auto;
+}
+.ws-sale-meta{font-size:12px;line-height:1.55;color:var(--ws-ink)}
+.ws-sale-meta small{color:var(--ws-muted)}
+.ws-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ws-chip{
+  background:var(--ws-chip);
+  border:1px solid var(--ws-border);
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:11px;
+}
+.ws-card-mini{
+  border:1px solid var(--ws-border);
+  border-radius:8px;
+  padding:12px;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:12px;
+}
+.ws-card-mini img{
+  width:100%;
+  height:90px;
+  object-fit:cover;
+  border-radius:6px;
+  background:#f1efe8;
+}
+.ws-upload{
+  border:1px dashed var(--ws-border);
+  border-radius:8px;
+  padding:14px;
+  text-align:center;
+  background:#faf9f5;
+  font-size:12px;
+  color:var(--ws-muted);
+}
+.ws-color{
+  width:64px;
+  height:34px;
+  padding:2px;
+  border:1px solid var(--ws-border);
+  border-radius:6px;
+  background:#fff;
+}
+.ws-product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.ws-product-card{
+  border:1px solid var(--ws-border);
+  border-radius:8px;
+  padding:10px;
+  background:#fff;
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.ws-product-card img{
+  width:100%;
+  height:90px;
+  object-fit:cover;
+  border-radius:6px;
+  background:#f1efe8;
+}
+.ws-login{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.ws-login-box{
+  background:#fff;
+  padding:30px;
+  width:min(390px,100%);
+  border-radius:10px;
+  position:relative;
+  box-shadow:0 20px 60px #0005;
+}
+.ws-login-box input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--ws-border);
+  border-radius:6px;
+  margin:12px 0;
+}
+.ws-close{
+  position:absolute;
+  right:12px;
+  top:12px;
+  border:0;
+  background:none;
+  font-size:16px;
+}
+@media(max-width:900px){
+  #admin{grid-template-columns:1fr}
+  .ws-sidebar{display:none}
+  .ws-main{padding:20px 16px 40px}
+  .ws-stats{grid-template-columns:repeat(2,1fr)}
+  .ws-grid-2,.ws-grid-3{grid-template-columns:1fr}
+  .ws-product-grid{grid-template-columns:repeat(2,1fr)}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .category{height:245px}
+  .products{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo{height:230px}
+  .section{padding:45px 4%}
+  .split{grid-template-columns:1fr}
+  .split img{height:260px}
+  .splittext h2{font-size:34px}
+  .links{display:none}
+  .nav{padding:0 4%;height:65px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= STOREFRONT ================= -->
+<div class="promo" id="promoBar">Nimo Bike Shop · Free bike fitting on selected bikes · Find your next ride</div>
+
+<header class="nav">
+  <div class="logo">NIMO <span>BIKE SHOP</span></div>
+  <nav class="links">
+    <a href="#categories">Bikes</a>
+    <a href="#gear">Gear & accessories</a>
+    <a href="#featured">Featured</a>
+    <a href="#about">Our shop</a>
+  </nav>
+  <div class="actions">
+    <button class="icon" onclick="document.getElementById('search').classList.toggle('hidden')">⌕</button>
+    <button class="icon" onclick="openCart()">Bag <span id="count">0</span></button>
+    <button class="icon" onclick="showLogin()" title="Admin">⚙</button>
+  </div>
+</header>
+
+<div id="search" class="hidden" style="padding:15px 5%;background:#fff">
+  <input id="q" oninput="render()" placeholder="Search bikes, gear, accessories..." style="width:100%;padding:13px;border:1px solid #ddd">
+</div>
+
+<section class="hero">
+  <div class="heroText">
+    <div class="eyebrow">Made for the miles ahead</div>
+    <h1 id="heroTitle">FIND YOUR<br>FREEDOM.<br>RIDE OUT.</h1>
+    <p id="heroText">From city commutes to rugged trails. Explore quality bicycles and riding essentials built for every kind of adventure.</p>
+    <button class="btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore bikes ↗</button>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Choose your ride</div>
+      <h2>Shop by riding style</h2>
+      <p class="muted">The right bike for wherever you're going.</p>
+    </div>
+  </div>
+  <div class="categories" id="catcards"></div>
+</section>
+
+<section class="section" id="featured">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Shop favourites</div>
+      <h2>Featured rides</h2>
+      <p class="muted">Our picks for your next adventure.</p>
+    </div>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="split" id="about">
+  <img src="https://images.unsplash.com/photo-1541625602330-2277b4c46182?auto=format&fit=crop&w=1000&q=85" alt="Bike shop">
+  <div class="splittext">
+    <div class="eyebrow">More than a bike shop</div>
+    <h2>YOUR RIDE.<br>YOUR ADVENTURE.</h2>
+    <p class="muted">Whether you're chasing trails, commuting across town or starting your cycling journey, we're here to help you find the perfect fit.</p>
+    <button class="btn" style="align-self:flex-start" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Find your bike</button>
+  </div>
+</section>
+
+<section class="section" id="gear">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Complete your setup</div>
+      <h2>Ride essentials</h2>
+      <p class="muted">Safety, comfort and performance for every ride.</p>
+    </div>
+  </div>
+  <div class="products" id="gearproducts"></div>
+</section>
+
+<footer class="footer">
+  <div>
+    <div class="logo">NIMO <span>BIKE SHOP</span></div>
+    <p id="footerTagline">Find your freedom. Ride out.</p>
+  </div>
+  <div><b>Shop</b><p>Bikes · Accessories · Gear</p></div>
+  <div><b>Customer care</b><p>Contact · Delivery · Bike sizing</p></div>
+  <div><b>Staff access</b><p><button class="smallbtn" onclick="showLogin()">Admin sign in</button></p></div>
+  <p>© Nimo Bike Shop · Cycling store demo</p>
+</footer>
+
+<div id="cart" class="cart hidden">
+  <b>Your bag</b>
+  <button style="float:right;border:0;background:none" onclick="document.getElementById('cart').classList.add('hidden')">✕</button>
+  <div id="cartitems"></div>
+  <p id="total"></p>
+  <button class="btn" onclick="alert('Checkout, delivery and M-Pesa can be connected in the next build.')">Checkout</button>
+</div>
+
+<!-- ================= ADMIN WORKSPACE ================= -->
+<div id="admin" class="hidden">
+  <aside class="ws-sidebar">
+    <div class="ws-brand">NIMO <span>WORKSPACE</span></div>
+    <div class="ws-section">Workspace</div>
+    <button class="ws-nav" onclick="wsShow('overview')">▦ Overview</button>
+    <button class="ws-nav" onclick="wsShow('products')">▤ Products</button>
+    <button class="ws-nav" onclick="wsShow('addproduct')">＋ Add product</button>
+
+    <div class="ws-section">Sales & orders</div>
+    <button class="ws-nav" onclick="wsShow('sale')">↗ Record a sale</button>
+    <button class="ws-nav" onclick="wsShow('salesrecords')">▤ Sales records</button>
+
+    <div class="ws-section">Management</div>
+    <button class="ws-nav" onclick="wsShow('settings')">◆ Shop settings</button>
+    <button class="ws-nav" onclick="wsShow('staff')">⊙ Staff & rights</button>
+    <button class="ws-nav" onclick="wsShow('profile')">⚙ My profile</button>
+
+    <div style="margin-top:auto;padding-top:20px">
+      <button class="ws-btn" style="width:100%" onclick="wsExit()">← Back to shop</button>
+    </div>
+  </aside>
+
+  <main class="ws-main">
+    <div class="ws-topbar">
+      <div>
+        <div class="eyebrow" style="color:var(--ws-muted)">Workspace</div>
+        <h1 id="wsTitle">Overview</h1>
+      </div>
+      <div class="ws-actions">
+        <button class="ws-btn" onclick="wsShow('overview')">← Back</button>
+        <button class="ws-btn" onclick="wsExit()">View shop</button>
+        <button class="ws-btn dark" onclick="alert('Share link copied (demo).')">Share shop</button>
+      </div>
+    </div>
+    <div id="wsContent"></div>
+  </main>
+</div>
+
+<!-- Admin login modal -->
+<div id="login" class="ws-login hidden">
+  <div class="ws-login-box">
+    <button class="ws-close" onclick="document.getElementById('login').classList.add('hidden')">✕</button>
+    <div class="eyebrow" style="color:var(--ws-muted)">Restricted workspace</div>
+    <h2 style="margin:8px 0 6px;letter-spacing:-.5px">Admin sign in</h2>
+    <p class="ws-help">Enter your admin PIN to continue. Initial PIN is <b>0000</b>.</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN" onkeydown="if(event.key==='Enter')checkPin()">
+    <button class="ws-btn dark" style="width:100%" onclick="checkPin()">Sign in</button>
+    <p id="pinmsg" class="ws-help" style="color:var(--ws-danger);margin-top:10px"></p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const demoImages = {
+  mtb:'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=700&q=85',
+  road:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85',
+  city:'https://images.unsplash.com/photo-1507035895480-2b239d6bbf5c?auto=format&fit=crop&w=700&q=85',
+  gear:'https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85'
+};
+
+let products = JSON.parse(localStorage.getItem('cycle_products') || 'null') || [
+  {id:1,name:'Trail Explorer MTB 29”',cat:'Mountain Bikes',price:38500,stock:8,img:demoImages.mtb},
+  {id:2,name:'Velocity Road Bike',cat:'Road Bikes',price:62000,stock:4,img:demoImages.road},
+  {id:3,name:'City Commuter Hybrid',cat:'City & Hybrid',price:29500,stock:10,img:demoImages.city},
+  {id:4,name:'Adventure Gravel Bike',cat:'Road Bikes',price:78000,stock:3,img:demoImages.road},
+  {id:5,name:'Cycling Helmet',cat:'Gear & Parts',price:3500,stock:15,img:demoImages.gear},
+  {id:6,name:'Riding Gloves',cat:'Gear & Parts',price:1200,stock:20,img:demoImages.gear},
+  {id:7,name:'Bike Water Bottle',cat:'Gear & Parts',price:850,stock:25,img:demoImages.gear},
+  {id:8,name:'Compact Bike Pump',cat:'Gear & Parts',price:1800,stock:9,img:demoImages.gear}
+];
+
+let sales = JSON.parse(localStorage.getItem('cycle_sales') || '[]');
+let bag = [];
+let logged = false;
+let adminPin = localStorage.getItem('nimo_admin_pin') || '0000';
+
+let pageSettings = JSON.parse(localStorage.getItem('nimo_page_settings') || 'null') || {
+  promo:'Premium cycling essentials · Nairobi, Kenya',
+  heroTitle:'FIND YOUR FREEDOM.\nRIDE OUT.',
+  heroText:'Explore bikes and gear built for every road, trail and everyday adventure.',
+  tagline:'Find your freedom. Ride out.',
+  accent:'#f36c21',
+  background:'#f4f3ef',
+  storeName:'Nimo Bike Shop'
+};
+
+let shopCards = JSON.parse(localStorage.getItem('nimo_shop_cards') || 'null') || [
+  {title:'Mountain Bikes',desc:'Trail ready',cat:'Mountain Bikes',img:demoImages.mtb},
+  {title:'Road Bikes',desc:'Built for speed',cat:'Road Bikes',img:demoImages.road},
+  {title:'City & Hybrid',desc:'Everyday rides',cat:'City & Hybrid',img:demoImages.city},
+  {title:'Gear & Parts',desc:'Ride equipped',cat:'Gear & Parts',img:demoImages.gear}
+];
+
+/* draft product editing (for Add product page) */
+let editingProductId = null;
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function save(){
+  localStorage.setItem('cycle_products', JSON.stringify(products));
+  localStorage.setItem('cycle_sales', JSON.stringify(sales));
+  localStorage.setItem('nimo_shop_cards', JSON.stringify(shopCards));
+  localStorage.setItem('nimo_page_settings', JSON.stringify(pageSettings));
+}
+function money(n){ return 'KSh ' + Number(n||0).toLocaleString(); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function imgForCat(cat){
+  return cat==='Mountain Bikes' ? demoImages.mtb :
+         cat==='Road Bikes' ? demoImages.road :
+         cat==='City & Hybrid' ? demoImages.city : demoImages.gear;
+}
+
+/* ============================================================
+   STOREFRONT RENDER
+============================================================ */
+function renderShopCards(){
+  document.getElementById('catcards').innerHTML = shopCards.map(c => `
+    <a class="category" href="#featured" onclick="filterCategory('${esc(c.cat)}')">
+      <img src="${c.img}" alt="${esc(c.title)}" onerror="this.src='${demoImages.road}'">
+      <div><h3>${esc(c.title)}</h3><span>${esc(c.desc)} ↗</span></div>
+    </a>`).join('');
+}
+
+function applyPageSettings(){
+  document.querySelector('.promo').textContent = pageSettings.promo;
+  document.getElementById('heroTitle').innerText = pageSettings.heroTitle;
+  document.getElementById('heroText').textContent = pageSettings.heroText;
+  document.getElementById('footerTagline').textContent = pageSettings.tagline;
+  document.documentElement.style.setProperty('--orange', pageSettings.accent);
+  document.documentElement.style.setProperty('--paper', pageSettings.background);
+  document.title = pageSettings.storeName + ' — Ride Beyond';
+}
+
+function cards(arr, id){
+  const q = (document.getElementById('q')?.value || '').toLowerCase();
+  document.getElementById(id).innerHTML = arr
+    .filter(x => (x.name + x.cat).toLowerCase().includes(q))
+    .map(x => `
+      <div class="product">
+        <div class="photo">
+          <img src="${x.img}" alt="${esc(x.name)}" onerror="this.src='${demoImages.road}'">
+          <span class="tag">RIDE READY</span>
+        </div>
+        <h4>${esc(x.name)}</h4>
+        <div class="muted">${esc(x.cat)}</div>
+        <p class="price">${money(x.price)}</p>
+        <p class="muted">${x.stock ?? 'Available'} in stock</p>
+        <button class="smallbtn" ${x.stock <= 0 ? 'disabled' : ''} onclick="addBag(${x.id})">Add to bag +</button>
+      </div>`).join('');
+}
+
+function render(){
+  cards(products.filter(x => x.cat !== 'Gear & Parts'), 'products');
+  cards(products.filter(x => x.cat === 'Gear & Parts'), 'gearproducts');
+  renderShopCards();
+  if (logged) wsRefresh();
+}
+
+function filterCategory(cat){
+  setTimeout(() => {
+    document.getElementById('q').value = cat;
+    render();
+    document.getElementById('featured').scrollIntoView({behavior:'smooth'});
+  }, 50);
+}
+
+function addBag(id){
+  const x = products.find(p => p.id === id);
+  if (!x) return;
+  if (x.stock <= 0) return alert('Out of stock');
+  bag.push(x);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById('count').textContent = bag.length;
+  document.getElementById('cartitems').innerHTML = bag.map(x =>
+    `<p>${esc(x.name)} — ${money(x.price)}</p>`).join('');
+  document.getElementById('total').textContent =
+    'Total: ' + money(bag.reduce((a,x) => a + Number(x.price), 0));
+}
+function openCart(){
+  updateCart();
+  document.getElementById('cart').classList.toggle('hidden');
+}
+
+/* ============================================================
+   AUTH
+============================================================ */
+function showLogin(){
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('pin').focus();
+}
+function checkPin(){
+  const pin = document.getElementById('pin').value;
+  if (pin === adminPin) {
+    logged = true;
+    document.getElementById('pinmsg').textContent = '';
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('admin').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    wsShow('overview');
+  } else {
+    document.getElementById('pinmsg').textContent = 'Incorrect PIN. Please try again.';
+    document.getElementById('pin').focus();
+  }
+}
+function wsExit(){
+  logged = false;
+  document.getElementById('admin').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+function adminLogout(){ wsExit(); }
+
+/* ============================================================
+   ADMIN WORKSPACE (matches screenshots)
+============================================================ */
+let currentWsTab = 'overview';
+
+function wsShow(tab){
+  if (!logged) return;
+  currentWsTab = tab;
+  const titles = {
+    overview:'Overview', products:'Products', addproduct:'Add product',
+    sale:'Record a sale', salesrecords:'Sales records', settings:'Shop settings',
+    staff:'Staff & rights', profile:'My profile'
+  };
+  document.getElementById('wsTitle').textContent = titles[tab] || 'Workspace';
+  document.querySelectorAll('.ws-nav').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.ws-nav').forEach(b => {
+    if (b.getAttribute('onclick')?.includes(`'${tab}'`)) b.classList.add('active');
+  });
+  wsRefresh();
+}
+
+function wsRefresh(){
+  if (!logged) return;
+  const totalRevenue = sales.reduce((a,s) => a + Number(s.total||0), 0);
+  const totalUnits = sales.reduce((a,s) => a + Number(s.items||0), 0);
+  const lowStock = products.filter(p => p.stock <= 3).length;
+
+  /* ---- shared stats strip ---- */
+  const statsHtml = `
+    <div class="ws-stats">
+      <div class="ws-stat"><span>Sales recorded</span><b>${sales.length}</b></div>
+      <div class="ws-stat"><span>Revenue</span><b>${money(totalRevenue)}</b></div>
+      <div class="ws-stat"><span>Products listed</span><b>${products.length}</b></div>
+      <div class="ws-stat"><span>Low stock (≤ 3)</span><b>${lowStock}</b></div>
+    </div>`;
+
+  const c = document.getElementById('wsContent');
+
+  /* ---------------- OVERVIEW ---------------- */
+  if (currentWsTab === 'overview') {
+    c.innerHTML = statsHtml + `
+      <div class="ws-grid-2">
+        <div class="ws-card">
+          <h2 style="margin-top:0">Recent sales</h2>
+          ${sales.slice(-5).reverse().map(s => `
+            <div class="ws-sale-row">
+              <div class="ws-sale-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ws-green)">${esc(s.product.slice(0,2).toUpperCase())}</div>
+              <div class="ws-sale-meta">
+                <b>${esc(s.product)}</b><br>
+                <small>${new Date(s.date).toLocaleString()} · ${esc(s.payment)}</small><br>
+                Qty ${s.items} · Total ${money(s.total)}
+              </div>
+            </div>`).join('') || `<p class="ws-help">No sales recorded yet. Use “Record a sale” to add one.</p>`}
+        </div>
+        <div class="ws-card">
+          <h2 style="margin-top:0">Stock alerts</h2>
+          ${products.filter(p => p.stock <= 3).map(p => `
+            <div class="ws-chip-row">
+              <span class="ws-badge danger">${p.stock} left</span>
+              <span>${esc(p.name)}</span>
+            </div>`).join('') || `<p class="ws-help">All products are comfortably stocked.</p>`}
+          <h3 style="margin:18px 0 6px">Quick actions</h3>
+          <div class="ws-row">
+            <button class="ws-btn" onclick="wsShow('sale')">Record a sale</button>
+            <button class="ws-btn" onclick="wsShow('addproduct')">Add product</button>
+            <button class="ws-btn" onclick="wsShow('settings')">Shop settings</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* ---------------- PRODUCTS LIST ---------------- */
+  if (currentWsTab === 'products') {
+    c.innerHTML = statsHtml + `
+      <div class="ws-card">
+        <h2 style="margin-top:0">Products & stock</h2>
+        <p class="ws-help">Edit product details, stock quantities, or remove items.</p>
+        <table class="ws-table">
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+          <tbody>
+            ${products.map(p => `
+              <tr>
+                <td><b>${esc(p.name)}</b></td>
+                <td>${esc(p.cat)}</td>
+                <td>${money(p.price)}</td>
+                <td>${p.stock <= 3 ? `<span class="ws-badge danger">${p.stock}</span>` : p.stock}</td>
+                <td>
+                  <button class="ws-btn small" onclick="startEditProduct(${p.id})">Edit</button>
+                  <button class="ws-btn small" onclick="editStock(${p.id})">Stock</button>
+                  <button class="ws-btn small soft-danger" onclick="delProduct(${p.id})">Delete</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    return;
+  }
+
+  /* ---------------- ADD PRODUCT (Edit product page style) ---------------- */
+  if (currentWsTab === 'addproduct') {
+    const p = editingProductId ? products.find(x => x.id === editingProductId) : null;
+    c.innerHTML = `
+      <div class="ws-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+          <div>
+            <h2 style="margin:0">${p ? 'Edit · ' + esc(p.name) : 'Add a new product'}</h2>
+            <p class="ws-help">Drafts may be incomplete. Publishing requires a name, selling price and photo.</p>
+          </div>
+          <div class="ws-row">
+            <button class="ws-btn" onclick="wsShow('products')">← Products</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-grid-2">
+        <div class="ws-card">
+          <h2 style="margin-top:0">Product details</h2>
+          <p class="ws-help">Set the details now or save a draft to finish later.</p>
+
+          <label class="ws-label">Product name</label>
+          <input class="ws-input" id="apName" value="${p ? esc(p.name) : ''}" placeholder="e.g. Neon Striped Athletic Tank">
+
+          <label class="ws-label">Category</label>
+          <select class="ws-select" id="apCat">
+            ${['Mountain Bikes','Road Bikes','City & Hybrid','Gear & Parts'].map(cat =>
+              `<option ${p && p.cat===cat ? 'selected':''}>${cat}</option>`).join('')}
+          </select>
+
+          <div class="ws-grid-2" style="margin-top:10px">
+            <div>
+              <label class="ws-label">Selling price (KSh)</label>
+              <input class="ws-input" id="apPrice" type="number" min="0" value="${p ? p.price : ''}" placeholder="500">
+            </div>
+            <div>
+              <label class="ws-label">Stock quantity</label>
+              <input class="ws-input" id="apStock" type="number" min="0" value="${p ? p.stock : 0}" placeholder="1">
+            </div>
+          </div>
+
+          <label class="ws-label">Status</label>
+          <select class="ws-select" id="apStatus">
+            <option>Published</option>
+            <option>Draft</option>
+          </select>
+
+          <label class="ws-label">Subcategory / tag (optional)</label>
+          <input class="ws-input" id="apSub" placeholder="e.g. Helmets, Jackets, Lights">
+
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="ws-btn dark" onclick="saveProductFromEditor()">Save product</button>
+            <button class="ws-btn soft" onclick="newProductDraft()">Start new product</button>
+            ${p ? `<button class="ws-btn danger" onclick="deleteProductFromEditor(${p.id})">Delete product</button>` : ''}
+          </div>
+        </div>
+
+        <div class="ws-card">
+          <h2 style="margin-top:0">Photos & bulk upload</h2>
+          <p class="ws-help">One item can have up to six photos. Choose separate items to upload up to 100 photos.</p>
+
+          <div class="ws-upload">Drop photos here, or click to choose files</div>
+
+          <label class="ws-label">Save photos as</label>
+          <select class="ws-select"><option>One item — up to 6 photos</option></select>
+
+          <label class="ws-label">Product photos</label>
+          <input class="ws-input" type="file" accept="image/*" onchange="uploadProductImage(this)">
+
+          <label class="ws-label">Take a photo</label>
+          <input class="ws-input" type="file" accept="image/*" capture="environment">
+
+          <div style="margin-top:12px" class="ws-chip-row">
+            <span class="ws-chip">No new photos queued.</span>
+          </div>
+
+          <div class="ws-card-mini" style="margin-top:10px">
+            <img src="${p ? p.img : demoImages.mtb}" alt="Preview" id="apPreview"
+                 onerror="this.src='${demoImages.mtb}'">
+            <div class="ws-row">
+              <button class="ws-btn small soft">✓ Cover photo</button>
+              <button class="ws-btn small soft-danger">Remove image</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* ---------------- RECORD A SALE (matches screenshot 4) ---------------- */
+  if (currentWsTab === 'sale') {
+    c.innerHTML = `
+      <div class="ws-card">
+        <h2 style="margin-top:0">Record a sale</h2>
+        <p class="ws-help">The saved price fills the total. Enter the actual amount sold if different; the shop price stays the same.</p>
+
+        <div class="ws-grid-2">
+          <div>
+            <h3 style="margin:0 0 10px">1. Choose an item</h3>
+            <input class="ws-input" id="saleSearch" placeholder="Search products by name, size or category" oninput="renderSalePicker()">
+            <div class="ws-row" style="margin-top:10px">
+              <select class="ws-select" style="flex:1" id="saleCatFilter" onchange="renderSalePicker()">
+                <option value="">All collections</option>
+                <option>Mountain Bikes</option><option>Road Bikes</option>
+                <option>City & Hybrid</option><option>Gear & Parts</option>
+              </select>
+            </div>
+            <div id="salePicker" style="margin-top:12px;max-height:360px;overflow:auto"></div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 10px">2. Payment & quantity</h3>
+            <label class="ws-label">Quantity</label>
+            <input class="ws-input" id="saleQty" type="number" min="1" value="1" oninput="saleTotals()">
+
+            <label class="ws-label">Amount sold (total KES)</label>
+            <input class="ws-input" id="saleAmount" type="number" min="0" placeholder="Auto-filled" oninput="saleTotals()">
+
+            <label class="ws-label">Payment method</label>
+            <select class="ws-select" id="salePay">
+              <option>Cash</option><option>M-Pesa</option><option>Card</option><option>Bank transfer</option>
+            </select>
+
+            <div class="ws-stat" style="margin-top:14px">
+              <span>Total</span>
+              <b id="saleTotalDisplay">KES 0.00</b>
+            </div>
+            <button class="ws-btn dark" style="margin-top:12px" onclick="recordSaleFromWorkspace()">Submit sale</button>
+            <p class="ws-help" id="saleHint" style="margin-top:8px"></p>
+          </div>
+        </div>
+      </div>`;
+    renderSalePicker();
+    return;
+  }
+
+  /* ---------------- SALES RECORDS (matches screenshot 1) ---------------- */
+  if (currentWsTab === 'salesrecords') {
+    const rev = sales.reduce((a,s)=>a+Number(s.total||0),0);
+    c.innerHTML = `
+      <div class="ws-card">
+        <h2 style="margin-top:0">Sales records</h2>
+        <p class="ws-help">Hidden and archived sales still count in reports. Deleted sales restore stock.</p>
+
+        <select class="ws-select" style="margin:10px 0">
+          <option>Active</option><option>Archived</option><option>All</option>
+        </select>
+
+        <div class="ws-stats">
+          <div class="ws-stat"><span>Sales recorded</span><b>${sales.length}</b></div>
+          <div class="ws-stat"><span>Revenue</span><b>KES ${rev.toLocaleString()}</b></div>
+          <div class="ws-stat"><span>Known profit</span><b>KES 0.00</b></div>
+          <div class="ws-stat"><span>Sales missing cost</span><b>${sales.length}</b></div>
+        </div>
+
+        ${sales.slice().reverse().map(s => `
+          <div class="ws-sale-row">
+            <div class="ws-sale-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ws-green)">${esc(s.product.slice(0,2).toUpperCase())}</div>
+            <div style="flex:1">
+              <b>${esc(s.product)}</b><br>
+              <small>${new Date(s.date).toLocaleString()} · Administrator</small><br>
+              <div class="ws-sale-meta" style="margin-top:4px">
+                Quantity: ${s.items} · Total: KES ${Number(s.total).toLocaleString()}<br>
+                <span class="ws-badge">Active</span><br>
+                Unit purchase cost: Unknown · Known profit: Unknown
+              </div>
+              <div class="ws-row" style="margin-top:8px">
+                <button class="ws-btn small soft">Archive product</button>
+                <button class="ws-btn small danger">Delete product</button>
+              </div>
+            </div>
+          </div>`).join('') || `<p class="ws-help">No sales recorded yet.</p>`}
+      </div>`;
+    return;
+  }
+
+  /* ---------------- SHOP SETTINGS (matches screenshot 2) ---------------- */
+  if (currentWsTab === 'settings') {
+    c.innerHTML = `
+      <div class="ws-grid-2">
+        <div class="ws-card">
+          <h2 style="margin-top:0">Interface editor</h2>
+          <p class="ws-help">Set your shop name, theme, colors, shop link, categories and subcategories.</p>
+
+          <label class="ws-label">Shop name</label>
+          <input class="ws-input" id="setName" value="${esc(pageSettings.storeName)}">
+
+          <label class="ws-label">Theme</label>
+          <select class="ws-select"><option>Luxury charcoal</option><option>Warm paper</option></select>
+
+          <div class="ws-row" style="margin-top:10px">
+            <div style="flex:1">
+              <label class="ws-label">Main color</label>
+              <input class="ws-color" type="color" id="setAccent" value="${pageSettings.accent}">
+            </div>
+            <div style="flex:1">
+              <label class="ws-label">Page background</label>
+              <input class="ws-color" type="color" id="setBg" value="${pageSettings.background}">
+            </div>
+          </div>
+
+          <label class="ws-label">Shop link (optional https:// address)</label>
+          <input class="ws-input" placeholder="https://">
+
+          <div class="ws-row" style="margin-top:12px">
+            <button class="ws-btn soft">Copy shop link</button>
+            <button class="ws-btn dark" onclick="saveSettingsFromWorkspace()">Save interface changes</button>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--ws-border);margin:20px 0">
+
+          <h3 style="margin:0 0 6px">Browser tab icon</h3>
+          <p class="ws-help">Choose a coloured icon or upload your own logo. It appears beside your shop name in browser tabs.</p>
+
+          <label class="ws-label">Icon style</label>
+          <div class="ws-row">
+            <span class="ws-chip">NIMO</span>
+            <select class="ws-select" style="flex:1"><option>My uploaded logo</option></select>
+          </div>
+
+          <label class="ws-label">Upload a logo (PNG or JPEG)</label>
+          <input class="ws-input" type="file" accept="image/*">
+
+          <p class="ws-help" style="margin-top:8px">A square logo works best. Images are fitted to a square without cropping.</p>
+          <button class="ws-btn dark" style="margin-top:10px">Save browser icon</button>
+        </div>
+
+        <div class="ws-card">
+          <h2 style="margin-top:0">Collection cards</h2>
+          <p class="ws-help">Name your homepage cards, add more collections, and choose a picture for each.</p>
+
+          <label class="ws-label">New card name</label>
+          <input class="ws-input" id="cardNewTitle" placeholder="For example, Bags">
+          <button class="ws-btn dark" style="margin-top:10px" onclick="addShopCardFromWorkspace()">Add collection card</button>
+
+          <div class="ws-grid-3" style="margin-top:16px">
+            ${shopCards.map((x,i) => `
+              <div class="ws-card-mini">
+                <div class="ws-row">
+                  <span class="ws-chip">Share link</span>
+                  <span class="ws-chip">QR code</span>
+                </div>
+                <label class="ws-label">Card name</label>
+                <input class="ws-input" value="${esc(x.title)}" onchange="renameCard(${i}, this.value)">
+                <label class="ws-label">Card description</label>
+                <input class="ws-input" value="${esc(x.desc)}" onchange="reDescCard(${i}, this.value)">
+                <label class="ws-label">Category</label>
+                <select class="ws-select" onchange="recatCard(${i}, this.value)">
+                  ${['Mountain Bikes','Road Bikes','City & Hybrid','Gear & Parts'].map(cat =>
+                    `<option ${x.cat===cat ? 'selected':''}>${cat}</option>`).join('')}
+                </select>
+                <img src="${x.img}" onerror="this.src='${demoImages.road}'" alt="">
+                <button class="ws-btn small soft" onclick="wsShow('settings')">Choose File</button>
+                <p class="ws-help">Landscape pictures work best. The card crops the picture to fill.</p>
+                <button class="ws-btn small soft-danger" onclick="deleteShopCard(${i})">Remove picture</button>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* ---------------- STAFF ---------------- */
+  if (currentWsTab === 'staff') {
+    c.innerHTML = `
+      <div class="ws-card">
+        <h2 style="margin-top:0">Staff & permissions · demo</h2>
+        <table class="ws-table">
+          <thead><tr><th>Role</th><th>Access</th></tr></thead>
+          <tbody>
+            <tr><td>Owner / Admin</td><td>Manage products, stock, sales, staff settings</td></tr>
+            <tr><td>Sales staff</td><td>Record sales and view product stock</td></tr>
+            <tr><td>Storefront visitor</td><td>Browse products and add to bag</td></tr>
+          </tbody>
+        </table>
+        <p class="ws-help">Role display is a prototype only. Secure user accounts and server-side permissions must be added for a production store.</p>
+      </div>`;
+    return;
+  }
+
+  /* ---------------- PROFILE / SECURITY ---------------- */
+  if (currentWsTab === 'profile') {
+    c.innerHTML = `
+      <div class="ws-card">
+        <h2 style="margin-top:0">Admin security</h2>
+        <p class="ws-help">Change the PIN used to access the admin workspace.</p>
+        <label class="ws-label">Current PIN</label>
+        <input class="ws-input" id="oldpin" type="password" inputmode="numeric" placeholder="Current PIN">
+        <label class="ws-label">New PIN (4–8 digits)</label>
+        <input class="ws-input" id="newpin" type="password" inputmode="numeric" maxlength="8">
+        <label class="ws-label">Confirm new PIN</label>
+        <input class="ws-input" id="confpin" type="password" inputmode="numeric" maxlength="8">
+        <button class="ws-btn dark" style="margin-top:12px" onclick="changeAdminPin()">Update PIN</button>
+        <p class="ws-help">Initial PIN is 0000. Set a new PIN after your first sign-in.</p>
+      </div>`;
+    return;
+  }
+}
+
+/* ============================================================
+   RECORD SALE picker
+============================================================ */
+let selectedSaleProductId = null;
+function renderSalePicker(){
+  const box = document.getElementById('salePicker');
+  if (!box) return;
+  const q = (document.getElementById('saleSearch')?.value || '').toLowerCase();
+  const cat = document.getElementById('saleCatFilter')?.value || '';
+  const list = products.filter(p =>
+    p.stock > 0 &&
+    (p.name + p.cat).toLowerCase().includes(q) &&
+    (!cat || p.cat === cat)
+  );
+  box.innerHTML = list.map(p => `
+    <div class="ws-card-mini" style="margin-bottom:8px">
+      <div class="ws-row">
+        <img src="${p.img}" style="width:64px;height:64px" onerror="this.src='${demoImages.road}'" alt="">
+        <div style="flex:1">
+          <b>${esc(p.name)}</b><br>
+          <small>${esc(p.cat)} · KES ${Number(p.price).toLocaleString()} · ${p.stock} available</small>
+        </div>
+        <button class="ws-btn small ${selectedSaleProductId===p.id?'green':'dark'}"
+                onclick="selectSaleProduct(${p.id})">
+          ${selectedSaleProductId===p.id ? '✓ Selected' : 'Select product'}
+        </button>
+      </div>
+    </div>`).join('') || `<p class="ws-help">No matching products in stock.</p>`;
+}
+function selectSaleProduct(id){
+  selectedSaleProductId = id;
+  const p = products.find(x => x.id === id);
+  if (p) {
+    const amt = document.getElementById('saleAmount');
+    if (amt) amt.value = p.price * (Number(document.getElementById('saleQty')?.value) || 1);
+  }
+  renderSalePicker();
+  saleTotals();
+}
+function saleTotals(){
+  const p = products.find(x => x.id === selectedSaleProductId);
+  const qty = Number(document.getElementById('saleQty')?.value) || 1;
+  const amtField = document.getElementById('saleAmount');
+  const display = document.getElementById('saleTotalDisplay');
+  const hint = document.getElementById('saleHint');
+  if (!p) {
+    if (display) display.textContent = 'KES 0.00';
+    if (hint) hint.textContent = 'Choose a product from the list first.';
+    return;
+  }
+  if (amtField && !amtField.dataset.touched) amtField.value = p.price * qty;
+  const total = Number(amtField?.value) || p.price * qty;
+  if (display) display.textContent = 'KES ' + total.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  if (hint) hint.textContent = `Selected: ${p.name} · ${qty} unit(s)`;
+}
+function recordSaleFromWorkspace(){
+  const p = products.find(x => x.id === selectedSaleProductId);
+  if (!p) return alert('Select a product first.');
+  const qty = Number(document.getElementById('saleQty').value);
+  const amount = Number(document.getElementById('saleAmount').value) || p.price * qty;
+  if (!(qty >= 1) || qty > p.stock) return alert('Check quantity against available stock.');
+  sales.push({
+    date: new Date().toISOString(),
+    product: p.name,
+    items: qty,
+    total: amount,
+    customer: '',
+    payment: document.getElementById('salePay').value
+  });
+  p.stock -= qty;
+  save();
+  selectedSaleProductId = null;
+  render();
+  wsShow('salesrecords');
+  alert('Sale recorded and stock updated.');
+}
+
+/* ============================================================
+   PRODUCT EDITOR ACTIONS
+============================================================ */
+function startEditProduct(id){
+  editingProductId = id;
+  wsShow('addproduct');
+}
+function newProductDraft(){
+  editingProductId = null;
+  wsShow('addproduct');
+}
+function saveProductFromEditor(){
+  const name = document.getElementById('apName').value.trim();
+  const cat = document.getElementById('apCat').value;
+  const price = Number(document.getElementById('apPrice').value);
+  const stock = Number(document.getElementById('apStock').value);
+  if (!name || !(price > 0) || !(stock >= 0)) {
+    return alert('Enter a product name, a positive selling price and a stock quantity.');
+  }
+  if (editingProductId) {
+    const p = products.find(x => x.id === editingProductId);
+    if (p) {
+      p.name = name; p.cat = cat; p.price = price; p.stock = stock;
+    }
+  } else {
+    products.unshift({
+      id: Date.now(), name, cat, price, stock,
+      img: imgForCat(cat)
+    });
+  }
+  save();
+  render();
+  editingProductId = null;
+  wsShow('products');
+  alert('Product saved.');
+}
+function deleteProductFromEditor(id){
+  if (!confirm('Delete this product?')) return;
+  products = products.filter(p => p.id !== id);
+  save(); render();
+  editingProductId = null;
+  wsShow('products');
+}
+function editProductInline(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const n = prompt('Product name', p.name); if (n === null) return;
+  const price = prompt('Price in KSh', p.price); if (price === null) return;
+  const cat = prompt('Category', p.cat); if (cat === null) return;
+  p.name = n.trim() || p.name;
+  p.price = Math.max(0, Number(price) || p.price);
+  p.cat = cat;
+  save(); render(); wsRefresh();
+}
+function editStock(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const v = prompt('Set stock quantity for ' + p.name, p.stock);
+  if (v !== null && Number(v) >= 0) {
+    p.stock = Number(v);
+    save(); render(); wsRefresh();
+  }
+}
+function delProduct(id){
+  if (confirm('Delete this product from the store?')) {
+    products = products.filter(p => p.id !== id);
+    save(); render(); wsRefresh();
+  }
+}
+
+/* ============================================================
+   PRODUCT IMAGE UPLOAD
+============================================================ */
+function uploadProductImage(input){
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (f.size > 1800000) {
+    alert('Please choose an image under 1.8 MB so it can be saved in this demo.');
+    input.value = '';
+    return;
+  }
+  const r = new FileReader();
+  r.onload = () => {
+    const preview = document.getElementById('apPreview');
+    if (preview) preview.src = r.result;
+    window.__draftProductImg = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+/* ============================================================
+   SETTINGS & CARDS
+============================================================ */
+function saveSettingsFromWorkspace(){
+  pageSettings.storeName = document.getElementById('setName').value.trim() || 'Nimo Bike Shop';
+  pageSettings.accent = document.getElementById('setAccent').value;
+  pageSettings.background = document.getElementById('setBg').value;
+  save();
+  applyPageSettings();
+  alert('Interface changes saved and applied.');
+}
+function addShopCardFromWorkspace(){
+  const title = document.getElementById('cardNewTitle').value.trim();
+  if (!title) return alert('Enter a card name.');
+  shopCards.push({title, desc:'Explore collection', cat:'Mountain Bikes', img:demoImages.mtb});
+  save();
+  renderShopCards();
+  wsShow('settings');
+}
+function renameCard(i, v){ shopCards[i].title = v; save(); renderShopCards(); }
+function reDescCard(i, v){ shopCards[i].desc = v; save(); renderShopCards(); }
+function recatCard(i, v){ shopCards[i].cat = v; shopCards[i].img = imgForCat(v); save(); renderShopCards(); wsShow('settings'); }
+function deleteShopCard(i){ shopCards.splice(i,1); save(); renderShopCards(); wsShow('settings'); }
+
+function addShopCardLegacy(){}
+function editShopCard(){}
+
+/* ============================================================
+   PIN / SECURITY
+============================================================ */
+function changeAdminPin(){
+  const old = document.getElementById('oldpin').value;
+  const nw = document.getElementById('newpin').value;
+  const cf = document.getElementById('confpin').value;
+  if (old !== adminPin) return alert('Current PIN is incorrect.');
+  if (!/^\d{4,8}$/.test(nw)) return alert('New PIN must be 4–8 digits.');
+  if (nw !== cf) return alert('New PIN and confirmation do not match.');
+  adminPin = nw;
+  localStorage.setItem('nimo_admin_pin', adminPin);
+  alert('Admin PIN updated. Keep it private.');
+  wsShow('profile');
+}
+
+/* ============================================================
+   BOOT
+============================================================ */
+applyPageSettings();
+render();
+document.getElementById('login').classList.add('hidden');
+document.getElementById('admin').classList.add('hidden');
+</script>
+</body>
+</html>
