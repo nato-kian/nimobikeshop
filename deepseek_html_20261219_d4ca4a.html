@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nimo Bike Shop — Ride Beyond</title>
+<style>
+:root{
+  --black:#151515;
+  --orange:#f36c21;
+  --paper:#f4f3ef;
+  --muted:#777;
+  --line:#e5e4df;
+
+  /* New Admin workspace palette */
+  --bg-page:#f6f4ee;
+  --bg-sidebar:#f1efe8;
+  --bg-card:#ffffff;
+  --bg-soft:#e7ece6;
+  --bg-soft-hover:#dce4db;
+  --bg-total:#e3e8e1;
+  --text-main:#1b231f;
+  --text-muted:#5a6460;
+  --text-soft:#7b8580;
+  --border-color:#d7d6ce;
+  --border-input:#c8c8bf;
+  --accent-dark:#272b2d;
+  --accent-dark-hover:#181b1c;
+  --accent-red:#963d36;
+  --accent-red-hover:#7d2f29;
+  --accent-green:#e8f3ec;
+  --accent-green-text:#1f6b3b;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --shadow-subtle:0 1px 2px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--black);background:var(--paper)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* ---------- Storefront ---------- */
+.promo{background:#151515;color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);gap:18px;background:#fff}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:26px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.links a{color:inherit;text-decoration:none}
+.actions{display:flex;gap:14px}
+.icon{border:0;background:none;font-size:18px}
+.hero{min-height:560px;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.06)),url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white;padding:6%}
+.heroText{max-width:590px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(45px,7vw,86px);line-height:.91;letter-spacing:-4px;margin:20px 0;font-weight:900}
+.hero p{font-size:15px;line-height:1.7;max-width:430px}
+.btn{background:var(--orange);color:white;border:0;padding:15px 23px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.section{padding:65px 5%}
+.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}
+.section h2{font-size:31px;letter-spacing:-1px;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{height:310px;position:relative;overflow:hidden;color:white;background:#222;text-decoration:none}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.05)}
+.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}
+.category div{position:absolute;bottom:20px;left:20px;z-index:1}
+.category h3{font-size:22px;margin:0 0 7px}
+.category span{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{position:relative}
+.photo{height:280px;background:#f0efeb;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;letter-spacing:1px}
+.product h4{font-size:14px;margin:13px 0 6px}
+.price{font-size:14px;font-weight:bold}
+.smallbtn{border:1px solid #222;background:white;padding:10px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.split{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:350px}
+.split img{width:100%;height:100%;max-height:450px;object-fit:cover}
+.splittext{padding:10%;display:flex;flex-direction:column;justify-content:center}
+.splittext h2{font-size:42px;line-height:1;margin:15px 0}
+.footer{background:#151515;color:white;padding:42px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer p{color:#aaa;font-size:12px}
+.cart{position:fixed;right:20px;top:90px;background:white;padding:20px;width:310px;box-shadow:0 8px 35px #0003;border:1px solid #ddd;z-index:10}
+.hidden{display:none!important}
+
+/* ================= NEW ADMIN WORKSPACE ================= */
+.admin-wrap{
+  display:flex;
+  min-height:100vh;
+  background:var(--bg-page);
+  color:var(--text-main);
+  font-size:14px;
+  line-height:1.45;
+  position:relative;
+  z-index:40;
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+/* Sidebar */
+.admin-sidebar{
+  width:235px;
+  background:var(--bg-sidebar);
+  border-right:1px solid #e2e0d8;
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  flex-shrink:0;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+.admin-brand{
+  display:flex;align-items:center;gap:10px;
+  padding:4px 8px 8px;
+  border-bottom:1px solid #e3e1d9;
+}
+.brand-badge{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--accent-dark);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:15px;
+}
+.brand-info h2{font-size:14px;font-weight:700;letter-spacing:.2px;margin:0}
+.brand-info span{font-size:11px;color:var(--text-muted);display:block}
+.nav-group{display:flex;flex-direction:column;gap:4px}
+.nav-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;
+  color:var(--text-soft);text-transform:uppercase;padding:0 8px 6px;
+}
+.a-nav{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--radius-sm);
+  color:var(--text-main);font-weight:500;font-size:13.5px;
+  cursor:pointer;transition:background .15s,color .15s;
+  border:none;background:transparent;width:100%;text-align:left;
+}
+.a-nav:hover{background:#e6e4dc}
+.a-nav.active{background:var(--accent-dark);color:#fff;font-weight:600}
+.a-nav svg{width:16px;height:16px;stroke-width:1.9;flex-shrink:0}
+
+/* Main wrapper */
+.admin-main{
+  flex:1;padding:26px 34px 60px;max-width:1180px;width:100%;
+}
+.a-topbar{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:22px;gap:16px;flex-wrap:wrap;
+}
+.a-eyebrow{
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;
+  color:var(--text-muted);text-transform:uppercase;margin-bottom:2px;
+}
+.a-title{font-size:26px;font-weight:700;letter-spacing:-.3px;margin:0}
+.a-top-actions{display:flex;align-items:center;gap:10px}
+
+/* Buttons */
+.a-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 15px;border-radius:var(--radius-sm);
+  font-size:13.5px;font-weight:600;cursor:pointer;
+  border:1px solid transparent;transition:all .15s;text-decoration:none;
+}
+.a-btn-soft{background:var(--bg-soft);color:var(--text-main)}
+.a-btn-soft:hover{background:var(--bg-soft-hover)}
+.a-btn-dark{background:var(--accent-dark);color:#fff}
+.a-btn-dark:hover{background:var(--accent-dark-hover)}
+.a-btn-danger{background:var(--accent-red);color:#fff}
+.a-btn-danger:hover{background:var(--accent-red-hover)}
+.a-btn-muted{background:#8c8f8c;color:#fff}
+.a-btn-sm{padding:6px 11px;font-size:12.5px}
+
+/* Cards */
+.a-card{
+  background:var(--bg-card);border:1px solid var(--border-color);
+  border-radius:var(--radius-lg);padding:24px;
+  box-shadow:var(--shadow-subtle);margin-bottom:20px;
+}
+.a-card-title{font-size:19px;font-weight:700;margin:0 0 6px}
+.a-card-subtitle{font-size:12.5px;color:var(--text-muted);margin:0 0 20px}
+.a-section-heading{font-size:17px;font-weight:700;margin:0 0 14px}
+
+/* Forms */
+.a-form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.a-label{font-size:12.5px;font-weight:600;color:var(--text-main)}
+.a-hint{font-size:11.5px;color:var(--text-muted);line-height:1.4;margin-top:2px}
+.a-input,.a-select{
+  width:100%;padding:10px 12px;font-size:13.5px;
+  color:var(--text-main);background:#fff;
+  border:1px solid var(--border-input);border-radius:var(--radius-sm);
+  outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.a-input:focus,.a-select:focus{
+  border-color:var(--accent-dark);box-shadow:0 0 0 2px rgba(39,43,45,.08);
+}
+.a-input-tinted{background:#f4f7f3}
+.a-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Views */
+.a-view{display:none;animation:fadeIn .18s ease}
+.a-view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* 1. Record a sale */
+.sale-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:26px}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.matching-meta{font-size:11.5px;color:var(--text-muted);margin-bottom:12px}
+.product-picker-scroll{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  max-height:365px;overflow-y:auto;padding-right:8px;margin-bottom:16px;
+}
+.product-picker-scroll::-webkit-scrollbar{width:8px}
+.product-picker-scroll::-webkit-scrollbar-thumb{background:#c2c2ba;border-radius:8px}
+.pick-card{
+  border:1px solid #e2e3dc;background:#fafaf7;border-radius:var(--radius-md);
+  padding:12px;display:flex;gap:10px;align-items:flex-start;
+  transition:border-color .15s,background .15s;
+}
+.pick-card.selected{border-color:var(--accent-dark);background:#f2f5f1}
+.pick-thumb{
+  width:62px;height:72px;border-radius:6px;background:#edf1ec;
+  display:grid;place-items:center;flex-shrink:0;overflow:hidden;font-size:28px;
+}
+.pick-info{flex:1;min-width:0}
+.pick-title{font-size:12.5px;font-weight:700;margin-bottom:3px;line-height:1.25}
+.pick-meta{font-size:11px;color:var(--text-muted);line-height:1.35;margin-bottom:8px}
+.picker-placeholder{
+  width:62px;height:72px;background:#eff2ed;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:11px;color:var(--text-muted);padding:6px;flex-shrink:0;
+}
+.total-box{background:var(--bg-total);border-radius:var(--radius-md);padding:14px 16px;margin:14px 0}
+.total-box-label{font-size:11.5px;color:var(--text-muted);margin-bottom:2px}
+.total-box-amount{font-size:21px;font-weight:700;color:var(--text-main)}
+
+/* 2. Sales records */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-box{background:var(--bg-soft);border-radius:var(--radius-md);padding:13px 16px}
+.stat-label{font-size:11.5px;color:var(--text-muted);margin-bottom:4px}
+.stat-value{font-size:18px;font-weight:700;color:var(--text-main)}
+.record-card{
+  background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-lg);
+  padding:20px 22px;margin-bottom:16px;display:flex;gap:18px;align-items:flex-start;
+}
+.record-thumb{
+  width:76px;height:82px;border-radius:8px;background:#f2efe8;
+  border:1px solid #e3e0d6;display:grid;place-items:center;font-size:36px;flex-shrink:0;
+}
+.record-body{flex:1}
+.record-name{font-size:16px;font-weight:700;margin-bottom:4px}
+.record-meta{font-size:12.5px;color:var(--text-muted);margin-bottom:3px}
+.status-pill{
+  display:inline-block;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:600;background:var(--accent-green);
+  color:var(--accent-green-text);margin:6px 0;
+}
+.manage-toggle{
+  font-size:12.5px;font-weight:600;color:var(--text-main);
+  background:none;border:none;cursor:pointer;display:inline-flex;
+  align-items:center;gap:5px;margin:6px 0 12px;padding:0;
+}
+.record-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* 3. Shop settings */
+.settings-grid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:22px;align-items:start}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.color-swatch-wrap{
+  display:flex;align-items:center;border:1px solid var(--border-input);
+  border-radius:var(--radius-sm);padding:5px 8px;background:#fff;height:38px;
+}
+.color-swatch-wrap input[type=color]{border:none;width:100%;height:26px;cursor:pointer;background:transparent}
+.collection-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.collection-mini-card{
+  border:1px solid #e0e0d8;border-radius:var(--radius-md);padding:12px 10px;
+  background:#fafaf7;display:flex;flex-direction:column;gap:8px;
+}
+.mini-card-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.mini-card-img{
+  width:100%;height:82px;border-radius:6px;background:#e9eee8;
+  display:grid;place-items:center;font-size:34px;margin:4px 0;
+}
+
+/* 4. Edit product */
+.edit-product-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.dropzone{
+  border:1px dashed #b9c2b8;background:#edf3ec;border-radius:var(--radius-md);
+  padding:18px;text-align:center;font-size:13px;font-weight:500;
+  color:var(--text-main);margin-bottom:16px;cursor:pointer;
+}
+.queued-box{
+  background:#e8efe8;border-radius:var(--radius-sm);
+  padding:10px 12px;font-size:12.5px;font-weight:600;margin:12px 0;
+}
+.photo-preview-wrap{width:96px;text-align:center;margin-top:12px}
+.photo-preview{
+  width:96px;height:104px;border-radius:8px;background:#e9eee8;
+  display:grid;place-items:center;font-size:44px;
+  border:1px solid #d7ddd6;margin-bottom:8px;overflow:hidden;
+}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.sticky-footer-bar{
+  background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-lg);
+  padding:14px 20px;display:flex;justify-content:space-between;align-items:center;
+  margin-top:16px;flex-wrap:wrap;gap:10px;
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .sale-grid,.settings-grid,.edit-product-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .admin-wrap{flex-direction:column}
+  .admin-sidebar{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;gap:12px}
+  .nav-group{flex-direction:row;flex-wrap:wrap}
+  .nav-label{display:none}
+  .admin-main{padding:18px 16px 40px}
+  .collection-cards-grid{grid-template-columns:1fr}
+  .a-row2{grid-template-columns:1fr}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .category{height:245px}
+  .products{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo{height:230px}
+  .section{padding:45px 4%}
+  .split{grid-template-columns:1fr}
+  .split img{height:260px}
+  .splittext h2{font-size:34px}
+  .links{display:none}
+  .nav{padding:0 4%;height:65px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= STOREFRONT ================= -->
+<div class="promo" id="promoBar">Nimo Bike Shop · Free bike fitting on selected bikes · Find your next ride</div>
+
+<header class="nav">
+  <div class="logo">NIMO <span>BIKE SHOP</span></div>
+  <nav class="links">
+    <a href="#categories">Bikes</a>
+    <a href="#gear">Gear & accessories</a>
+    <a href="#featured">Featured</a>
+    <a href="#about">Our shop</a>
+  </nav>
+  <div class="actions">
+    <button class="icon" onclick="document.getElementById('search').classList.toggle('hidden')">⌕</button>
+    <button class="icon" onclick="openCart()">Bag <span id="count">0</span></button>
+    <button class="icon" onclick="openAdmin()" title="Admin">⚙</button>
+  </div>
+</header>
+
+<div id="search" class="hidden" style="padding:15px 5%;background:#fff">
+  <input id="q" oninput="render()" placeholder="Search bikes, gear, accessories..." style="width:100%;padding:13px;border:1px solid #ddd">
+</div>
+
+<section class="hero">
+  <div class="heroText">
+    <div class="eyebrow">Made for the miles ahead</div>
+    <h1 id="heroTitle">FIND YOUR<br>FREEDOM.<br>RIDE OUT.</h1>
+    <p id="heroText">From city commutes to rugged trails. Explore quality bicycles and riding essentials built for every kind of adventure.</p>
+    <button class="btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore bikes ↗</button>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Choose your ride</div>
+      <h2>Shop by riding style</h2>
+      <p class="muted">The right bike for wherever you're going.</p>
+    </div>
+  </div>
+  <div class="categories" id="catcards"></div>
+</section>
+
+<section class="section" id="featured">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Shop favourites</div>
+      <h2>Featured rides</h2>
+      <p class="muted">Our picks for your next adventure.</p>
+    </div>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="split" id="about">
+  <img src="https://images.unsplash.com/photo-1541625602330-2277b4c46182?auto=format&fit=crop&w=1000&q=85" alt="Bike shop">
+  <div class="splittext">
+    <div class="eyebrow">More than a bike shop</div>
+    <h2>YOUR RIDE.<br>YOUR ADVENTURE.</h2>
+    <p class="muted">Whether you're chasing trails, commuting across town or starting your cycling journey, we're here to help you find the perfect fit.</p>
+    <button class="btn" style="align-self:flex-start" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Find your bike</button>
+  </div>
+</section>
+
+<section class="section" id="gear">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Complete your setup</div>
+      <h2>Ride essentials</h2>
+      <p class="muted">Safety, comfort and performance for every ride.</p>
+    </div>
+  </div>
+  <div class="products" id="gearproducts"></div>
+</section>
+
+<footer class="footer">
+  <div>
+    <div class="logo">NIMO <span>BIKE SHOP</span></div>
+    <p id="footerTagline">Find your freedom. Ride out.</p>
+  </div>
+  <div><b>Shop</b><p>Bikes · Accessories · Gear</p></div>
+  <div><b>Customer care</b><p>Contact · Delivery · Bike sizing</p></div>
+  <div><b>Staff access</b><p><button class="smallbtn" onclick="openAdmin()">Admin sign in</button></p></div>
+  <p>© Nimo Bike Shop · Cycling store demo</p>
+</footer>
+
+<div id="cart" class="cart hidden">
+  <b>Your bag</b>
+  <button style="float:right;border:0;background:none" onclick="document.getElementById('cart').classList.add('hidden')">✕</button>
+  <div id="cartitems"></div>
+  <p id="total"></p>
+  <button class="btn" onclick="alert('Checkout, delivery and M-Pesa can be connected in the next build.')">Checkout</button>
+</div>
+
+<!-- ================= NEW ADMIN WORKSPACE ================= -->
+<div id="admin" class="admin-wrap hidden">
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <div class="brand-badge">V</div>
+      <div class="brand-info">
+        <h2>NimoWorks</h2>
+        <span>Bicycle Shop Admin</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Workspace</div>
+      <button class="a-nav" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </button>
+      <button class="a-nav" data-view="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Products
+      </button>
+      <button class="a-nav" data-view="edit-product">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        Add product
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Sales & Orders</div>
+      <button class="a-nav active" data-view="record-sale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        Record a sale
+      </button>
+      <button class="a-nav" data-view="reservations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Reservations
+      </button>
+      <button class="a-nav" data-view="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7l9 6 9-6M4 5h16v14H4z"/></svg>
+        Carts & orders
+      </button>
+      <button class="a-nav" data-view="sales-records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        Sales records
+      </button>
+      <button class="a-nav" data-view="cancellations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 14l6-6M9 8l6 6"/></svg>
+        Sale cancellations
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Management</div>
+      <button class="a-nav" data-view="shop-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Shop settings
+      </button>
+      <button class="a-nav" data-view="staff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        Staff & rights
+      </button>
+      <button class="a-nav" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3"/></svg>
+        My profile
+      </button>
+    </div>
+
+    <div style="margin-top:auto;padding-top:12px">
+      <button class="a-btn a-btn-soft a-btn-sm" style="width:100%" onclick="closeAdmin()">← Back to shop</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="a-topbar">
+      <div>
+        <div class="a-eyebrow">Workspace</div>
+        <h1 class="a-title" id="pageTitle">Record a sale</h1>
+      </div>
+      <div class="a-top-actions">
+        <button class="a-btn a-btn-soft" onclick="closeAdmin()">← Back</button>
+        <button class="a-btn a-btn-soft" onclick="closeAdmin()">View shop</button>
+        <button class="a-btn a-btn-dark" onclick="alert('Share link copied (demo).')">Share shop</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: RECORD A SALE -->
+    <section class="a-view active" id="view-record-sale">
+      <div class="a-card">
+        <h2 class="a-card-title">Record a sale</h2>
+        <p class="a-card-subtitle">The saved price fills the total. Enter the actual amount sold if different; the shop price stays the same.</p>
+
+        <div class="sale-grid">
+          <div>
+            <h3 class="a-section-heading">1. Choose an item</h3>
+            <input type="text" class="a-input" placeholder="Search bicycles by name, frame size or category" id="saleSearchInput" style="margin-bottom:10px" oninput="renderSaleGrid()">
+
+            <div class="filter-row">
+              <select class="a-select" id="saleCatFilter" onchange="renderSaleGrid()">
+                <option value="">All collections</option>
+                <option>Mountain Bikes</option>
+                <option>Road Bikes</option>
+                <option>City & Hybrid</option>
+                <option>Gear & Parts</option>
+              </select>
+              <select class="a-select">
+                <option>All sizes</option>
+                <option>Small (48-50cm)</option>
+                <option>Medium (52-54cm)</option>
+                <option>Large (56-58cm)</option>
+              </select>
+            </div>
+
+            <div class="matching-meta" id="saleMatchCount">0 matching bikes · 24 shown</div>
+            <div class="product-picker-scroll" id="saleProductGrid"></div>
+
+            <div class="a-form-group">
+              <label class="a-label">Product</label>
+              <select class="a-select" id="productDropdown" onchange="selectFromDropdown()">
+                <option value="">Choose a product</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="a-section-heading">2. Payment & quantity</h3>
+            <div class="a-form-group">
+              <label class="a-label">Quantity</label>
+              <input type="number" class="a-input" id="saleQty" value="1" min="1" oninput="updateSaleTotal()">
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Amount sold (total KES)</label>
+              <input type="number" class="a-input a-input-tinted" id="saleAmount" placeholder="0.00" oninput="updateSaleTotal(true)">
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Payment method</label>
+              <select class="a-select" id="salePay">
+                <option>Cash</option>
+                <option>M-Pesa</option>
+                <option>Split Payment (Cash + M-Pesa)</option>
+                <option>Card / Bank Transfer</option>
+              </select>
+              <span class="a-hint">Cash plus M-Pesa must equal the total.</span>
+            </div>
+            <div class="total-box">
+              <div class="total-box-label">Total</div>
+              <div class="total-box-amount" id="saleTotalDisplay">KES 0.00</div>
+            </div>
+            <button class="a-btn a-btn-dark" onclick="submitNewSale()">Submit sale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SALES RECORDS -->
+    <section class="a-view" id="view-sales-records">
+      <h2 class="a-card-title" style="margin-bottom:4px">Sales records</h2>
+      <p class="a-card-subtitle">Hidden and archived sales still count in reports. Deleted sales restore stock.</p>
+
+      <div class="a-form-group" style="margin-bottom:16px">
+        <select class="a-select">
+          <option>Active</option>
+          <option>Archived</option>
+          <option>All records</option>
+        </select>
+      </div>
+
+      <div class="stats-row" id="salesStatsRow"></div>
+      <div id="salesRecordsList"></div>
+    </section>
+
+    <!-- VIEW 3: SHOP SETTINGS -->
+    <section class="a-view" id="view-shop-settings">
+      <h2 class="a-card-title" style="margin-bottom:16px">Shop settings</h2>
+      <div class="settings-grid">
+        <div class="a-card">
+          <h3 class="a-card-title" style="font-size:17px">Interface editor</h3>
+          <p class="a-card-subtitle">Set your shop name, theme, colors, shop link, categories and subcategories.</p>
+
+          <div class="a-form-group">
+            <label class="a-label">Shop name</label>
+            <input type="text" class="a-input" id="setName" value="Nimo Bike Shop">
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Theme</label>
+            <select class="a-select">
+              <option>Luxury charcoal</option>
+              <option>Trailhead sage</option>
+              <option>Carbon high-contrast</option>
+            </select>
+          </div>
+          <div class="color-row">
+            <div>
+              <label class="a-label">Main color</label>
+              <div class="color-swatch-wrap"><input type="color" id="setAccent" value="#f36c21"></div>
+            </div>
+            <div>
+              <label class="a-label">Page background</label>
+              <div class="color-swatch-wrap"><input type="color" id="setBg" value="#f4f3ef"></div>
+            </div>
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Shop link (optional https:// address)</label>
+            <input type="url" class="a-input" placeholder="https://nimobikeshop.co.ke">
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:20px">
+            <button class="a-btn a-btn-soft a-btn-sm">Copy shop link</button>
+            <button class="a-btn a-btn-dark a-btn-sm" onclick="saveSettings()">Save interface changes</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid #e6e5dd;margin:18px 0">
+
+          <h4 class="a-label" style="font-size:14px;margin-bottom:4px">Browser tab icon</h4>
+          <p class="a-hint" style="margin-bottom:10px">Choose a coloured icon or upload your own logo. It appears beside your shop name in browser tabs.</p>
+          <div class="a-row2">
+            <div class="a-form-group">
+              <label class="a-label">Icon style</label>
+              <select class="a-select"><option>My uploaded logo</option><option>Bicycle symbol</option></select>
+            </div>
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Upload a logo (PNG or JPEG)</label>
+            <input type="file" class="a-input" style="padding:6px">
+            <span class="a-hint">A square logo works best. Images are fitted to a square without cropping.</span>
+          </div>
+          <button class="a-btn a-btn-dark a-btn-sm">Save browser icon</button>
+        </div>
+
+        <div class="a-card">
+          <h3 class="a-card-title" style="font-size:17px">Collection cards</h3>
+          <p class="a-card-subtitle">Name your homepage cards, add more collections, and choose a picture for each.</p>
+          <div class="a-form-group">
+            <label class="a-label">New card name</label>
+            <input type="text" class="a-input" id="newCardName" placeholder="For example, Gravel Bikes" style="margin-bottom:8px">
+            <button class="a-btn a-btn-dark a-btn-sm" style="width:fit-content" onclick="addCard()">Add collection card</button>
+          </div>
+          <div class="collection-cards-grid" id="collectionCardsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EDIT PRODUCT -->
+    <section class="a-view" id="view-edit-product">
+      <div style="margin-bottom:16px">
+        <h2 class="a-title" style="font-size:22px" id="editProductHeading">Edit · Bike</h2>
+        <p class="a-card-subtitle" style="margin-bottom:0">Drafts may be incomplete. Publishing requires a name, selling price and photo.</p>
+      </div>
+      <div class="edit-product-grid">
+        <div class="a-card">
+          <h3 class="a-card-title" style="font-size:18px">Product details</h3>
+          <p class="a-card-subtitle">Set the details now or save a draft to finish later.</p>
+          <div class="a-row2">
+            <div class="a-form-group">
+              <label class="a-label">Product name</label>
+              <input type="text" class="a-input" id="epName" value="Neon Striped Aero Bike Frame">
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Size</label>
+              <input type="text" class="a-input" value="Medium (54cm)">
+            </div>
+          </div>
+          <div class="a-row2">
+            <div class="a-form-group">
+              <label class="a-label">Selling price</label>
+              <input type="number" class="a-input" id="epPrice" value="50000">
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Purchase price per unit</label>
+              <input type="number" class="a-input" placeholder="e.g. 32000">
+            </div>
+          </div>
+          <div class="a-row2">
+            <div class="a-form-group">
+              <label class="a-label">Total units received</label>
+              <input type="number" class="a-input" id="epStock" value="1">
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Status</label>
+              <select class="a-select" id="epStatus"><option>Published</option><option>Draft</option></select>
+            </div>
+          </div>
+          <div class="a-row2">
+            <div class="a-form-group">
+              <label class="a-label">Main collection</label>
+              <select class="a-select" id="epCat">
+                <option>Mountain Bikes</option>
+                <option>Road Bikes</option>
+                <option>City & Hybrid</option>
+                <option>Gear & Parts</option>
+              </select>
+            </div>
+            <div class="a-form-group">
+              <label class="a-label">Show this product in</label>
+              <select class="a-select"><option>All riders</option><option>Male only</option><option>Female only</option></select>
+              <span class="a-hint">Male only and Female only override all category defaults. Both uses one stock record.</span>
+            </div>
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Subcategory</label>
+            <select class="a-select"><option>Framesets</option><option>Full Suspension</option><option>Hardtail</option></select>
+            <span class="a-hint">Choose a product type, for example Framesets. Set the audience separately.</span>
+          </div>
+          <button class="a-btn a-btn-soft a-btn-sm">+ Create subcategory</button>
+        </div>
+
+        <div class="a-card">
+          <h3 class="a-card-title" style="font-size:18px">Photos & bulk upload</h3>
+          <p class="a-card-subtitle">One bike can have six photos. Choose separate items to upload up to 100 photos.</p>
+          <div class="dropzone">Drop photos here, or click to choose files</div>
+          <div class="a-form-group">
+            <label class="a-label">Save photos as</label>
+            <select class="a-select"><option>One item — up to 6 photos</option><option>Separate items (bulk)</option></select>
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Product photos</label>
+            <input type="file" class="a-input" style="padding:6px" accept="image/*" onchange="previewEditImage(this)">
+          </div>
+          <div class="a-form-group">
+            <label class="a-label">Take a photo</label>
+            <input type="file" class="a-input" style="padding:6px" accept="image/*" capture="environment">
+          </div>
+          <div class="queued-box">No new photos queued.</div>
+          <div class="photo-preview-wrap">
+            <div class="photo-preview" id="epPreview">🚲</div>
+            <button class="a-btn a-btn-soft a-btn-sm" style="width:100%;margin-bottom:6px">✓ Cover photo</button>
+            <button class="a-btn a-btn-danger a-btn-sm" style="width:100%" onclick="document.getElementById('epPreview').innerHTML='🚲'">Remove image</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-footer-bar">
+        <button class="a-btn a-btn-dark" onclick="saveEditProduct()">Save product</button>
+        <div style="display:flex;gap:10px">
+          <button class="a-btn a-btn-danger">Delete product</button>
+          <button class="a-btn a-btn-soft" onclick="startNewProduct()">Start new product</button>
+          <button class="a-btn a-btn-soft" onclick="document.getElementById('epPreview').innerHTML='🚲'">Remove all images</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PRODUCTS -->
+    <section class="a-view" id="view-products">
+      <div class="a-card">
+        <h2 class="a-card-title">Products & stock</h2>
+        <p class="a-card-subtitle">Edit product details, stock quantities, or remove items.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px" id="productsTable"></table>
+      </div>
+    </section>
+
+    <!-- VIEW 6: OVERVIEW -->
+    <section class="a-view" id="view-overview">
+      <div class="stats-row" id="overviewStats"></div>
+      <div class="a-card">
+        <h2 class="a-card-title" style="font-size:17px">Quick actions</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="a-btn a-btn-dark" onclick="switchView('record-sale','Record a sale')">Record a sale</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('edit-product','Add product')">Add product</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('shop-settings','Shop settings')">Shop settings</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('sales-records','Sales records')">Sales records</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FALLBACK VIEW -->
+    <section class="a-view" id="view-fallback">
+      <div class="a-card">
+        <h2 class="a-card-title" id="fallbackTitle">Workspace Module</h2>
+        <p class="a-card-subtitle">Use the sidebar or quick shortcuts below to explore the core bicycle shop panels.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="a-btn a-btn-dark" onclick="switchView('record-sale','Record a sale')">Record a sale</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('sales-records','Sales records')">Sales records</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('shop-settings','Shop settings')">Shop settings</button>
+          <button class="a-btn a-btn-soft" onclick="switchView('edit-product','Edit Product')">Edit Product</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Admin login modal -->
+<div id="login" class="hidden" style="position:fixed;inset:0;background:#0009;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;padding:28px;width:min(390px,100%);border-radius:10px;position:relative;box-shadow:0 20px 60px #0005">
+    <button style="position:absolute;right:12px;top:12px;border:0;background:none;font-size:16px" onclick="document.getElementById('login').classList.add('hidden')">✕</button>
+    <div class="a-eyebrow">Restricted workspace</div>
+    <h2 style="margin:8px 0 6px;letter-spacing:-.5px">Admin sign in</h2>
+    <p class="a-hint">Enter your admin PIN to continue. Initial PIN is <b>0000</b>.</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN" style="width:100%;padding:12px;border:1px solid var(--border-input);border-radius:6px;margin:12px 0" onkeydown="if(event.key==='Enter')checkPin()">
+    <button class="a-btn a-btn-dark" style="width:100%" onclick="checkPin()">Sign in</button>
+    <p id="pinmsg" class="a-hint" style="color:var(--accent-red);margin-top:10px"></p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA (unchanged storefront data)
+============================================================ */
+const demoImages = {
+  mtb:'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=700&q=85',
+  road:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85',
+  city:'https://images.unsplash.com/photo-1507035895480-2b239d6bbf5c?auto=format&fit=crop&w=700&q=85',
+  gear:'https://images.unsplash.com/photo-1557803178-8b8a7e4b4a14?auto=format&fit=crop&w=700&q=85'
+};
+
+let products = JSON.parse(localStorage.getItem('cycle_products') || 'null') || [
+  {id:1,name:'Trail Explorer MTB 29”',cat:'Mountain Bikes',price:38500,stock:8,img:demoImages.mtb},
+  {id:2,name:'Velocity Road Bike',cat:'Road Bikes',price:62000,stock:4,img:demoImages.road},
+  {id:3,name:'City Commuter Hybrid',cat:'City & Hybrid',price:29500,stock:10,img:demoImages.city},
+  {id:4,name:'Adventure Gravel Bike',cat:'Road Bikes',price:78000,stock:3,img:demoImages.road},
+  {id:5,name:'Cycling Helmet',cat:'Gear & Parts',price:3500,stock:15,img:demoImages.gear},
+  {id:6,name:'Riding Gloves',cat:'Gear & Parts',price:1200,stock:20,img:demoImages.gear},
+  {id:7,name:'Bike Water Bottle',cat:'Gear & Parts',price:850,stock:25,img:demoImages.gear},
+  {id:8,name:'Compact Bike Pump',cat:'Gear & Parts',price:1800,stock:9,img:demoImages.gear}
+];
+
+let sales = JSON.parse(localStorage.getItem('cycle_sales') || '[]');
+let bag = [];
+let logged = false;
+let adminPin = localStorage.getItem('nimo_admin_pin') || '0000';
+
+let pageSettings = JSON.parse(localStorage.getItem('nimo_page_settings') || 'null') || {
+  promo:'Premium cycling essentials · Nairobi, Kenya',
+  heroTitle:'FIND YOUR FREEDOM.\nRIDE OUT.',
+  heroText:'Explore bikes and gear built for every road, trail and everyday adventure.',
+  tagline:'Find your freedom. Ride out.',
+  accent:'#f36c21',
+  background:'#f4f3ef',
+  storeName:'Nimo Bike Shop'
+};
+
+let shopCards = JSON.parse(localStorage.getItem('nimo_shop_cards') || 'null') || [
+  {title:'Mountain Bikes',desc:'Trail ready',cat:'Mountain Bikes',img:demoImages.mtb},
+  {title:'Road Bikes',desc:'Built for speed',cat:'Road Bikes',img:demoImages.road},
+  {title:'City & Hybrid',desc:'Everyday rides',cat:'City & Hybrid',img:demoImages.city},
+  {title:'Gear & Parts',desc:'Ride equipped',cat:'Gear & Parts',img:demoImages.gear}
+];
+
+/* Admin state */
+let editingProductId = null;
+let selectedSaleProductId = null;
+let saleAmountTouched = false;
+let currentView = 'record-sale';
+let currentTitle = 'Record a sale';
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function save(){
+  localStorage.setItem('cycle_products', JSON.stringify(products));
+  localStorage.setItem('cycle_sales', JSON.stringify(sales));
+  localStorage.setItem('nimo_shop_cards', JSON.stringify(shopCards));
+  localStorage.setItem('nimo_page_settings', JSON.stringify(pageSettings));
+}
+function money(n){ return 'KES ' + Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function imgForCat(cat){
+  return cat==='Mountain Bikes' ? demoImages.mtb :
+         cat==='Road Bikes' ? demoImages.road :
+         cat==='City & Hybrid' ? demoImages.city : demoImages.gear;
+}
+function iconForCat(cat){
+  return cat==='Mountain Bikes' ? '🚵' :
+         cat==='Road Bikes' ? '🚴' :
+         cat==='City & Hybrid' ? '🚲' : '🪖';
+}
+
+/* ============================================================
+   STOREFRONT (unchanged behavior)
+============================================================ */
+function renderShopCards(){
+  document.getElementById('catcards').innerHTML = shopCards.map(c => `
+    <a class="category" href="#featured" onclick="filterCategory('${esc(c.cat)}')">
+      <img src="${c.img}" alt="${esc(c.title)}" onerror="this.src='${demoImages.road}'">
+      <div><h3>${esc(c.title)}</h3><span>${esc(c.desc)} ↗</span></div>
+    </a>`).join('');
+}
+function applyPageSettings(){
+  document.querySelector('.promo').textContent = pageSettings.promo;
+  document.getElementById('heroTitle').innerText = pageSettings.heroTitle;
+  document.getElementById('heroText').textContent = pageSettings.heroText;
+  document.getElementById('footerTagline').textContent = pageSettings.tagline;
+  document.documentElement.style.setProperty('--orange', pageSettings.accent);
+  document.documentElement.style.setProperty('--paper', pageSettings.background);
+  document.title = pageSettings.storeName + ' — Ride Beyond';
+}
+function cards(arr, id){
+  const q = (document.getElementById('q')?.value || '').toLowerCase();
+  document.getElementById(id).innerHTML = arr
+    .filter(x => (x.name + x.cat).toLowerCase().includes(q))
+    .map(x => `
+      <div class="product">
+        <div class="photo">
+          <img src="${x.img}" alt="${esc(x.name)}" onerror="this.src='${demoImages.road}'">
+          <span class="tag">RIDE READY</span>
+        </div>
+        <h4>${esc(x.name)}</h4>
+        <div class="muted">${esc(x.cat)}</div>
+        <p class="price">${money(x.price)}</p>
+        <p class="muted">${x.stock ?? 'Available'} in stock</p>
+        <button class="smallbtn" ${x.stock <= 0 ? 'disabled' : ''} onclick="addBag(${x.id})">Add to bag +</button>
+      </div>`).join('');
+}
+function render(){
+  cards(products.filter(x => x.cat !== 'Gear & Parts'), 'products');
+  cards(products.filter(x => x.cat === 'Gear & Parts'), 'gearproducts');
+  renderShopCards();
+  if (logged) refreshAdminViews();
+}
+function filterCategory(cat){
+  setTimeout(() => {
+    document.getElementById('q').value = cat;
+    render();
+    document.getElementById('featured').scrollIntoView({behavior:'smooth'});
+  }, 50);
+}
+function addBag(id){
+  const x = products.find(p => p.id === id);
+  if (!x) return;
+  if (x.stock <= 0) return alert('Out of stock');
+  bag.push(x);
+  updateCart();
+}
+function updateCart(){
+  document.getElementById('count').textContent = bag.length;
+  document.getElementById('cartitems').innerHTML = bag.map(x =>
+    `<p>${esc(x.name)} — ${money(x.price)}</p>`).join('');
+  document.getElementById('total').textContent =
+    'Total: ' + money(bag.reduce((a,x) => a + Number(x.price), 0));
+}
+function openCart(){
+  updateCart();
+  document.getElementById('cart').classList.toggle('hidden');
+}
+
+/* ============================================================
+   ADMIN AUTH (integrated with new workspace)
+============================================================ */
+function openAdmin(){
+  if (logged) {
+    document.getElementById('admin').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    refreshAdminViews();
+    return;
+  }
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('pin').focus();
+}
+function checkPin(){
+  const pin = document.getElementById('pin').value;
+  if (pin === adminPin) {
+    logged = true;
+    document.getElementById('pinmsg').textContent = '';
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('admin').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    switchView('record-sale', 'Record a sale');
+  } else {
+    document.getElementById('pinmsg').textContent = 'Incorrect PIN. Please try again.';
+    document.getElementById('pin').focus();
+  }
+}
+function closeAdmin(){
+  logged = false;
+  document.getElementById('admin').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   NEW ADMIN WORKSPACE NAVIGATION
+============================================================ */
+const titleMap = {
+  'record-sale':'Record a sale',
+  'sales-records':'Sales records',
+  'shop-settings':'Shop settings',
+  'edit-product':'Edit Product',
+  'overview':'Overview',
+  'products':'Products',
+  'reservations':'Reservations',
+  'orders':'Carts & orders',
+  'cancellations':'Sale cancellations',
+  'staff':'Staff & rights',
+  'profile':'My profile'
+};
+
+function switchView(viewId, title){
+  currentView = viewId;
+  currentTitle = title || titleMap[viewId] || 'Workspace';
+  document.querySelectorAll('.a-nav').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === viewId);
+  });
+  document.querySelectorAll('.a-view').forEach(sec => sec.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) {
+    target.classList.add('active');
+  } else {
+    document.getElementById('view-fallback').classList.add('active');
+    document.getElementById('fallbackTitle').textContent = currentTitle;
+  }
+  document.getElementById('pageTitle').textContent = currentTitle;
+
+  if (viewId === 'edit-product' && editingProductId === null) {
+    prepareNewProductForm();
+  }
+  if (viewId === 'record-sale') {
+    renderSaleGrid();
+    renderProductDropdown();
+  }
+  if (viewId === 'sales-records') renderSalesRecords();
+  if (viewId === 'shop-settings') renderCollectionCards();
+  if (viewId === 'products') renderProductsTable();
+  if (viewId === 'overview') renderOverview();
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.a-nav').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+function refreshAdminViews(){
+  if (currentView === 'record-sale') { renderSaleGrid(); renderProductDropdown(); }
+  if (currentView === 'sales-records') renderSalesRecords();
+  if (currentView === 'products') renderProductsTable();
+  if (currentView === 'overview') renderOverview();
+  if (currentView === 'shop-settings') renderCollectionCards();
+}
+
+/* ============================================================
+   1. RECORD A SALE
+============================================================ */
+function renderSaleGrid(){
+  const grid = document.getElementById('saleProductGrid');
+  const dropdown = document.getElementById('productDropdown');
+  if (!grid) return;
+  const q = (document.getElementById('saleSearchInput')?.value || '').toLowerCase();
+  const cat = document.getElementById('saleCatFilter')?.value || '';
+  const list = products.filter(p =>
+    (p.name + p.cat).toLowerCase().includes(q) && (!cat || p.cat === cat)
+  );
+  const countEl = document.getElementById('saleMatchCount');
+  if (countEl) countEl.textContent = `${list.length} matching item(s) · ${products.length} total`;
+
+  grid.innerHTML = list.map(p => `
+    <div class="pick-card ${selectedSaleProductId===p.id?'selected':''}" data-id="${p.id}" onclick="selectSaleProduct(${p.id})">
+      <div class="pick-thumb">${iconForCat(p.cat)}</div>
+      <div class="pick-info">
+        <div class="pick-title">${esc(p.name)}</div>
+        <div class="pick-meta">${esc(p.cat)} · ${money(p.price)} · ${p.stock} available</div>
+        <button class="a-btn ${selectedSaleProductId===p.id?'a-btn-dark':'a-btn-dark'} a-btn-sm" style="width:100%">
+          ${selectedSaleProductId===p.id?'✓ Selected':'Select product'}
+        </button>
+      </div>
+    </div>
+  `).join('') || '<p class="a-hint">No matching products.</p>';
+}
+
+function renderProductDropdown(){
+  const dd = document.getElementById('productDropdown');
+  if (!dd) return;
+  dd.innerHTML = '<option value="">Choose a product</option>' + products.map(p =>
+    `<option value="${p.id}" data-price="${p.price}" ${selectedSaleProductId===p.id?'selected':''}>${esc(p.name)} — ${money(p.price)}</option>`
+  ).join('');
+}
+
+function selectSaleProduct(id){
+  selectedSaleProductId = id;
+  saleAmountTouched = false;
+  const p = products.find(x => x.id === id);
+  const qty = Number(document.getElementById('saleQty')?.value) || 1;
+  if (p) {
+    const amt = document.getElementById('saleAmount');
+    if (amt) amt.value = p.price * qty;
+  }
+  renderSaleGrid();
+  renderProductDropdown();
+  updateSaleTotal();
+}
+
+function selectFromDropdown(){
+  const id = Number(document.getElementById('productDropdown').value);
+  if (!id) { selectedSaleProductId = null; updateSaleTotal(); return; }
+  selectSaleProduct(id);
+}
+
+function updateSaleTotal(touched){
+  if (touched) saleAmountTouched = true;
+  const p = products.find(x => x.id === selectedSaleProductId);
+  const qty = Number(document.getElementById('saleQty')?.value) || 1;
+  const amtInput = document.getElementById('saleAmount');
+  const display = document.getElementById('saleTotalDisplay');
+  if (!display) return;
+  if (!p) { display.textContent = 'KES 0.00'; return; }
+  if (!saleAmountTouched && amtInput) amtInput.value = p.price * qty;
+  const amt = Number(amtInput?.value) || 0;
+  display.textContent = money(amt);
+}
+
+function submitNewSale(){
+  const p = products.find(x => x.id === selectedSaleProductId);
+  if (!p) return alert('Select a bicycle or item first.');
+  const qty = Number(document.getElementById('saleQty').value) || 1;
+  if (qty > p.stock) return alert('Quantity exceeds available stock.');
+  const amount = Number(document.getElementById('saleAmount').value) || p.price * qty;
+  sales.push({
+    date: new Date().toISOString(),
+    product: p.name,
+    cat: p.cat,
+    items: qty,
+    total: amount,
+    payment: document.getElementById('salePay').value,
+    cost: null
+  });
+  p.stock -= qty;
+  save();
+  selectedSaleProductId = null;
+  saleAmountTouched = false;
+  render();
+  switchView('sales-records', 'Sales records');
+  alert('Sale recorded and stock updated.');
+}
+
+/* ============================================================
+   2. SALES RECORDS
+============================================================ */
+function renderSalesRecords(){
+  const statsRow = document.getElementById('salesStatsRow');
+  const listEl = document.getElementById('salesRecordsList');
+  if (!statsRow || !listEl) return;
+  const revenue = sales.reduce((a,s) => a + Number(s.total||0), 0);
+  const knownProfit = sales.reduce((a,s) => a + (s.cost != null ? Number(s.total) - Number(s.cost) : 0), 0);
+  const missingCost = sales.filter(s => s.cost == null).length;
+
+  statsRow.innerHTML = `
+    <div class="stat-box"><div class="stat-label">Sales recorded</div><div class="stat-value">${sales.length}</div></div>
+    <div class="stat-box"><div class="stat-label">Revenue</div><div class="stat-value">${money(revenue)}</div></div>
+    <div class="stat-box"><div class="stat-label">Known profit</div><div class="stat-value">${money(knownProfit)}</div></div>
+    <div class="stat-box"><div class="stat-label">Sales missing cost</div><div class="stat-value">${missingCost}</div></div>
+  `;
+
+  listEl.innerHTML = sales.slice().reverse().map((s, idx) => `
+    <div class="record-card">
+      <div class="record-thumb">${iconForCat(s.cat || 'Road Bikes')}</div>
+      <div class="record-body">
+        <div class="record-name">${esc(s.product)}</div>
+        <div class="record-meta">${new Date(s.date).toLocaleString()} · Administrator</div>
+        <div class="record-meta">Quantity: ${s.items} · Total: ${money(s.total)}</div>
+        <div class="record-meta">Payment: ${esc(s.payment)}</div>
+        <div class="status-pill">Active</div>
+        <div class="record-meta">Unit purchase cost: ${s.cost != null ? money(s.cost) : 'Unknown'} · Known profit: ${s.cost != null ? money(Number(s.total)-Number(s.cost)) : 'Unknown'}</div>
+        <button class="manage-toggle">▸ Manage sale</button>
+        <div class="record-actions">
+          <button class="a-btn a-btn-soft a-btn-sm">Archive product</button>
+          <button class="a-btn a-btn-danger a-btn-sm" onclick="deleteSale(${sales.length - 1 - idx})">Delete product</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p class="a-hint">No sales recorded yet. Use “Record a sale” to add one.</p>';
+}
+
+function deleteSale(index){
+  if (!confirm('Delete this sale record? Stock will be restored.')) return;
+  const s = sales[index];
+  if (!s) return;
+  const p = products.find(x => x.name === s.product);
+  if (p) p.stock += Number(s.items || 1);
+  sales.splice(index, 1);
+  save();
+  render();
+  renderSalesRecords();
+}
+
+/* ============================================================
+   3. SHOP SETTINGS
+============================================================ */
+function renderCollectionCards(){
+  const grid = document.getElementById('collectionCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = shopCards.map((c, i) => `
+    <div class="collection-mini-card">
+      <div class="mini-card-title">${esc(c.title)}</div>
+      <button class="a-btn a-btn-soft a-btn-sm" style="font-size:11.5px">Share link</button>
+      <button class="a-btn a-btn-soft a-btn-sm" style="font-size:11.5px">QR code</button>
+      <div class="a-form-group" style="margin:0">
+        <label class="a-label" style="font-size:11px">Card name</label>
+        <input type="text" class="a-input" value="${esc(c.title)}" style="padding:6px;font-size:12px" onchange="renameCard(${i}, this.value)">
+      </div>
+      <button class="a-btn a-btn-soft a-btn-sm">Save name</button>
+      <div class="mini-card-img">${iconForCat(c.cat)}</div>
+      <label class="a-label" style="font-size:11px">Choose or replace picture</label>
+      <input type="file" class="a-input" style="padding:4px;font-size:11px" accept="image/*">
+      <span class="a-hint" style="font-size:10.5px">Landscape pictures work best. The card crops the picture to fit.</span>
+      <button class="a-btn a-btn-muted a-btn-sm">Save picture</button>
+      <button class="a-btn a-btn-soft a-btn-sm" onclick="removeCard(${i})">Remove picture</button>
+    </div>
+  `).join('');
+}
+
+function addCard(){
+  const input = document.getElementById('newCardName');
+  const name = input?.value.trim();
+  if (!name) return alert('Enter a card name.');
+  shopCards.push({title:name, desc:'Explore collection', cat:'Mountain Bikes', img:demoImages.mtb});
+  input.value = '';
+  save();
+  renderShopCards();
+  renderCollectionCards();
+}
+function renameCard(i, v){
+  shopCards[i].title = v;
+  save();
+  renderShopCards();
+}
+function removeCard(i){
+  shopCards.splice(i, 1);
+  save();
+  renderShopCards();
+  renderCollectionCards();
+}
+function saveSettings(){
+  const name = document.getElementById('setName')?.value.trim();
+  const accent = document.getElementById('setAccent')?.value;
+  const bg = document.getElementById('setBg')?.value;
+  if (name) pageSettings.storeName = name;
+  if (accent) pageSettings.accent = accent;
+  if (bg) pageSettings.background = bg;
+  save();
+  applyPageSettings();
+  alert('Interface changes saved and applied.');
+}
+
+/* ============================================================
+   4. EDIT PRODUCT
+============================================================ */
+function prepareNewProductForm(){
+  editingProductId = null;
+  document.getElementById('editProductHeading').textContent = 'Add a new product';
+  document.getElementById('epName').value = '';
+  document.getElementById('epPrice').value = '';
+  document.getElementById('epStock').value = '1';
+  document.getElementById('epPreview').innerHTML = '🚲';
+}
+
+function loadEditProduct(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingProductId = id;
+  document.getElementById('editProductHeading').textContent = 'Edit · ' + p.name;
+  document.getElementById('epName').value = p.name;
+  document.getElementById('epPrice').value = p.price;
+  document.getElementById('epStock').value = p.stock;
+  document.getElementById('epCat').value = p.cat;
+  document.getElementById('epPreview').innerHTML = `<img src="${p.img}" alt="">`;
+  switchView('edit-product', 'Edit Product');
+}
+
+function startNewProduct(){
+  prepareNewProductForm();
+}
+
+function saveEditProduct(){
+  const name = document.getElementById('epName').value.trim();
+  const price = Number(document.getElementById('epPrice').value);
+  const stock = Number(document.getElementById('epStock').value);
+  const cat = document.getElementById('epCat').value;
+  if (!name || !(price > 0) || !(stock >= 0)) {
+    return alert('Enter a product name, a positive selling price and a stock quantity.');
+  }
+  if (editingProductId) {
+    const p = products.find(x => x.id === editingProductId);
+    if (p) { p.name = name; p.price = price; p.stock = stock; p.cat = cat; }
+  } else {
+    products.unshift({ id: Date.now(), name, cat, price, stock, img: imgForCat(cat) });
+  }
+  save();
+  render();
+  editingProductId = null;
+  switchView('products', 'Products');
+  alert('Product saved.');
+}
+
+function previewEditImage(input){
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (f.size > 1800000) { alert('Please choose an image under 1.8 MB.'); input.value=''; return; }
+  const r = new FileReader();
+  r.onload = () => {
+    const prev = document.getElementById('epPreview');
+    if (prev) prev.innerHTML = `<img src="${r.result}" alt="">`;
+  };
+  r.readAsDataURL(f);
+}
+
+/* ============================================================
+   5. PRODUCTS TABLE
+============================================================ */
+function renderProductsTable(){
+  const table = document.getElementById('productsTable');
+  if (!table) return;
+  table.innerHTML = `
+    <thead>
+      <tr style="text-align:left;border-bottom:1px solid #ece9e1">
+        <th style="padding:9px 8px">Product</th>
+        <th style="padding:9px 8px">Category</th>
+        <th style="padding:9px 8px">Price</th>
+        <th style="padding:9px 8px">Stock</th>
+        <th style="padding:9px 8px">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${products.map(p => `
+        <tr style="border-bottom:1px solid #ece9e1">
+          <td style="padding:9px 8px"><b>${esc(p.name)}</b></td>
+          <td style="padding:9px 8px">${esc(p.cat)}</td>
+          <td style="padding:9px 8px">${money(p.price)}</td>
+          <td style="padding:9px 8px">${p.stock}</td>
+          <td style="padding:9px 8px">
+            <button class="a-btn a-btn-soft a-btn-sm" onclick="loadEditProduct(${p.id})">Edit</button>
+            <button class="a-btn a-btn-soft a-btn-sm" onclick="editStock(${p.id})">Stock</button>
+            <button class="a-btn a-btn-danger a-btn-sm" onclick="delProduct(${p.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+}
+function editStock(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const v = prompt('Set stock quantity for ' + p.name, p.stock);
+  if (v !== null && Number(v) >= 0) { p.stock = Number(v); save(); render(); renderProductsTable(); }
+}
+function delProduct(id){
+  if (!confirm('Delete this product from the store?')) return;
+  products = products.filter(p => p.id !== id);
+  save();
+  render();
+  renderProductsTable();
+}
+
+/* ============================================================
+   6. OVERVIEW
+============================================================ */
+function renderOverview(){
+  const box = document.getElementById('overviewStats');
+  if (!box) return;
+  const revenue = sales.reduce((a,s)=>a+Number(s.total||0),0);
+  const low = products.filter(p=>p.stock<=3).length;
+  box.innerHTML = `
+    <div class="stat-box"><div class="stat-label">Sales recorded</div><div class="stat-value">${sales.length}</div></div>
+    <div class="stat-box"><div class="stat-label">Revenue</div><div class="stat-value">${money(revenue)}</div></div>
+    <div class="stat-box"><div class="stat-label">Products listed</div><div class="stat-value">${products.length}</div></div>
+    <div class="stat-box"><div class="stat-label">Low stock (≤ 3)</div><div class="stat-value">${low}</div></div>
+  `;
+}
+
+/* ============================================================
+   BOOT
+============================================================ */
+applyPageSettings();
+render();
+document.getElementById('login').classList.add('hidden');
+document.getElementById('admin').classList.add('hidden');
+</script>
+</body>
+</html>
